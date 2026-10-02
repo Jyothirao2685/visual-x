@@ -145,13 +145,13 @@ export const HomePage: React.FC = () => {
 
   // Determine active card for pills / step counter
   const activeCardIndex =
-    scrollProgress < 0.16
+    scrollProgress < 0.20
       ? 0
-      : scrollProgress < 0.39
+      : scrollProgress < 0.38
       ? 1
-      : scrollProgress < 0.62
+      : scrollProgress < 0.56
       ? 2
-      : scrollProgress < 0.85
+      : scrollProgress < 0.74
       ? 3
       : 4;
 
@@ -167,12 +167,12 @@ export const HomePage: React.FC = () => {
       targetIndex === 0
         ? 0.02
         : targetIndex === 1
-        ? 0.25
+        ? 0.20
         : targetIndex === 2
-        ? 0.48
+        ? 0.38
         : targetIndex === 3
-        ? 0.71
-        : 0.96;
+        ? 0.56
+        : 0.78;
 
     window.scrollTo({
       top: sectionTop + targetProgress * totalScrollable,
@@ -183,14 +183,15 @@ export const HomePage: React.FC = () => {
   // Stacked card physics: computes card transform, opacity, scale, and z-index based on scroll progress
   const getCardStyle = (i: number, p: number) => {
     const cardTransitions = [
-      { dismissStart: 0.06, dismissEnd: 0.22 },
-      { dismissStart: 0.29, dismissEnd: 0.45 },
-      { dismissStart: 0.52, dismissEnd: 0.68 },
-      { dismissStart: 0.75, dismissEnd: 0.91 },
+      { dismissStart: 0.04, dismissEnd: 0.18 },
+      { dismissStart: 0.22, dismissEnd: 0.36 },
+      { dismissStart: 0.40, dismissEnd: 0.54 },
+      { dismissStart: 0.58, dismissEnd: 0.72 },
+      { dismissStart: 0.86, dismissEnd: 0.96 }, // Final card moves to bottom before section ends
     ];
 
     // If this card is already dismissed (moved to bottom)
-    if (i < 4 && p > cardTransitions[i].dismissEnd) {
+    if (p > cardTransitions[i].dismissEnd) {
       return {
         transform: 'translateY(140%) scale(0.94)',
         opacity: 0,
@@ -200,7 +201,7 @@ export const HomePage: React.FC = () => {
     }
 
     // If this card is currently moving down to bottom
-    if (i < 4 && p >= cardTransitions[i].dismissStart) {
+    if (p >= cardTransitions[i].dismissStart) {
       const rawT =
         (p - cardTransitions[i].dismissStart) /
         (cardTransitions[i].dismissEnd - cardTransitions[i].dismissStart);
@@ -220,17 +221,15 @@ export const HomePage: React.FC = () => {
     // Card is waiting in stack or active on top
     let effectiveDepth = 0;
     for (let k = 0; k < i; k++) {
-      if (k < 4) {
-        if (p < cardTransitions[k].dismissStart) {
-          effectiveDepth += 1;
-        } else if (p <= cardTransitions[k].dismissEnd) {
-          const rawT =
-            (p - cardTransitions[k].dismissStart) /
-            (cardTransitions[k].dismissEnd - cardTransitions[k].dismissStart);
-          const t = Math.min(1, Math.max(0, rawT));
-          const ease = t * t * (3 - 2 * t);
-          effectiveDepth += 1 - ease;
-        }
+      if (p < cardTransitions[k].dismissStart) {
+        effectiveDepth += 1;
+      } else if (p <= cardTransitions[k].dismissEnd) {
+        const rawT =
+          (p - cardTransitions[k].dismissStart) /
+          (cardTransitions[k].dismissEnd - cardTransitions[k].dismissStart);
+        const t = Math.min(1, Math.max(0, rawT));
+        const ease = t * t * (3 - 2 * t);
+        effectiveDepth += 1 - ease;
       }
     }
 
@@ -560,7 +559,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Stacked Cards Stage - All 5 Cards Stacked on Top of Each Other */}
-            <div className="relative w-full h-[540px] sm:h-[510px] md:h-[480px]">
+            <div className="relative w-full h-[490px] sm:h-[460px] md:h-[430px]">
               {founders.map((f, idx) => {
                 const style = getCardStyle(idx, scrollProgress);
                 return (
@@ -574,13 +573,13 @@ export const HomePage: React.FC = () => {
                       transition: 'transform 0.12s ease-out, opacity 0.12s ease-out',
                       willChange: 'transform, opacity',
                     }}
-                    className="absolute inset-0 bg-[#181818] border border-[#e2e1d3]/20 rounded-3xl p-7 sm:p-9 md:p-10 shadow-2xl overflow-hidden backdrop-blur-xl flex flex-col justify-between"
+                    className="absolute inset-0 bg-[#181818] border border-[#e2e1d3]/20 rounded-3xl p-6 sm:p-8 md:p-9 shadow-2xl overflow-hidden backdrop-blur-xl flex flex-col justify-between"
                   >
                     {/* Decorative Background Glow in Card */}
                     <div className="absolute top-0 right-0 w-80 h-80 bg-[#E32726]/10 rounded-full blur-[100px] pointer-events-none -z-10" />
 
                     {/* Card Top Bar - Progress dashes & Name only (DIR // 05 removed) */}
-                    <div className="flex items-center justify-between border-b border-[#e2e1d3]/10 pb-3 mb-4 sm:mb-5">
+                    <div className="flex items-center justify-between border-b border-[#e2e1d3]/10 pb-3 mb-3 sm:mb-4">
                       <div className="flex items-center gap-2">
                         {founders.map((_, i) => (
                           <span
@@ -599,16 +598,16 @@ export const HomePage: React.FC = () => {
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 lg:gap-12 items-center flex-1">
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 lg:gap-10 items-center flex-1">
                       {/* Portrait Frame - Head and Face fully visible */}
                       <div className="md:col-span-5 flex items-center justify-center">
-                        <div className="relative border border-[#e2e1d3]/20 rounded-2xl overflow-hidden p-2 bg-[#121212] group w-full max-w-[280px] sm:max-w-[300px] md:max-w-none shadow-xl">
+                        <div className="relative border border-[#e2e1d3]/20 rounded-2xl overflow-hidden p-2 bg-[#121212] group w-full max-w-[260px] sm:max-w-[280px] md:max-w-none shadow-xl">
                           <img
                             src={f.imageSrc}
                             alt={f.name}
-                            className="w-full aspect-[3/4] object-cover object-top rounded-xl transition-transform duration-700 group-hover:scale-105"
+                            className="w-full aspect-[3/4] max-h-[250px] md:max-h-[280px] object-cover object-top rounded-xl transition-transform duration-700 group-hover:scale-105"
                           />
-                          <div className="absolute bottom-4 left-4 right-4 bg-black/85 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-[#e2e1d3]/15 flex items-center justify-between">
+                          <div className="absolute bottom-3 left-3 right-3 bg-black/85 backdrop-blur-md px-3 py-1.5 rounded-xl border border-[#e2e1d3]/15 flex items-center justify-between">
                             <span className="font-['Anton',sans-serif] text-sm sm:text-base text-white tracking-wide uppercase">
                               {f.name}
                             </span>
@@ -620,25 +619,25 @@ export const HomePage: React.FC = () => {
                       </div>
 
                       {/* Director Bio & Editorial Details */}
-                      <div className="md:col-span-7 space-y-4 md:space-y-5">
+                      <div className="md:col-span-7 space-y-3.5 md:space-y-4">
                         <div>
                           <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#E32726] block mb-1">
                             {f.number} — {f.role}
                           </span>
-                          <h3 className="font-['Anton',sans-serif] text-3xl sm:text-5xl md:text-6xl text-[#e2e1d3] tracking-tight uppercase leading-none">
+                          <h3 className="font-['Anton',sans-serif] text-3xl sm:text-4xl md:text-5xl text-[#e2e1d3] tracking-tight uppercase leading-none">
                             {f.name}
                           </h3>
                         </div>
 
-                        <blockquote className="text-base sm:text-xl font-['Caveat',cursive] text-[#e2e1d3] border-l-2 border-[#E32726] pl-4 leading-snug">
+                        <blockquote className="text-base sm:text-lg font-['Caveat',cursive] text-[#e2e1d3] border-l-2 border-[#E32726] pl-4 leading-snug">
                           "{f.headline}"
                         </blockquote>
 
-                        <p className="text-xs sm:text-sm md:text-base text-[#e2e1d3]/85 leading-relaxed font-sans line-clamp-3 md:line-clamp-4">
+                        <p className="text-xs sm:text-sm text-[#e2e1d3]/85 leading-relaxed font-sans line-clamp-3 md:line-clamp-4">
                           {f.bio}
                         </p>
 
-                        <div className="pt-3.5 border-t border-[#e2e1d3]/10 space-y-1.5">
+                        <div className="pt-3 border-t border-[#e2e1d3]/10 space-y-1">
                           <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E32726] block">
                             Key Focus Disciplines:
                           </span>
@@ -657,24 +656,24 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          SECTION 5: CREATIVE COLLABORATORS (Heading on Top + Continuous 1-Line Horizontal Marquee)
+          SECTION 5: CREATIVE COLLABORATORS (Compact, Sleek 1-Line Marquee Strip)
           ========================================================================= */}
-      <section className="py-20 border-y border-[#e2e1d3]/15 bg-[#141414] overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 sm:px-12 mb-10">
-          {/* Heading on Top */}
-          <div className="text-center space-y-2">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#E32726] block">
+      <section className="py-10 sm:py-12 border-y border-[#e2e1d3]/15 bg-[#141414] overflow-hidden relative z-10">
+        <div className="max-w-7xl mx-auto px-6 sm:px-12 mb-5 sm:mb-6">
+          {/* Compact Heading on Top */}
+          <div className="text-center space-y-1">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#E32726] block">
               STUDIO NETWORK
             </span>
-            <h2 className="font-['Anton',sans-serif] text-3xl sm:text-5xl uppercase tracking-tight text-[#e2e1d3]">
+            <h2 className="font-['Anton',sans-serif] text-xl sm:text-2xl md:text-3xl uppercase tracking-tight text-[#e2e1d3]">
               Creative Collaborators
             </h2>
           </div>
         </div>
 
-        {/* Continuous Horizontal Scrolling Track with Side Gradient Fades - 1 Line Only */}
+        {/* Continuous Horizontal Scrolling Track with Side Gradient Fades - Sleek 1 Line */}
         <div
-          className="relative w-full overflow-hidden py-4"
+          className="relative w-full overflow-hidden py-2"
           style={{
             maskImage:
               'linear-gradient(to right, transparent, black 12%, black 88%, transparent)',
@@ -682,17 +681,17 @@ export const HomePage: React.FC = () => {
               'linear-gradient(to right, transparent, black 12%, black 88%, transparent)',
           }}
         >
-          {/* Single Horizontal Row */}
-          <div className="animate-scroll-horizontal flex items-center gap-14 whitespace-nowrap">
+          {/* Single Horizontal Row with refined, proportional typography */}
+          <div className="animate-scroll-horizontal flex items-center gap-10 sm:gap-14 whitespace-nowrap">
             {[...brandNames, ...brandNames].map((brand, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-14 group cursor-pointer"
+                className="flex items-center gap-10 sm:gap-14 group cursor-pointer"
               >
-                <span className="font-['Anton',sans-serif] text-3xl sm:text-5xl md:text-6xl text-[#e2e1d3]/70 group-hover:text-[#E32726] transition-colors tracking-wide uppercase">
+                <span className="font-['Anton',sans-serif] text-xl sm:text-2xl md:text-3xl text-[#e2e1d3]/60 group-hover:text-[#E32726] transition-colors tracking-wider uppercase">
                   {brand}
                 </span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#E32726]/60 group-hover:bg-[#E32726] transition-colors" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E32726]/60 group-hover:bg-[#E32726] transition-colors" />
               </div>
             ))}
           </div>
