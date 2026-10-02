@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, RotateCw } from 'lucide-react';
 import { ImagePlaceholder } from '../components/ImagePlaceholder';
 
 // Animated Counter Component with smooth cubic easing on viewport entry
@@ -64,6 +64,15 @@ export const HomePage: React.FC = () => {
   // Carousel index for What We Do
   const [whatWeDoIndex, setWhatWeDoIndex] = useState(0);
 
+  // Card Flip state for MEET VISUAL X section
+  const founderSectionRef = useRef<HTMLDivElement>(null);
+  const [activeFounderCard, setActiveFounderCard] = useState(0);
+  const [flipPhase, setFlipPhase] = useState<'idle' | 'exit' | 'enter'>('idle');
+  const [flipDirection, setFlipDirection] = useState<'next' | 'prev'>('next');
+  const animatingRef = useRef(false);
+  const prevCardRef = useRef(0);
+  const pendingIndexRef = useRef<number | null>(null);
+
   const founders = [
     {
       id: 0,
@@ -116,6 +125,85 @@ export const HomePage: React.FC = () => {
       imageSrc: '/assets/founder-5.jpg',
     },
   ];
+
+  // Function to flip to a specific founder card with true 3D rotation
+  const flipToCard = (targetIndex: number, forcedDirection?: 'next' | 'prev') => {
+    if (targetIndex === activeFounderCard) return;
+    if (animatingRef.current) {
+      pendingIndexRef.current = targetIndex;
+      return;
+    }
+
+    const dir =
+      forcedDirection || (targetIndex > activeFounderCard ? 'next' : 'prev');
+    setFlipDirection(dir);
+    animatingRef.current = true;
+    setFlipPhase('exit');
+
+    setTimeout(() => {
+      setActiveFounderCard(targetIndex);
+      prevCardRef.current = targetIndex;
+      setFlipPhase('enter');
+
+      // Next frame: animate from enter angle to idle (0deg)
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setFlipPhase('idle');
+          setTimeout(() => {
+            animatingRef.current = false;
+            // Check if user scrolled to a further card while animating
+            if (
+              pendingIndexRef.current !== null &&
+              pendingIndexRef.current !== targetIndex
+            ) {
+              const nextTarget = pendingIndexRef.current;
+              pendingIndexRef.current = null;
+              flipToCard(nextTarget);
+            }
+          }, 300);
+        });
+      });
+    }, 200);
+  };
+
+  // Scroll listener that detects progress through the pinned MEET VISUAL X section and triggers card flips
+  useEffect(() => {
+    let ticking = false;
+    const handleScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        if (!founderSectionRef.current) return;
+        const rect = founderSectionRef.current.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+        const totalScrollable = rect.height - windowHeight;
+
+        if (totalScrollable <= 0) return;
+
+        const scrollOffset = -rect.top;
+        if (scrollOffset >= 0 && scrollOffset <= totalScrollable) {
+          const progress = scrollOffset / totalScrollable;
+          const targetIndex = Math.min(
+            founders.length - 1,
+            Math.max(0, Math.floor(progress * founders.length))
+          );
+
+          if (targetIndex !== prevCardRef.current) {
+            flipToCard(
+              targetIndex,
+              targetIndex > prevCardRef.current ? 'next' : 'prev'
+            );
+          }
+        }
+      });
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [founders.length, activeFounderCard]);
+
+  const currentFounder = founders[activeFounderCard];
 
   const whatWeDoCards = [
     {
@@ -206,8 +294,8 @@ export const HomePage: React.FC = () => {
     },
   ];
 
-  // Collaborator brand names (only brand names, no side tags)
-  const brandList1 = [
+  // Collaborator brand names for horizontal marquee (only brand names)
+  const brandNames = [
     'STUDIO X',
     'MONOLITH',
     'NEO MEDIA',
@@ -216,28 +304,8 @@ export const HomePage: React.FC = () => {
     'CINE CRAFT',
     'HYPERFRAME',
     'HORIZON MEDIA',
-  ];
-
-  const brandList2 = [
-    'HYPERFRAME',
-    'HORIZON MEDIA',
-    'APEX VISION',
-    'STUDIO X',
-    'CINE CRAFT',
-    'MONOLITH',
-    'PULSE FILMS',
-    'NEO MEDIA',
-  ];
-
-  const brandList3 = [
-    'PULSE FILMS',
-    'APEX VISION',
-    'STUDIO X',
-    'NEO MEDIA',
-    'MONOLITH',
-    'HORIZON MEDIA',
-    'HYPERFRAME',
-    'CINE CRAFT',
+    'REDLINE',
+    'BLACKBOX AUDIO',
   ];
 
   return (
@@ -382,104 +450,203 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          SECTION 4: THE FIVE MINDS (Alternating Editorial Director Spread)
+          SECTION 4: MEET VISUAL X. (Scroll-Driven Interactive 3D Card Flip Deck)
           ========================================================================= */}
-      <section className="py-24 px-6 sm:px-12 lg:px-16 max-w-7xl mx-auto border-t border-[#e2e1d3]/15">
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span className="text-xs font-mono font-bold text-[#E32726] tracking-widest uppercase block">
-            ABOUT US
-          </span>
-          <h2 className="font-['Anton',sans-serif] text-[clamp(2.25rem,5vw,4.5rem)] text-[#e2e1d3] uppercase tracking-tight leading-none">
-            MEET VISUAL X.
-          </h2>
-          <p className="text-sm sm:text-base text-[#e2e1d3]/80 leading-relaxed font-sans">
-            Visual X isn't built by one person. It is built by five individuals with different strengths, different perspectives, and one shared ambition —{' '}
-            <strong className="text-white">to create work that stands out.</strong>
-          </p>
-          <div className="pt-2">
-            <span className="font-['Anton',sans-serif] text-sm tracking-widest text-[#E32726] uppercase">
-              FIVE MINDS. ONE VISION.
-            </span>
-          </div>
-        </div>
+      <section
+        ref={founderSectionRef}
+        className="relative border-t border-[#e2e1d3]/15 min-h-[250vh]"
+      >
+        {/* Pinned Sticky Viewport Container */}
+        <div className="sticky top-20 min-h-[90vh] py-16 px-6 sm:px-12 lg:px-16 flex flex-col justify-center items-center">
+          <div className="max-w-6xl mx-auto w-full">
+            {/* Header */}
+            <div className="text-center max-w-3xl mx-auto mb-8 space-y-3">
+              <span className="text-xs font-mono font-bold text-[#E32726] tracking-widest uppercase block">
+                ABOUT US
+              </span>
+              <h2 className="font-['Anton',sans-serif] text-[clamp(2.5rem,5.5vw,5rem)] text-[#e2e1d3] uppercase tracking-tight leading-none">
+                MEET VISUAL X.
+              </h2>
+              <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans max-w-2xl mx-auto">
+                Scroll through to discover the minds behind Visual X. Five individuals with different strengths, one shared ambition —{' '}
+                <strong className="text-white">to create work that stands out.</strong>
+              </p>
+            </div>
 
-        {/* Alternating Zig-Zag Founder Cards: First Photo Left, Second Photo Right, Third Left, etc. */}
-        <div className="space-y-12">
-          {founders.map((f, idx) => {
-            const isPhotoLeft = idx % 2 === 0;
-
-            return (
-              <div
-                key={f.id}
-                className="bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl p-8 sm:p-12 shadow-2xl transition-all duration-300 hover:border-[#E32726]/40"
-              >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
-                  {/* Portrait Frame */}
-                  <div
-                    className={`lg:col-span-5 ${
-                      isPhotoLeft ? 'order-1' : 'order-1 lg:order-2'
+            {/* Interactive Stepper Navigation Pills & Controls */}
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 px-2">
+              <div className="flex flex-wrap items-center gap-2">
+                {founders.map((f, idx) => (
+                  <button
+                    key={f.id}
+                    onClick={() => flipToCard(idx)}
+                    className={`px-4 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
+                      activeFounderCard === idx
+                        ? 'bg-[#E32726] text-white shadow-lg shadow-[#E32726]/40 scale-105'
+                        : 'bg-[#181818] border border-[#e2e1d3]/15 text-[#e2e1d3]/60 hover:text-white hover:border-[#e2e1d3]/30'
                     }`}
                   >
+                    <span>{f.number} // {f.name}</span>
+                  </button>
+                ))}
+              </div>
+
+              {/* Card Navigation Arrows & Counter */}
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-xs text-[#E32726] font-bold">
+                  [ CARD 0{activeFounderCard + 1} / 05 ]
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    onClick={() => flipToCard(Math.max(0, activeFounderCard - 1), 'prev')}
+                    disabled={activeFounderCard === 0 || flipPhase !== 'idle'}
+                    className="w-8 h-8 rounded-full border border-[#e2e1d3]/20 flex items-center justify-center text-[#e2e1d3] hover:border-[#E32726] hover:text-[#E32726] disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                    aria-label="Previous card"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => flipToCard(Math.min(founders.length - 1, activeFounderCard + 1), 'next')}
+                    disabled={activeFounderCard === founders.length - 1 || flipPhase !== 'idle'}
+                    className="w-8 h-8 rounded-full border border-[#e2e1d3]/20 flex items-center justify-center text-[#e2e1d3] hover:border-[#E32726] hover:text-[#E32726] disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                    aria-label="Next card"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* 3D Flip Card Deck Stage */}
+            <div className="relative [perspective:1400px]">
+              {/* Stacked Card Layer 2 (Bottom Deck Shadow) */}
+              <div
+                className="absolute inset-0 translate-y-4 scale-[0.96] bg-[#0c0c0c] border border-[#e2e1d3]/5 rounded-3xl -z-20 opacity-40 transition-all duration-500"
+                aria-hidden="true"
+              />
+              {/* Stacked Card Layer 1 (Middle Deck Shadow) */}
+              <div
+                className="absolute inset-0 translate-y-2 scale-[0.98] bg-[#141414] border border-[#e2e1d3]/10 rounded-3xl -z-10 opacity-70 transition-all duration-500"
+                aria-hidden="true"
+              />
+
+              {/* Active 3D Flipping Card */}
+              <div
+                style={{
+                  transformStyle: 'preserve-3d',
+                  transform:
+                    flipPhase === 'exit'
+                      ? flipDirection === 'next'
+                        ? 'rotateY(-85deg) scale(0.92) translateZ(-40px)'
+                        : 'rotateY(85deg) scale(0.92) translateZ(-40px)'
+                      : flipPhase === 'enter'
+                      ? flipDirection === 'next'
+                        ? 'rotateY(85deg) scale(0.92) translateZ(-40px)'
+                        : 'rotateY(-85deg) scale(0.92) translateZ(-40px)'
+                      : 'rotateY(0deg) scale(1) translateZ(0px)',
+                  opacity: flipPhase === 'idle' ? 1 : 0.25,
+                  transition:
+                    flipPhase === 'enter'
+                      ? 'none'
+                      : flipPhase === 'exit'
+                      ? 'transform 0.2s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease'
+                      : 'transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease',
+                }}
+                className="bg-[#181818] border border-[#e2e1d3]/20 rounded-3xl p-6 sm:p-12 shadow-2xl relative overflow-hidden backdrop-blur-xl"
+              >
+                {/* Decorative Background Glow in Flip Card */}
+                <div className="absolute top-0 right-0 w-80 h-80 bg-[#E32726]/10 rounded-full blur-[100px] pointer-events-none -z-10" />
+
+                {/* Card Top Progress Bar */}
+                <div className="flex items-center justify-between border-b border-[#e2e1d3]/10 pb-4 mb-6">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#E32726] animate-pulse" />
+                    <span className="font-mono text-xs text-[#E32726] font-bold tracking-widest">
+                      DIR // {currentFounder.number}
+                    </span>
+                  </div>
+
+                  {/* 5-Dash Visual Deck Indicator */}
+                  <div className="flex items-center gap-1.5">
+                    {founders.map((_, i) => (
+                      <span
+                        key={i}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                          activeFounderCard === i
+                            ? 'w-8 bg-[#E32726]'
+                            : 'w-2 bg-[#e2e1d3]/20'
+                        }`}
+                      />
+                    ))}
+                  </div>
+
+                  <span className="font-mono text-[11px] text-[#e2e1d3]/40 uppercase tracking-widest hidden sm:inline">
+                    {currentFounder.name} · VISUAL X
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
+                  {/* Portrait Frame */}
+                  <div className="lg:col-span-5">
                     <div className="relative border border-[#e2e1d3]/20 rounded-2xl overflow-hidden p-2 bg-[#121212] group">
                       <img
-                        src={f.imageSrc}
-                        alt={f.name}
-                        className="w-full aspect-[4/5] object-cover rounded-xl transition-transform duration-500 group-hover:scale-105"
+                        src={currentFounder.imageSrc}
+                        alt={currentFounder.name}
+                        className="w-full aspect-[4/5] object-cover rounded-xl transition-transform duration-700 group-hover:scale-105"
                       />
-                      <div className="absolute top-4 left-4 bg-black/85 backdrop-blur-md px-3 py-1 rounded border border-[#e2e1d3]/20">
-                        <span className="font-mono text-xs text-[#E32726] font-bold">
-                          DIR // {f.number}
+                      <div className="absolute bottom-4 left-4 right-4 bg-black/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-[#e2e1d3]/15 flex items-center justify-between">
+                        <span className="font-['Anton',sans-serif] text-base text-white tracking-wide uppercase">
+                          {currentFounder.name}
+                        </span>
+                        <span className="font-mono text-[10px] text-[#E32726] font-bold tracking-widest uppercase">
+                          {currentFounder.number} // 05
                         </span>
                       </div>
                     </div>
                   </div>
 
                   {/* Director Bio & Editorial Details */}
-                  <div
-                    className={`lg:col-span-7 space-y-6 ${
-                      isPhotoLeft ? 'order-2' : 'order-2 lg:order-1'
-                    }`}
-                  >
+                  <div className="lg:col-span-7 space-y-6">
                     <div>
-                      <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#E32726] block">
-                        {f.number} — {f.role}
+                      <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#E32726] block mb-1">
+                        {currentFounder.number} — {currentFounder.role}
                       </span>
-                      <h3 className="font-['Anton',sans-serif] text-4xl sm:text-6xl text-[#e2e1d3] tracking-tight uppercase mt-1">
-                        {f.name}
+                      <h3 className="font-['Anton',sans-serif] text-4xl sm:text-6xl text-[#e2e1d3] tracking-tight uppercase leading-none">
+                        {currentFounder.name}
                       </h3>
                     </div>
 
-                    <blockquote className="text-lg sm:text-xl font-['Caveat',cursive] text-[#e2e1d3] border-l-2 border-[#E32726] pl-4">
-                      "{f.headline}"
+                    <blockquote className="text-lg sm:text-xl font-['Caveat',cursive] text-[#e2e1d3] border-l-2 border-[#E32726] pl-4 leading-relaxed">
+                      "{currentFounder.headline}"
                     </blockquote>
 
                     <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans">
-                      {f.bio}
+                      {currentFounder.bio}
                     </p>
 
-                    <div className="pt-4 border-t border-[#e2e1d3]/10 space-y-1">
+                    <div className="pt-4 border-t border-[#e2e1d3]/10 space-y-1.5">
                       <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E32726] block">
                         Key Focus Disciplines:
                       </span>
                       <p className="text-xs font-mono text-[#e2e1d3]/70">
-                        {f.focus}
+                        {currentFounder.focus}
                       </p>
                     </div>
                   </div>
                 </div>
               </div>
-            );
-          })}
+            </div>
+          </div>
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION 5: CREATIVE COLLABORATORS (Heading on Top + Vertical Scrolling Brands)
+          SECTION 5: CREATIVE COLLABORATORS (Heading on Top + Continuous Horizontal Marquee)
           ========================================================================= */}
       <section className="py-20 border-y border-[#e2e1d3]/15 bg-[#141414] overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 sm:px-12">
+        <div className="max-w-7xl mx-auto px-6 sm:px-12 mb-10">
           {/* Heading on Top */}
-          <div className="text-center mb-12 space-y-2">
+          <div className="text-center space-y-2">
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#E32726] block">
               STUDIO NETWORK
             </span>
@@ -487,60 +654,46 @@ export const HomePage: React.FC = () => {
               Creative Collaborators
             </h2>
           </div>
+        </div>
 
-          {/* Vertical Scrolling Marquee (3 Columns with Top/Bottom Gradient Mask) */}
-          <div
-            className="relative h-60 sm:h-72 overflow-hidden"
-            style={{
-              maskImage:
-                'linear-gradient(to bottom, transparent, black 20%, black 80%, transparent)',
-              WebkitMaskImage:
-                'linear-gradient(to bottom, transparent, black 20%, black 80%, transparent)',
-            }}
-          >
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 h-full">
-              {/* Column 1: Scrolling Up */}
-              <div className="flex flex-col animate-scroll-vertical">
-                {[...brandList1, ...brandList1].map((brand, idx) => (
-                  <div
-                    key={idx}
-                    className="py-4 text-center cursor-pointer group"
-                  >
-                    <span className="font-['Anton',sans-serif] text-2xl sm:text-3xl text-[#e2e1d3]/70 group-hover:text-[#E32726] transition-colors uppercase tracking-wider block">
-                      {brand}
-                    </span>
-                  </div>
-                ))}
+        {/* Continuous Horizontal Scrolling Track with Side Gradient Fades */}
+        <div
+          className="relative w-full overflow-hidden space-y-6"
+          style={{
+            maskImage:
+              'linear-gradient(to right, transparent, black 12%, black 88%, transparent)',
+            WebkitMaskImage:
+              'linear-gradient(to right, transparent, black 12%, black 88%, transparent)',
+          }}
+        >
+          {/* Row 1: Scrolling Left */}
+          <div className="animate-scroll-horizontal flex items-center gap-12 whitespace-nowrap">
+            {[...brandNames, ...brandNames].map((brand, idx) => (
+              <div
+                key={idx}
+                className="flex items-center gap-12 group cursor-pointer"
+              >
+                <span className="font-['Anton',sans-serif] text-3xl sm:text-5xl text-[#e2e1d3]/70 group-hover:text-[#E32726] transition-colors tracking-wide uppercase">
+                  {brand}
+                </span>
+                <span className="w-2 h-2 rounded-full bg-[#E32726]/60 group-hover:bg-[#E32726]" />
               </div>
+            ))}
+          </div>
 
-              {/* Column 2: Scrolling Reverse (Down) */}
-              <div className="hidden sm:flex flex-col animate-scroll-vertical-reverse">
-                {[...brandList2, ...brandList2].map((brand, idx) => (
-                  <div
-                    key={idx}
-                    className="py-4 text-center cursor-pointer group"
-                  >
-                    <span className="font-['Anton',sans-serif] text-2xl sm:text-3xl text-[#e2e1d3]/70 group-hover:text-[#E32726] transition-colors uppercase tracking-wider block">
-                      {brand}
-                    </span>
-                  </div>
-                ))}
+          {/* Row 2: Scrolling Right (Reverse) */}
+          <div className="animate-scroll-horizontal-reverse flex items-center gap-12 whitespace-nowrap">
+            {[...brandNames, ...brandNames].reverse().map((brand, idx) => (
+              <div
+                key={idx}
+                className="flex items-center gap-12 group cursor-pointer"
+              >
+                <span className="font-['Anton',sans-serif] text-2xl sm:text-4xl text-[#e2e1d3]/50 group-hover:text-white transition-colors tracking-wide uppercase">
+                  {brand}
+                </span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#e2e1d3]/30" />
               </div>
-
-              {/* Column 3: Scrolling Up */}
-              <div className="hidden sm:flex flex-col animate-scroll-vertical">
-                {[...brandList3, ...brandList3].map((brand, idx) => (
-                  <div
-                    key={idx}
-                    className="py-4 text-center cursor-pointer group"
-                  >
-                    <span className="font-['Anton',sans-serif] text-2xl sm:text-3xl text-[#e2e1d3]/70 group-hover:text-[#E32726] transition-colors uppercase tracking-wider block">
-                      {brand}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
