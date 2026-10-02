@@ -110,11 +110,11 @@ export const Navbar: React.FC = () => {
         }`}
       >
         {/* Brand Lockup */}
-        <Link to="/" className="flex items-center z-50 group" aria-label="Visual X Home">
+        <Link to="/" className="flex items-center z-50 group py-0.5" aria-label="Visual X Home">
           <img
-            src="/assets/vx-badge.png"
-            alt="VX"
-            className="h-11 w-11 sm:h-12 sm:w-12 object-contain transition-transform duration-300 group-hover:scale-110"
+            src="/assets/visual-x-logo.png"
+            alt="Visual X"
+            className="h-7 sm:h-8 md:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
           />
         </Link>
 

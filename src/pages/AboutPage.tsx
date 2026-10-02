@@ -231,11 +231,6 @@ export const AboutPage: React.FC = () => {
           <p className="text-xs sm:text-sm text-[#e2e1d3]/60 leading-relaxed font-sans">
             Every project we take on is a collaboration between creative thinking, strategic planning, production, business, media, and storytelling. We don't believe that great work comes from working alone. It comes from bringing the right people together.
           </p>
-          <div className="pt-2">
-            <span className="font-['Anton',sans-serif] text-sm tracking-widest text-[#E32726] uppercase">
-              FIVE MINDS. ONE VISION.
-            </span>
-          </div>
         </div>
 
         {/* 5 Founder Selector Row */}

@@ -76,7 +76,7 @@ export const Footer: React.FC = () => {
         {/* Column 3: The Collective & Vision */}
         <div className="flex flex-col gap-3">
           <span className="text-[10px] font-mono uppercase tracking-widest text-[#E32726]">
-            The Five Minds
+            Studio Directors
           </span>
           <ul className="space-y-2 text-xs font-sans text-[#e2e1d3]/80">
             <li>

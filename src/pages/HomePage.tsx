@@ -64,14 +64,9 @@ export const HomePage: React.FC = () => {
   // Carousel index for What We Do
   const [whatWeDoIndex, setWhatWeDoIndex] = useState(0);
 
-  // Card Flip state for MEET VISUAL X section
+  // Stacked Cards scroll progress for MEET VISUAL X section
   const founderSectionRef = useRef<HTMLDivElement>(null);
-  const [activeFounderCard, setActiveFounderCard] = useState(0);
-  const [flipPhase, setFlipPhase] = useState<'idle' | 'exit' | 'enter'>('idle');
-  const [flipDirection, setFlipDirection] = useState<'next' | 'prev'>('next');
-  const animatingRef = useRef(false);
-  const prevCardRef = useRef(0);
-  const pendingIndexRef = useRef<number | null>(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   const founders = [
     {
@@ -126,47 +121,7 @@ export const HomePage: React.FC = () => {
     },
   ];
 
-  // Function to flip to a specific founder card with true 3D rotation
-  const flipToCard = (targetIndex: number, forcedDirection?: 'next' | 'prev') => {
-    if (targetIndex === activeFounderCard) return;
-    if (animatingRef.current) {
-      pendingIndexRef.current = targetIndex;
-      return;
-    }
-
-    const dir =
-      forcedDirection || (targetIndex > activeFounderCard ? 'next' : 'prev');
-    setFlipDirection(dir);
-    animatingRef.current = true;
-    setFlipPhase('exit');
-
-    setTimeout(() => {
-      setActiveFounderCard(targetIndex);
-      prevCardRef.current = targetIndex;
-      setFlipPhase('enter');
-
-      // Next frame: animate from enter angle to idle (0deg)
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setFlipPhase('idle');
-          setTimeout(() => {
-            animatingRef.current = false;
-            // Check if user scrolled to a further card while animating
-            if (
-              pendingIndexRef.current !== null &&
-              pendingIndexRef.current !== targetIndex
-            ) {
-              const nextTarget = pendingIndexRef.current;
-              pendingIndexRef.current = null;
-              flipToCard(nextTarget);
-            }
-          }, 300);
-        });
-      });
-    }, 200);
-  };
-
-  // Scroll listener that detects progress through the pinned MEET VISUAL X section and triggers card flips
+  // Scroll listener tracking exact progress through the pinned MEET VISUAL X section
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
@@ -176,34 +131,121 @@ export const HomePage: React.FC = () => {
         ticking = false;
         if (!founderSectionRef.current) return;
         const rect = founderSectionRef.current.getBoundingClientRect();
-        const windowHeight = window.innerHeight;
-        const totalScrollable = rect.height - windowHeight;
-
+        const totalScrollable = rect.height - window.innerHeight;
         if (totalScrollable <= 0) return;
-
-        const scrollOffset = -rect.top;
-        if (scrollOffset >= 0 && scrollOffset <= totalScrollable) {
-          const progress = scrollOffset / totalScrollable;
-          const targetIndex = Math.min(
-            founders.length - 1,
-            Math.max(0, Math.floor(progress * founders.length))
-          );
-
-          if (targetIndex !== prevCardRef.current) {
-            flipToCard(
-              targetIndex,
-              targetIndex > prevCardRef.current ? 'next' : 'prev'
-            );
-          }
-        }
+        const p = Math.min(1, Math.max(0, -rect.top / totalScrollable));
+        setScrollProgress(p);
       });
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [founders.length, activeFounderCard]);
+  }, []);
 
-  const currentFounder = founders[activeFounderCard];
+  // Determine active card for pills / step counter
+  const activeCardIndex =
+    scrollProgress < 0.16
+      ? 0
+      : scrollProgress < 0.39
+      ? 1
+      : scrollProgress < 0.62
+      ? 2
+      : scrollProgress < 0.85
+      ? 3
+      : 4;
+
+  // Scroll to a specific founder card in the stack
+  const scrollToCard = (targetIndex: number) => {
+    if (!founderSectionRef.current) return;
+    const rect = founderSectionRef.current.getBoundingClientRect();
+    const currentScrollY = window.scrollY;
+    const sectionTop = currentScrollY + rect.top;
+    const totalScrollable = rect.height - window.innerHeight;
+
+    const targetProgress =
+      targetIndex === 0
+        ? 0.02
+        : targetIndex === 1
+        ? 0.25
+        : targetIndex === 2
+        ? 0.48
+        : targetIndex === 3
+        ? 0.71
+        : 0.96;
+
+    window.scrollTo({
+      top: sectionTop + targetProgress * totalScrollable,
+      behavior: 'smooth',
+    });
+  };
+
+  // Stacked card physics: computes card transform, opacity, scale, and z-index based on scroll progress
+  const getCardStyle = (i: number, p: number) => {
+    const cardTransitions = [
+      { dismissStart: 0.06, dismissEnd: 0.22 },
+      { dismissStart: 0.29, dismissEnd: 0.45 },
+      { dismissStart: 0.52, dismissEnd: 0.68 },
+      { dismissStart: 0.75, dismissEnd: 0.91 },
+    ];
+
+    // If this card is already dismissed (moved to bottom)
+    if (i < 4 && p > cardTransitions[i].dismissEnd) {
+      return {
+        transform: 'translateY(140%) scale(0.94)',
+        opacity: 0,
+        pointerEvents: 'none' as const,
+        zIndex: 5,
+      };
+    }
+
+    // If this card is currently moving down to bottom
+    if (i < 4 && p >= cardTransitions[i].dismissStart) {
+      const rawT =
+        (p - cardTransitions[i].dismissStart) /
+        (cardTransitions[i].dismissEnd - cardTransitions[i].dismissStart);
+      const t = Math.min(1, Math.max(0, rawT));
+      const ease = t * t * (3 - 2 * t);
+      const rot = (i % 2 === 0 ? 2 : -2) * ease;
+      return {
+        transform: `translateY(${ease * 135}%) rotate(${rot}deg) scale(${
+          1 - ease * 0.04
+        })`,
+        opacity: Math.max(0, 1 - ease * 0.96),
+        pointerEvents: ease > 0.5 ? ('none' as const) : ('auto' as const),
+        zIndex: 50 - i * 5,
+      };
+    }
+
+    // Card is waiting in stack or active on top
+    let effectiveDepth = 0;
+    for (let k = 0; k < i; k++) {
+      if (k < 4) {
+        if (p < cardTransitions[k].dismissStart) {
+          effectiveDepth += 1;
+        } else if (p <= cardTransitions[k].dismissEnd) {
+          const rawT =
+            (p - cardTransitions[k].dismissStart) /
+            (cardTransitions[k].dismissEnd - cardTransitions[k].dismissStart);
+          const t = Math.min(1, Math.max(0, rawT));
+          const ease = t * t * (3 - 2 * t);
+          effectiveDepth += 1 - ease;
+        }
+      }
+    }
+
+    const depth = Math.max(0, effectiveDepth);
+    const scale = 1 - depth * 0.035;
+    const translateY = depth * 14;
+    const opacity = Math.max(0.2, 1 - depth * 0.16);
+
+    return {
+      transform: `translateY(${translateY}px) scale(${scale})`,
+      opacity,
+      pointerEvents: depth < 0.5 ? ('auto' as const) : ('none' as const),
+      zIndex: Math.round(50 - i * 5),
+    };
+  };
 
   const whatWeDoCards = [
     {
@@ -450,39 +492,39 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          SECTION 4: MEET VISUAL X. (Scroll-Driven Interactive 3D Card Flip Deck)
+          SECTION 4: MEET VISUAL X. (Scroll-Pinned Stacked Cards Deck)
           ========================================================================= */}
       <section
         ref={founderSectionRef}
-        className="relative border-t border-[#e2e1d3]/15 min-h-[250vh]"
+        className="relative border-t border-[#e2e1d3]/15 min-h-[420vh]"
       >
         {/* Pinned Sticky Viewport Container */}
-        <div className="sticky top-20 min-h-[90vh] py-16 px-6 sm:px-12 lg:px-16 flex flex-col justify-center items-center">
-          <div className="max-w-6xl mx-auto w-full">
+        <div className="sticky top-16 md:top-20 h-[calc(100vh-4rem)] md:h-[calc(100vh-5rem)] py-6 sm:py-10 px-4 sm:px-8 lg:px-12 flex flex-col justify-center items-center overflow-hidden">
+          <div className="max-w-5xl mx-auto w-full flex flex-col items-center">
             {/* Header */}
-            <div className="text-center max-w-3xl mx-auto mb-8 space-y-3">
+            <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-6 space-y-2">
               <span className="text-xs font-mono font-bold text-[#E32726] tracking-widest uppercase block">
                 ABOUT US
               </span>
-              <h2 className="font-['Anton',sans-serif] text-[clamp(2.5rem,5.5vw,5rem)] text-[#e2e1d3] uppercase tracking-tight leading-none">
+              <h2 className="font-['Anton',sans-serif] text-[clamp(2.2rem,5vw,4.5rem)] text-[#e2e1d3] uppercase tracking-tight leading-none">
                 MEET VISUAL X.
               </h2>
-              <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans max-w-2xl mx-auto">
-                Scroll through to discover the minds behind Visual X. Five individuals with different strengths, one shared ambition —{' '}
+              <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans max-w-xl mx-auto">
+                Scroll through to discover the team behind Visual X. Five individuals with different strengths, one shared ambition —{' '}
                 <strong className="text-white">to create work that stands out.</strong>
               </p>
             </div>
 
-            {/* Interactive Stepper Navigation Pills & Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 px-2">
+            {/* Stepper Navigation Pills & Controls */}
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5 px-1 w-full">
               <div className="flex flex-wrap items-center gap-2">
                 {founders.map((f, idx) => (
                   <button
                     key={f.id}
-                    onClick={() => flipToCard(idx)}
-                    className={`px-4 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
-                      activeFounderCard === idx
-                        ? 'bg-[#E32726] text-white shadow-lg shadow-[#E32726]/40 scale-105'
+                    onClick={() => scrollToCard(idx)}
+                    className={`px-3.5 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
+                      activeCardIndex === idx
+                        ? 'bg-[#E32726] text-white shadow-lg shadow-[#E32726]/40 scale-105 font-bold'
                         : 'bg-[#181818] border border-[#e2e1d3]/15 text-[#e2e1d3]/60 hover:text-white hover:border-[#e2e1d3]/30'
                     }`}
                   >
@@ -494,20 +536,20 @@ export const HomePage: React.FC = () => {
               {/* Card Navigation Arrows & Counter */}
               <div className="flex items-center gap-3">
                 <span className="font-mono text-xs text-[#E32726] font-bold">
-                  [ CARD 0{activeFounderCard + 1} / 05 ]
+                  [ CARD 0{activeCardIndex + 1} / 05 ]
                 </span>
                 <div className="flex items-center gap-1.5">
                   <button
-                    onClick={() => flipToCard(Math.max(0, activeFounderCard - 1), 'prev')}
-                    disabled={activeFounderCard === 0 || flipPhase !== 'idle'}
+                    onClick={() => scrollToCard(Math.max(0, activeCardIndex - 1))}
+                    disabled={activeCardIndex === 0}
                     className="w-8 h-8 rounded-full border border-[#e2e1d3]/20 flex items-center justify-center text-[#e2e1d3] hover:border-[#E32726] hover:text-[#E32726] disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
                     aria-label="Previous card"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
                   <button
-                    onClick={() => flipToCard(Math.min(founders.length - 1, activeFounderCard + 1), 'next')}
-                    disabled={activeFounderCard === founders.length - 1 || flipPhase !== 'idle'}
+                    onClick={() => scrollToCard(Math.min(founders.length - 1, activeCardIndex + 1))}
+                    disabled={activeCardIndex === founders.length - 1}
                     className="w-8 h-8 rounded-full border border-[#e2e1d3]/20 flex items-center justify-center text-[#e2e1d3] hover:border-[#E32726] hover:text-[#E32726] disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
                     aria-label="Next card"
                   >
@@ -517,131 +559,113 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* 3D Flip Card Deck Stage */}
-            <div className="relative [perspective:1400px]">
-              {/* Stacked Card Layer 2 (Bottom Deck Shadow) */}
-              <div
-                className="absolute inset-0 translate-y-4 scale-[0.96] bg-[#0c0c0c] border border-[#e2e1d3]/5 rounded-3xl -z-20 opacity-40 transition-all duration-500"
-                aria-hidden="true"
-              />
-              {/* Stacked Card Layer 1 (Middle Deck Shadow) */}
-              <div
-                className="absolute inset-0 translate-y-2 scale-[0.98] bg-[#141414] border border-[#e2e1d3]/10 rounded-3xl -z-10 opacity-70 transition-all duration-500"
-                aria-hidden="true"
-              />
+            {/* Stacked Cards Stage - All 5 Cards Stacked on Top of Each Other */}
+            <div className="relative w-full h-[470px] sm:h-[430px] md:h-[400px]">
+              {founders.map((f, idx) => {
+                const style = getCardStyle(idx, scrollProgress);
+                return (
+                  <div
+                    key={f.id}
+                    style={{
+                      transform: style.transform,
+                      opacity: style.opacity,
+                      zIndex: style.zIndex,
+                      pointerEvents: style.pointerEvents,
+                      transition: 'transform 0.12s ease-out, opacity 0.12s ease-out',
+                      willChange: 'transform, opacity',
+                    }}
+                    className="absolute inset-0 bg-[#181818] border border-[#e2e1d3]/20 rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl overflow-hidden backdrop-blur-xl flex flex-col justify-between"
+                  >
+                    {/* Decorative Background Glow in Card */}
+                    <div className="absolute top-0 right-0 w-80 h-80 bg-[#E32726]/10 rounded-full blur-[100px] pointer-events-none -z-10" />
 
-              {/* Active 3D Flipping Card */}
-              <div
-                style={{
-                  transformStyle: 'preserve-3d',
-                  transform:
-                    flipPhase === 'exit'
-                      ? flipDirection === 'next'
-                        ? 'rotateY(-85deg) scale(0.92) translateZ(-40px)'
-                        : 'rotateY(85deg) scale(0.92) translateZ(-40px)'
-                      : flipPhase === 'enter'
-                      ? flipDirection === 'next'
-                        ? 'rotateY(85deg) scale(0.92) translateZ(-40px)'
-                        : 'rotateY(-85deg) scale(0.92) translateZ(-40px)'
-                      : 'rotateY(0deg) scale(1) translateZ(0px)',
-                  opacity: flipPhase === 'idle' ? 1 : 0.25,
-                  transition:
-                    flipPhase === 'enter'
-                      ? 'none'
-                      : flipPhase === 'exit'
-                      ? 'transform 0.2s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease'
-                      : 'transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease',
-                }}
-                className="bg-[#181818] border border-[#e2e1d3]/20 rounded-3xl p-6 sm:p-12 shadow-2xl relative overflow-hidden backdrop-blur-xl"
-              >
-                {/* Decorative Background Glow in Flip Card */}
-                <div className="absolute top-0 right-0 w-80 h-80 bg-[#E32726]/10 rounded-full blur-[100px] pointer-events-none -z-10" />
-
-                {/* Card Top Progress Bar */}
-                <div className="flex items-center justify-between border-b border-[#e2e1d3]/10 pb-4 mb-6">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#E32726] animate-pulse" />
-                    <span className="font-mono text-xs text-[#E32726] font-bold tracking-widest">
-                      DIR // {currentFounder.number}
-                    </span>
-                  </div>
-
-                  {/* 5-Dash Visual Deck Indicator */}
-                  <div className="flex items-center gap-1.5">
-                    {founders.map((_, i) => (
-                      <span
-                        key={i}
-                        className={`h-1.5 rounded-full transition-all duration-300 ${
-                          activeFounderCard === i
-                            ? 'w-8 bg-[#E32726]'
-                            : 'w-2 bg-[#e2e1d3]/20'
-                        }`}
-                      />
-                    ))}
-                  </div>
-
-                  <span className="font-mono text-[11px] text-[#e2e1d3]/40 uppercase tracking-widest hidden sm:inline">
-                    {currentFounder.name} · VISUAL X
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
-                  {/* Portrait Frame */}
-                  <div className="lg:col-span-5">
-                    <div className="relative border border-[#e2e1d3]/20 rounded-2xl overflow-hidden p-2 bg-[#121212] group">
-                      <img
-                        src={currentFounder.imageSrc}
-                        alt={currentFounder.name}
-                        className="w-full aspect-[4/5] object-cover rounded-xl transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute bottom-4 left-4 right-4 bg-black/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-[#e2e1d3]/15 flex items-center justify-between">
-                        <span className="font-['Anton',sans-serif] text-base text-white tracking-wide uppercase">
-                          {currentFounder.name}
+                    {/* Card Top Progress Bar */}
+                    <div className="flex items-center justify-between border-b border-[#e2e1d3]/10 pb-3 mb-4">
+                      <div className="flex items-center gap-2">
+                        <span className="w-2 h-2 rounded-full bg-[#E32726] animate-pulse" />
+                        <span className="font-mono text-xs text-[#E32726] font-bold tracking-widest">
+                          DIR // {f.number}
                         </span>
-                        <span className="font-mono text-[10px] text-[#E32726] font-bold tracking-widest uppercase">
-                          {currentFounder.number} // 05
-                        </span>
+                      </div>
+
+                      {/* 5-Dash Visual Deck Indicator */}
+                      <div className="flex items-center gap-1.5">
+                        {founders.map((_, i) => (
+                          <span
+                            key={i}
+                            className={`h-1.5 rounded-full transition-all duration-300 ${
+                              activeCardIndex === i
+                                ? 'w-8 bg-[#E32726]'
+                                : 'w-2 bg-[#e2e1d3]/20'
+                            }`}
+                          />
+                        ))}
+                      </div>
+
+                      <span className="font-mono text-[11px] text-[#e2e1d3]/40 uppercase tracking-widest hidden sm:inline">
+                        {f.name} · VISUAL X
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center flex-1">
+                      {/* Portrait Frame */}
+                      <div className="hidden sm:block md:col-span-5">
+                        <div className="relative border border-[#e2e1d3]/20 rounded-2xl overflow-hidden p-2 bg-[#121212] group max-w-[260px] mx-auto md:max-w-none">
+                          <img
+                            src={f.imageSrc}
+                            alt={f.name}
+                            className="w-full aspect-[4/5] max-h-[220px] md:max-h-[260px] object-cover rounded-xl transition-transform duration-700 group-hover:scale-105"
+                          />
+                          <div className="absolute bottom-4 left-4 right-4 bg-black/85 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-[#e2e1d3]/15 flex items-center justify-between">
+                            <span className="font-['Anton',sans-serif] text-sm text-white tracking-wide uppercase">
+                              {f.name}
+                            </span>
+                            <span className="font-mono text-[10px] text-[#E32726] font-bold tracking-widest uppercase">
+                              {f.number} // 05
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Director Bio & Editorial Details */}
+                      <div className="md:col-span-7 space-y-4">
+                        <div>
+                          <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#E32726] block mb-1">
+                            {f.number} — {f.role}
+                          </span>
+                          <h3 className="font-['Anton',sans-serif] text-3xl sm:text-5xl text-[#e2e1d3] tracking-tight uppercase leading-none">
+                            {f.name}
+                          </h3>
+                        </div>
+
+                        <blockquote className="text-base sm:text-lg font-['Caveat',cursive] text-[#e2e1d3] border-l-2 border-[#E32726] pl-4 leading-snug">
+                          "{f.headline}"
+                        </blockquote>
+
+                        <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans line-clamp-3 md:line-clamp-4">
+                          {f.bio}
+                        </p>
+
+                        <div className="pt-3 border-t border-[#e2e1d3]/10 space-y-1">
+                          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E32726] block">
+                            Key Focus Disciplines:
+                          </span>
+                          <p className="text-xs font-mono text-[#e2e1d3]/70">
+                            {f.focus}
+                          </p>
+                        </div>
                       </div>
                     </div>
                   </div>
-
-                  {/* Director Bio & Editorial Details */}
-                  <div className="lg:col-span-7 space-y-6">
-                    <div>
-                      <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#E32726] block mb-1">
-                        {currentFounder.number} — {currentFounder.role}
-                      </span>
-                      <h3 className="font-['Anton',sans-serif] text-4xl sm:text-6xl text-[#e2e1d3] tracking-tight uppercase leading-none">
-                        {currentFounder.name}
-                      </h3>
-                    </div>
-
-                    <blockquote className="text-lg sm:text-xl font-['Caveat',cursive] text-[#e2e1d3] border-l-2 border-[#E32726] pl-4 leading-relaxed">
-                      "{currentFounder.headline}"
-                    </blockquote>
-
-                    <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans">
-                      {currentFounder.bio}
-                    </p>
-
-                    <div className="pt-4 border-t border-[#e2e1d3]/10 space-y-1.5">
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E32726] block">
-                        Key Focus Disciplines:
-                      </span>
-                      <p className="text-xs font-mono text-[#e2e1d3]/70">
-                        {currentFounder.focus}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION 5: CREATIVE COLLABORATORS (Heading on Top + Continuous Horizontal Marquee)
+          SECTION 5: CREATIVE COLLABORATORS (Heading on Top + Continuous 1-Line Horizontal Marquee)
           ========================================================================= */}
       <section className="py-20 border-y border-[#e2e1d3]/15 bg-[#141414] overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 sm:px-12 mb-10">
@@ -656,9 +680,9 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        {/* Continuous Horizontal Scrolling Track with Side Gradient Fades */}
+        {/* Continuous Horizontal Scrolling Track with Side Gradient Fades - 1 Line Only */}
         <div
-          className="relative w-full overflow-hidden space-y-6"
+          className="relative w-full overflow-hidden py-4"
           style={{
             maskImage:
               'linear-gradient(to right, transparent, black 12%, black 88%, transparent)',
@@ -666,32 +690,17 @@ export const HomePage: React.FC = () => {
               'linear-gradient(to right, transparent, black 12%, black 88%, transparent)',
           }}
         >
-          {/* Row 1: Scrolling Left */}
-          <div className="animate-scroll-horizontal flex items-center gap-12 whitespace-nowrap">
+          {/* Single Horizontal Row */}
+          <div className="animate-scroll-horizontal flex items-center gap-14 whitespace-nowrap">
             {[...brandNames, ...brandNames].map((brand, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-12 group cursor-pointer"
+                className="flex items-center gap-14 group cursor-pointer"
               >
-                <span className="font-['Anton',sans-serif] text-3xl sm:text-5xl text-[#e2e1d3]/70 group-hover:text-[#E32726] transition-colors tracking-wide uppercase">
+                <span className="font-['Anton',sans-serif] text-3xl sm:text-5xl md:text-6xl text-[#e2e1d3]/70 group-hover:text-[#E32726] transition-colors tracking-wide uppercase">
                   {brand}
                 </span>
-                <span className="w-2 h-2 rounded-full bg-[#E32726]/60 group-hover:bg-[#E32726]" />
-              </div>
-            ))}
-          </div>
-
-          {/* Row 2: Scrolling Right (Reverse) */}
-          <div className="animate-scroll-horizontal-reverse flex items-center gap-12 whitespace-nowrap">
-            {[...brandNames, ...brandNames].reverse().map((brand, idx) => (
-              <div
-                key={idx}
-                className="flex items-center gap-12 group cursor-pointer"
-              >
-                <span className="font-['Anton',sans-serif] text-2xl sm:text-4xl text-[#e2e1d3]/50 group-hover:text-white transition-colors tracking-wide uppercase">
-                  {brand}
-                </span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#e2e1d3]/30" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#E32726]/60 group-hover:bg-[#E32726] transition-colors" />
               </div>
             ))}
           </div>
