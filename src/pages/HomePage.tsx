@@ -498,24 +498,24 @@ export const HomePage: React.FC = () => {
         className="relative border-t border-[#e2e1d3]/15 min-h-[420vh]"
       >
         {/* Pinned Sticky Viewport Container */}
-        <div className="sticky top-16 md:top-20 h-[calc(100vh-4rem)] md:h-[calc(100vh-5rem)] py-6 sm:py-10 px-4 sm:px-8 lg:px-12 flex flex-col justify-center items-center overflow-hidden">
-          <div className="max-w-6xl mx-auto w-full flex flex-col items-center">
+        <div className="sticky top-20 flex flex-col justify-start items-center pt-2 sm:pt-4 pb-6 px-4 sm:px-6 max-w-5xl mx-auto w-full">
+          <div className="w-full flex flex-col items-center">
             {/* Header */}
-            <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-6 space-y-2">
+            <div className="text-center max-w-xl mx-auto mb-2.5 sm:mb-3 space-y-1">
               <span className="text-xs font-mono font-bold text-[#E32726] tracking-widest uppercase block">
                 ABOUT US
               </span>
-              <h2 className="font-['Anton',sans-serif] text-[clamp(2.2rem,5vw,4.5rem)] text-[#e2e1d3] uppercase tracking-tight leading-none">
+              <h2 className="font-['Anton',sans-serif] text-3xl sm:text-4xl uppercase tracking-tight text-[#e2e1d3] leading-none">
                 MEET VISUAL X.
               </h2>
-              <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans max-w-xl mx-auto">
+              <p className="text-xs sm:text-sm text-[#e2e1d3]/75 leading-normal font-sans max-w-lg mx-auto">
                 Scroll through to discover the team behind Visual X. Five individuals with different strengths, one shared ambition —{' '}
                 <strong className="text-white">to create work that stands out.</strong>
               </p>
             </div>
 
             {/* Stepper Navigation Pills & Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-5 px-1 w-full">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-3.5 px-1 w-full">
               <div className="flex flex-wrap items-center gap-2">
                 {founders.map((f, idx) => (
                   <button
@@ -559,7 +559,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Stacked Cards Stage - All 5 Cards Stacked on Top of Each Other */}
-            <div className="relative w-full h-[490px] sm:h-[460px] md:h-[430px]">
+            <div className="relative w-full h-[410px] sm:h-[400px] md:h-[390px]">
               {founders.map((f, idx) => {
                 const style = getCardStyle(idx, scrollProgress);
                 return (
@@ -573,13 +573,13 @@ export const HomePage: React.FC = () => {
                       transition: 'transform 0.12s ease-out, opacity 0.12s ease-out',
                       willChange: 'transform, opacity',
                     }}
-                    className="absolute inset-0 bg-[#181818] border border-[#e2e1d3]/20 rounded-3xl p-6 sm:p-8 md:p-9 shadow-2xl overflow-hidden backdrop-blur-xl flex flex-col justify-between"
+                    className="absolute inset-0 bg-[#181818] border border-[#e2e1d3]/20 rounded-3xl p-5 sm:p-6 md:p-7 shadow-2xl overflow-hidden backdrop-blur-xl flex flex-col justify-between"
                   >
                     {/* Decorative Background Glow in Card */}
                     <div className="absolute top-0 right-0 w-80 h-80 bg-[#E32726]/10 rounded-full blur-[100px] pointer-events-none -z-10" />
 
                     {/* Card Top Bar - Progress dashes & Name only (DIR // 05 removed) */}
-                    <div className="flex items-center justify-between border-b border-[#e2e1d3]/10 pb-3 mb-3 sm:mb-4">
+                    <div className="flex items-center justify-between border-b border-[#e2e1d3]/10 pb-2.5 mb-3 sm:mb-4">
                       <div className="flex items-center gap-2">
                         {founders.map((_, i) => (
                           <span
@@ -598,50 +598,42 @@ export const HomePage: React.FC = () => {
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 lg:gap-10 items-center flex-1">
-                      {/* Portrait Frame - Head and Face fully visible */}
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-center flex-1">
+                      {/* Portrait Frame - True vertical portrait with head & face 100% visible */}
                       <div className="md:col-span-5 flex items-center justify-center">
-                        <div className="relative border border-[#e2e1d3]/20 rounded-2xl overflow-hidden p-2 bg-[#121212] group w-full max-w-[260px] sm:max-w-[280px] md:max-w-none shadow-xl">
+                        <div className="relative border border-[#e2e1d3]/20 rounded-2xl overflow-hidden p-1.5 bg-[#121212] group w-[190px] sm:w-[210px] md:w-[230px] aspect-[3/4] shadow-2xl">
                           <img
                             src={f.imageSrc}
                             alt={f.name}
-                            className="w-full aspect-[3/4] max-h-[250px] md:max-h-[280px] object-cover object-top rounded-xl transition-transform duration-700 group-hover:scale-105"
+                            className="w-full h-full object-cover object-top rounded-xl transition-transform duration-700 group-hover:scale-105"
                           />
-                          <div className="absolute bottom-3 left-3 right-3 bg-black/85 backdrop-blur-md px-3 py-1.5 rounded-xl border border-[#e2e1d3]/15 flex items-center justify-between">
-                            <span className="font-['Anton',sans-serif] text-sm sm:text-base text-white tracking-wide uppercase">
-                              {f.name}
-                            </span>
-                            <span className="font-mono text-[10px] text-[#E32726] font-bold tracking-widest uppercase">
-                              0{idx + 1} // 05
-                            </span>
-                          </div>
                         </div>
                       </div>
 
                       {/* Director Bio & Editorial Details */}
-                      <div className="md:col-span-7 space-y-3.5 md:space-y-4">
+                      <div className="md:col-span-7 space-y-3">
                         <div>
                           <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#E32726] block mb-1">
                             {f.number} — {f.role}
                           </span>
-                          <h3 className="font-['Anton',sans-serif] text-3xl sm:text-4xl md:text-5xl text-[#e2e1d3] tracking-tight uppercase leading-none">
+                          <h3 className="font-['Anton',sans-serif] text-3xl sm:text-4xl text-[#e2e1d3] tracking-tight uppercase leading-none">
                             {f.name}
                           </h3>
                         </div>
 
-                        <blockquote className="text-base sm:text-lg font-['Caveat',cursive] text-[#e2e1d3] border-l-2 border-[#E32726] pl-4 leading-snug">
+                        <blockquote className="text-base sm:text-lg font-['Caveat',cursive] text-[#e2e1d3] border-l-2 border-[#E32726] pl-3 leading-snug">
                           "{f.headline}"
                         </blockquote>
 
-                        <p className="text-xs sm:text-sm text-[#e2e1d3]/85 leading-relaxed font-sans line-clamp-3 md:line-clamp-4">
+                        <p className="text-xs sm:text-sm text-[#e2e1d3]/85 leading-relaxed font-sans line-clamp-3">
                           {f.bio}
                         </p>
 
-                        <div className="pt-3 border-t border-[#e2e1d3]/10 space-y-1">
+                        <div className="pt-2.5 border-t border-[#e2e1d3]/10 space-y-1">
                           <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E32726] block">
                             Key Focus Disciplines:
                           </span>
-                          <p className="text-xs sm:text-sm font-mono text-[#e2e1d3]/70">
+                          <p className="text-xs font-mono text-[#e2e1d3]/70">
                             {f.focus}
                           </p>
                         </div>
