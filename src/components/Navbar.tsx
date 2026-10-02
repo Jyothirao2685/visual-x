@@ -103,10 +103,10 @@ export const Navbar: React.FC = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 px-6 sm:px-10 py-5 flex items-center justify-between ${
+        className={`fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-7xl z-50 transition-all duration-300 px-6 sm:px-8 py-3.5 flex items-center justify-between rounded-full shadow-2xl ${
           scrolled || mobileMenuOpen
-            ? 'bg-[#121212]/95 backdrop-blur-md border-b border-[#e2e1d3]/10'
-            : 'bg-transparent border-b border-white/5'
+            ? 'bg-[#181818]/95 backdrop-blur-md border border-[#e2e1d3]/20 shadow-black/80'
+            : 'bg-[#181818]/85 backdrop-blur-md border border-[#e2e1d3]/15 shadow-black/50'
         }`}
       >
         {/* Brand Lockup */}

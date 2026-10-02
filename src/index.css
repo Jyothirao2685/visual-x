@@ -60,3 +60,27 @@ html.lenis { height: auto; }
 ::-webkit-scrollbar-thumb:hover {
   background: #ff1a1a;
 }
+
+/* Vertical Scrolling Marquee for Creative Collaborators */
+@keyframes scrollVertical {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-scroll-vertical {
+  animation: scrollVertical 12s linear infinite;
+}
+
+.animate-scroll-vertical-reverse {
+  animation: scrollVertical 15s linear infinite reverse;
+}
+
+.animate-scroll-vertical:hover,
+.animate-scroll-vertical-reverse:hover {
+  animation-play-state: paused;
+}
+

@@ -1,17 +1,68 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { ImagePlaceholder } from '../components/ImagePlaceholder';
 
-export const HomePage: React.FC = () => {
-  // Founder active state for Section 3 ("Five Minds. One Vision.")
-  const [activeFounder, setActiveFounder] = useState(0); // 01 Vijay
+// Animated Counter Component with smooth cubic easing on viewport entry
+interface AnimatedCounterProps {
+  target: number;
+  suffix?: string;
+  prefix?: string;
+  duration?: number;
+}
 
-  // Carousel indexes and filters
+const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
+  target,
+  suffix = '',
+  prefix = '',
+  duration = 1800,
+}) => {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const [hasStarted, setHasStarted] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !hasStarted) {
+          setHasStarted(true);
+          let startTime: number | null = null;
+          const step = (now: number) => {
+            if (!startTime) startTime = now;
+            const progress = Math.min((now - startTime) / duration, 1);
+            // Cubic ease out
+            const easeOut = 1 - Math.pow(1 - progress, 3);
+            setCount(Math.floor(easeOut * target));
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              setCount(target);
+            }
+          };
+          requestAnimationFrame(step);
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [hasStarted, target, duration]);
+
+  const formatted = target < 10 && prefix === '' ? `0${count}` : count;
+
+  return (
+    <span ref={ref}>
+      {prefix}
+      {formatted}
+      {suffix}
+    </span>
+  );
+};
+
+export const HomePage: React.FC = () => {
+  // Carousel index for What We Do
   const [whatWeDoIndex, setWhatWeDoIndex] = useState(0);
-  const [activeProgramFilter, setActiveProgramFilter] = useState('All');
-  const [activeJourneyFilter, setActiveJourneyFilter] = useState('2024 — THE BEGINNING');
-  const [hoveredCapability, setHoveredCapability] = useState<number | null>(null);
 
   const founders = [
     {
@@ -30,7 +81,7 @@ export const HomePage: React.FC = () => {
       name: 'JACOB',
       role: 'CO-FOUNDER & OPERATIONS DIRECTOR',
       headline: 'The structure behind the creativity.',
-      bio: 'Jacob oversees the operational side of Visual X, making sure projects, people, and processes work together smoothly. He stays involved from the very start of a project, understanding every requirement before the work begins, and continues to oversee it through to completion. From coordinating teams to managing workflows and keeping projects organized, he helps turn creative plans into consistent execution. He manages the crew across every project, keeping everyone aligned, and pays close attention to the smallest details to ensure nothing is overlooked.',
+      bio: 'Jacob oversees the operational side of Visual X, making sure projects, people, and processes work together smoothly. He stays involved from the very start of a project, understanding every requirement before the work begins, and continues to oversee it through to completion. From coordinating teams to managing workflows and keeping projects organized, he helps turn creative plans into consistent execution.',
       focus: 'Operations · Team Coordination · Project Management · Workflow',
       imageSrc: '/assets/founder-3.jpg',
     },
@@ -71,7 +122,8 @@ export const HomePage: React.FC = () => {
       index: '01',
       category: 'FOR STUDENTS',
       title: 'Practical Skills & Projects',
-      description: 'Learn skills, build real projects, and showcase your talent with hands-on studio mentorship.',
+      description:
+        'Learn skills, build real projects, and showcase your talent with hands-on studio mentorship.',
       link: '/student',
       aspect: '16/9' as const,
       placeholder: 'Student Workspace & Editing Session',
@@ -81,7 +133,8 @@ export const HomePage: React.FC = () => {
       index: '02',
       category: 'FOR BRANDS',
       title: 'Creative Collaboration',
-      description: 'Collaborate with the next generation of creative talent for high-impact commercial campaigns.',
+      description:
+        'Collaborate with the next generation of creative talent for high-impact commercial campaigns.',
       link: '/brands',
       aspect: '16/9' as const,
       placeholder: 'Brand Campaign Shoot & Production',
@@ -91,7 +144,8 @@ export const HomePage: React.FC = () => {
       index: '03',
       category: 'FOR CREATORS',
       title: 'Tools & Masterclasses',
-      description: 'Explore structured courses and master Adobe Premiere Pro, color grading, lighting, and AI tools.',
+      description:
+        'Explore structured courses and master Adobe Premiere Pro, color grading, lighting, and AI tools.',
       link: '/courses',
       aspect: '16/9' as const,
       placeholder: 'Masterclass Suite & Studio Lighting',
@@ -99,94 +153,92 @@ export const HomePage: React.FC = () => {
     },
   ];
 
-  const capabilities = [
+  // Studio Capabilities from tumhid.html
+  const tumhidCapabilities = [
     {
-      index: '01',
-      title: 'Pre-Production & Creative Direction',
-      tools: 'Concept Art · Scripting · Storyboarding · Shot Planning',
-      imageSrc: '/assets/showcase-1.jpg',
-      category: 'Video Editing',
+      title: 'PRE-PRODUCTION',
+      image:
+        'https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/30104e3c-5eea-4b93-93e9-5313698a7156_1600w.webp',
+      fallback: '/assets/editorial-artdirection.webp',
+      alt: 'Pre-Production',
     },
     {
-      index: '02',
-      title: 'Cinema Editing & Color Grading',
-      tools: 'Adobe Premiere Pro · DaVinci Resolve · LUT Engineering',
-      imageSrc: '/assets/prog-editing.jpg',
-      category: 'Premiere Pro',
+      title: 'VIDEO EDITING',
+      image:
+        'https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg',
+      fallback: '/assets/editorial-matera.jpg',
+      alt: 'Video Editing',
     },
     {
-      index: '03',
-      title: 'Motion Graphics & Visual Effects',
-      tools: 'Adobe After Effects · Compositing · Title Systems',
-      imageSrc: '/assets/showcase-2.jpg',
-      category: 'Video Editing',
+      title: 'AFTER EFFECTS',
+      image:
+        'https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4734259a-bad7-422f-981e-ce01e79184f2_1600w.jpg',
+      fallback: '/assets/editorial-chance.jpg',
+      alt: 'After Effects',
     },
     {
-      index: '04',
-      title: 'Visual Identity & Graphic Design',
-      tools: 'Adobe Photoshop · Illustrator · Editorial Typography',
-      imageSrc: '/assets/prog-design.jpg',
-      category: 'Graphic Designing',
+      title: 'PHOTOSHOP',
+      image:
+        'https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/c543a9e1-f226-4ced-80b0-feb8445a75b9_1600w.jpg',
+      fallback: '/assets/editorial-silvr.jpg',
+      alt: 'Photoshop',
     },
     {
-      index: '05',
-      title: 'Audio Architecture & Sound Design',
-      tools: 'Adobe Audition · SFX Foley · Spatial Mixing',
-      imageSrc: '/assets/showcase-3.jpg',
-      category: 'Audio',
+      title: 'SOUND DESIGN',
+      image:
+        'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop',
+      fallback: '/assets/editorial-retrogrid.jpg',
+      alt: 'Sound Design',
     },
     {
-      index: '06',
-      title: 'AI Assisted Studio Pipelines',
-      tools: 'Generative Storyboards · Midjourney · Prompt Engineering',
-      imageSrc: '/assets/showcase-4.jpg',
-      category: 'All',
+      title: 'COLOR GRADING',
+      image:
+        'https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5bab247f-35d9-400d-a82b-fd87cfe913d2_1600w.webp',
+      fallback: '/assets/editorial-intramuros.webp',
+      alt: 'Color Grading',
+    },
+    {
+      title: 'AI WORKFLOWS',
+      image:
+        'https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/30104e3c-5eea-4b93-93e9-5313698a7156_1600w.webp',
+      fallback: '/assets/editorial-artdirection.webp',
+      alt: 'AI Workflows',
     },
   ];
 
-  const journeyStories: Record<string, { title: string; story: string; quote: string; aspect: '16/9'; imageSrc: string }> = {
-    '2024 — THE BEGINNING': {
-      title: 'Ours started in a classroom.',
-      story: "It was our second year of diploma. Vijay, Jacob, and Nithish — three students with a shared frustration. We saw creators around us struggling to learn photography, videography, editing, and color grading the right way — through scattered tutorials, incomplete guidance, and no real hands-on experience. We had one idea: build a platform where creators don't just watch and learn — they do and learn. A space for practical, hands-on sessions. A space where creators could learn faster, build real skills, and eventually connect with real clients.",
-      quote: 'Learn the skill. Gain the skill. Get the clients. Build the career. That was the vision. Visual X was born from it.',
-      aspect: '16/9',
-      imageSrc: '/assets/journey-1.jpg',
-    },
-    'THE STRUGGLE': {
-      title: 'No resources. No recognition. No one waiting for us.',
-      story: 'Starting something new is never easy — and we learned that the hard way. No resources. No recognition. No one waiting for us. We reached out, pitched ideas, and faced rejection after rejection. But we didn\'t stop. We started small — organizing workshops, helping students in our own college gain real, practical knowledge in multimedia.',
-      quote: 'Every "no" pushed us to get better.',
-      aspect: '16/9',
-      imageSrc: '/assets/journey-2.jpg',
-    },
-    '2025 — 26 PROVING OURSELVES': {
-      title: 'What started as an idea turned into something people noticed.',
-      story: 'The rejections didn\'t stop coming. Neither did we. We kept building, kept refining, kept showing up. Slowly, things started to shift. We organized events within our college — and what started as an idea turned into something people noticed. Our events became some of the most successful the college had seen. Students showed up. Skills were built. Confidence was earned.',
-      quote: 'We had finally proven what we set out to prove — that Visual X wasn\'t just an idea. It worked.',
-      aspect: '16/9',
-      imageSrc: '/assets/journey-3.jpg',
-    },
-    'STEPPING INTO THE REAL WORLD': {
-      title: 'A real problem worth solving, seriously and at scale.',
-      story: 'After college, we stepped outside — and the industry taught us more than we expected. We picked up new skills, faced real-world multimedia challenges, and saw firsthand how many creators were still struggling to find their footing in this space. That\'s when it hit us — this wasn\'t just a college project. This was a real gap in the market.',
-      quote: 'A real gap in the market. A real problem worth solving, seriously and at scale.',
-      aspect: '16/9',
-      imageSrc: '/assets/journey-4.jpg',
-    },
-    'TODAY — VISUAL X GOES LIVE': {
-      title: 'Three years of learning, rejection, growth, and small wins.',
-      story: 'Three years of learning. Three years of rejection, growth, and small wins that built into something bigger. Now, five people. One shared ambition. And this website — the platform we set out to build back in 2024 — is finally here. This is just the beginning of what Visual X is meant to become.',
-      quote: 'LEARN. CREATE. GROW. THAT\'S THE VISUAL X JOURNEY.',
-      aspect: '16/9',
-      imageSrc: '/assets/journey-5.jpg',
-    },
-  };
+  // Collaborator brand names (only brand names, no side tags)
+  const brandList1 = [
+    'STUDIO X',
+    'MONOLITH',
+    'NEO MEDIA',
+    'PULSE FILMS',
+    'APEX VISION',
+    'CINE CRAFT',
+    'HYPERFRAME',
+    'HORIZON MEDIA',
+  ];
 
-  const filteredCapabilities = capabilities.filter(
-    (cap) => activeProgramFilter === 'All' || cap.category === activeProgramFilter
-  );
+  const brandList2 = [
+    'HYPERFRAME',
+    'HORIZON MEDIA',
+    'APEX VISION',
+    'STUDIO X',
+    'CINE CRAFT',
+    'MONOLITH',
+    'PULSE FILMS',
+    'NEO MEDIA',
+  ];
 
-  const currentFounder = founders[activeFounder];
+  const brandList3 = [
+    'PULSE FILMS',
+    'APEX VISION',
+    'STUDIO X',
+    'NEO MEDIA',
+    'MONOLITH',
+    'HORIZON MEDIA',
+    'HYPERFRAME',
+    'CINE CRAFT',
+  ];
 
   return (
     <div className="bg-[#121212] text-[#e2e1d3] selection:bg-[#E32726] selection:text-white">
@@ -201,23 +253,8 @@ export const HomePage: React.FC = () => {
         />
 
         <div className="max-w-6xl mx-auto w-full text-center space-y-8 z-10">
-          {/* Studio Dispatch Slate Tag (Clean Editorial Style) */}
-          <div className="inline-flex items-center gap-3 px-4 py-1.5 border border-[#e2e1d3]/20 bg-[#181818]/90 backdrop-blur-md text-xs font-mono tracking-wider text-[#e2e1d3] rounded-full">
-            <span className="w-2 h-2 rounded-full bg-[#E32726] animate-pulse" />
-            <span className="text-[#E32726] font-bold uppercase">DISPATCH // 01</span>
-            <span className="text-[#e2e1d3]/30">|</span>
-            <span className="text-[#e2e1d3]">Welcome to the Visual X Community +</span>
-            <span className="hidden md:inline text-[#e2e1d3]/60 text-[11px]">· A creative space for students and creators</span>
-            <Link
-              to="/connect#community"
-              className="text-[#E32726] hover:text-white font-bold ml-1 transition-colors"
-            >
-              [JOIN]
-            </Link>
-          </div>
-
           {/* Huge Anton Headline matching 412.digital */}
-          <div className="overflow-hidden">
+          <div className="overflow-hidden pt-4">
             <h1 className="font-['Anton',sans-serif] text-[clamp(2.75rem,8.5vw,7.8rem)] uppercase leading-[0.88] tracking-tight text-[#e2e1d3]">
               WE TURN IDEAS <br />
               <span className="text-[#E32726]">INTO VISUALS.</span>
@@ -276,20 +313,20 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          SECTION 2: THE NETWORK (Continuous Editorial Statistics Strip)
+          SECTION 2: THE NETWORK (Continuous Counting Animation Metrics Strip)
           ========================================================================= */}
       <section className="border-y border-[#e2e1d3]/15 bg-[#141414] py-8 px-6 sm:px-12">
         <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#e2e1d3]/10">
           {[
-            { metric: '500+', label: 'Students Trained' },
-            { metric: '80+', label: 'Creative Workshops' },
-            { metric: '50+', label: 'Brand Campaigns' },
-            { metric: '12+', label: 'Creative Disciplines' },
-            { metric: '05', label: 'Core Studio Leads' },
+            { target: 500, suffix: '+', label: 'Students Trained' },
+            { target: 80, suffix: '+', label: 'Creative Workshops' },
+            { target: 50, suffix: '+', label: 'Brand Campaigns' },
+            { target: 12, suffix: '+', label: 'Creative Disciplines' },
+            { target: 5, suffix: '', label: 'Core Studio Leads' },
           ].map((item, idx) => (
             <div key={idx} className="p-6 text-center group">
               <span className="block font-['Anton',sans-serif] text-4xl sm:text-5xl text-[#e2e1d3] group-hover:text-[#E32726] transition-colors tracking-tight">
-                {item.metric}
+                <AnimatedCounter target={item.target} suffix={item.suffix} />
               </span>
               <span className="block text-[11px] font-mono uppercase tracking-widest text-[#e2e1d3]/50 mt-1">
                 {item.label}
@@ -345,18 +382,19 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          SECTION 4: THE FIVE MINDS (Magazine Editorial Director Spread)
+          SECTION 4: THE FIVE MINDS (Alternating Editorial Director Spread)
           ========================================================================= */}
       <section className="py-24 px-6 sm:px-12 lg:px-16 max-w-7xl mx-auto border-t border-[#e2e1d3]/15">
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
+        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <span className="text-xs font-mono font-bold text-[#E32726] tracking-widest uppercase block">
-            ABOUT US · THE PEOPLE BEHIND THE VISION
+            ABOUT US
           </span>
           <h2 className="font-['Anton',sans-serif] text-[clamp(2.25rem,5vw,4.5rem)] text-[#e2e1d3] uppercase tracking-tight leading-none">
             MEET VISUAL X.
           </h2>
           <p className="text-sm sm:text-base text-[#e2e1d3]/80 leading-relaxed font-sans">
-            Visual X isn't built by one person. It is built by five individuals with different strengths, different perspectives, and one shared ambition — <strong className="text-white">to create work that stands out.</strong>
+            Visual X isn't built by one person. It is built by five individuals with different strengths, different perspectives, and one shared ambition —{' '}
+            <strong className="text-white">to create work that stands out.</strong>
           </p>
           <div className="pt-2">
             <span className="font-['Anton',sans-serif] text-sm tracking-widest text-[#E32726] uppercase">
@@ -365,101 +403,144 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        {/* Director Navigation Strip */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
-          {founders.map((f, idx) => (
-            <button
-              key={f.id}
-              onClick={() => setActiveFounder(idx)}
-              className={`px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all cursor-pointer ${
-                activeFounder === idx
-                  ? 'bg-[#E32726] text-white shadow-lg shadow-[#E32726]/30'
-                  : 'bg-[#181818] border border-[#e2e1d3]/15 text-[#e2e1d3]/70 hover:text-white hover:border-[#e2e1d3]/40'
-              }`}
-            >
-              <span>{f.number} // {f.name}</span>
-            </button>
-          ))}
-        </div>
+        {/* Alternating Zig-Zag Founder Cards: First Photo Left, Second Photo Right, Third Left, etc. */}
+        <div className="space-y-12">
+          {founders.map((f, idx) => {
+            const isPhotoLeft = idx % 2 === 0;
 
-        {/* Widescreen Magazine Director Showcase */}
-        <div className="bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl p-8 sm:p-14 shadow-2xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Portrait Frame */}
-            <div className="lg:col-span-5">
-              <div className="relative border border-[#e2e1d3]/20 rounded-2xl overflow-hidden p-2 bg-[#121212]">
-                <ImagePlaceholder
-                  title={currentFounder.name}
-                  subtitle={currentFounder.role}
-                  aspect="4/5"
-                  theme="dark"
-                  imageSrc={currentFounder.imageSrc}
-                  className="rounded-xl"
-                />
-                <div className="absolute top-4 left-4 bg-black/80 backdrop-blur-md px-3 py-1 rounded border border-[#e2e1d3]/20">
-                  <span className="font-mono text-xs text-[#E32726] font-bold">DIR // {currentFounder.number}</span>
+            return (
+              <div
+                key={f.id}
+                className="bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl p-8 sm:p-12 shadow-2xl transition-all duration-300 hover:border-[#E32726]/40"
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
+                  {/* Portrait Frame */}
+                  <div
+                    className={`lg:col-span-5 ${
+                      isPhotoLeft ? 'order-1' : 'order-1 lg:order-2'
+                    }`}
+                  >
+                    <div className="relative border border-[#e2e1d3]/20 rounded-2xl overflow-hidden p-2 bg-[#121212] group">
+                      <img
+                        src={f.imageSrc}
+                        alt={f.name}
+                        className="w-full aspect-[4/5] object-cover rounded-xl transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute top-4 left-4 bg-black/85 backdrop-blur-md px-3 py-1 rounded border border-[#e2e1d3]/20">
+                        <span className="font-mono text-xs text-[#E32726] font-bold">
+                          DIR // {f.number}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Director Bio & Editorial Details */}
+                  <div
+                    className={`lg:col-span-7 space-y-6 ${
+                      isPhotoLeft ? 'order-2' : 'order-2 lg:order-1'
+                    }`}
+                  >
+                    <div>
+                      <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#E32726] block">
+                        {f.number} — {f.role}
+                      </span>
+                      <h3 className="font-['Anton',sans-serif] text-4xl sm:text-6xl text-[#e2e1d3] tracking-tight uppercase mt-1">
+                        {f.name}
+                      </h3>
+                    </div>
+
+                    <blockquote className="text-lg sm:text-xl font-['Caveat',cursive] text-[#e2e1d3] border-l-2 border-[#E32726] pl-4">
+                      "{f.headline}"
+                    </blockquote>
+
+                    <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans">
+                      {f.bio}
+                    </p>
+
+                    <div className="pt-4 border-t border-[#e2e1d3]/10 space-y-1">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E32726] block">
+                        Key Focus Disciplines:
+                      </span>
+                      <p className="text-xs font-mono text-[#e2e1d3]/70">
+                        {f.focus}
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-
-            {/* Director Bio & Editorial Credits */}
-            <div className="lg:col-span-7 space-y-6">
-              <div>
-                <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#E32726] block">
-                  {currentFounder.number} — {currentFounder.role}
-                </span>
-                <h3 className="font-['Anton',sans-serif] text-4xl sm:text-6xl text-[#e2e1d3] tracking-tight uppercase mt-1">
-                  {currentFounder.name}
-                </h3>
-              </div>
-
-              <blockquote className="text-lg sm:text-xl font-['Caveat',cursive] text-[#e2e1d3] border-l-2 border-[#E32726] pl-4">
-                "{currentFounder.headline}"
-              </blockquote>
-
-              <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans">
-                {currentFounder.bio}
-              </p>
-
-              <div className="pt-4 border-t border-[#e2e1d3]/10 space-y-1">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E32726] block">
-                  Key Focus Disciplines:
-                </span>
-                <p className="text-xs font-mono text-[#e2e1d3]/70">
-                  {currentFounder.focus}
-                </p>
-              </div>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION 5: PRODUCTION PARTNERS (Film Credits Style Marquee Strip)
+          SECTION 5: CREATIVE COLLABORATORS (Heading on Top + Vertical Scrolling Brands)
           ========================================================================= */}
-      <section className="py-12 border-y border-[#e2e1d3]/15 bg-[#141414]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#E32726]">
-            CREATIVE COLLABORATORS:
-          </span>
+      <section className="py-20 border-y border-[#e2e1d3]/15 bg-[#141414] overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 sm:px-12">
+          {/* Heading on Top */}
+          <div className="text-center mb-12 space-y-2">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#E32726] block">
+              STUDIO NETWORK
+            </span>
+            <h2 className="font-['Anton',sans-serif] text-3xl sm:text-5xl uppercase tracking-tight text-[#e2e1d3]">
+              Creative Collaborators
+            </h2>
+          </div>
 
-          <div className="flex flex-wrap items-center gap-6 sm:gap-12">
-            {[
-              { name: 'STUDIO X', credit: 'BRAND FILM' },
-              { name: 'MONOLITH', credit: 'PRE-PRODUCTION' },
-              { name: 'NEO MEDIA', credit: 'MOTION IDENTITY' },
-              { name: 'PULSE FILMS', credit: 'COMMERCIAL' },
-              { name: 'APEX VISION', credit: 'DOCUMENTARY' },
-            ].map((p, idx) => (
-              <div key={idx} className="flex items-center gap-2 group cursor-pointer">
-                <span className="font-['Anton',sans-serif] text-lg sm:text-xl text-[#e2e1d3]/80 group-hover:text-white transition-colors tracking-wide">
-                  {p.name}
-                </span>
-                <span className="font-mono text-[9px] text-[#e2e1d3]/40 tracking-widest">
-                  [{p.credit}]
-                </span>
+          {/* Vertical Scrolling Marquee (3 Columns with Top/Bottom Gradient Mask) */}
+          <div
+            className="relative h-60 sm:h-72 overflow-hidden"
+            style={{
+              maskImage:
+                'linear-gradient(to bottom, transparent, black 20%, black 80%, transparent)',
+              WebkitMaskImage:
+                'linear-gradient(to bottom, transparent, black 20%, black 80%, transparent)',
+            }}
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 h-full">
+              {/* Column 1: Scrolling Up */}
+              <div className="flex flex-col animate-scroll-vertical">
+                {[...brandList1, ...brandList1].map((brand, idx) => (
+                  <div
+                    key={idx}
+                    className="py-4 text-center cursor-pointer group"
+                  >
+                    <span className="font-['Anton',sans-serif] text-2xl sm:text-3xl text-[#e2e1d3]/70 group-hover:text-[#E32726] transition-colors uppercase tracking-wider block">
+                      {brand}
+                    </span>
+                  </div>
+                ))}
               </div>
-            ))}
+
+              {/* Column 2: Scrolling Reverse (Down) */}
+              <div className="hidden sm:flex flex-col animate-scroll-vertical-reverse">
+                {[...brandList2, ...brandList2].map((brand, idx) => (
+                  <div
+                    key={idx}
+                    className="py-4 text-center cursor-pointer group"
+                  >
+                    <span className="font-['Anton',sans-serif] text-2xl sm:text-3xl text-[#e2e1d3]/70 group-hover:text-[#E32726] transition-colors uppercase tracking-wider block">
+                      {brand}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Column 3: Scrolling Up */}
+              <div className="hidden sm:flex flex-col animate-scroll-vertical">
+                {[...brandList3, ...brandList3].map((brand, idx) => (
+                  <div
+                    key={idx}
+                    className="py-4 text-center cursor-pointer group"
+                  >
+                    <span className="font-['Anton',sans-serif] text-2xl sm:text-3xl text-[#e2e1d3]/70 group-hover:text-[#E32726] transition-colors uppercase tracking-wider block">
+                      {brand}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -481,12 +562,16 @@ export const HomePage: React.FC = () => {
             <button
               onClick={() => setWhatWeDoIndex(Math.max(0, whatWeDoIndex - 1))}
               className="w-10 h-10 rounded-full border border-[#e2e1d3]/20 flex items-center justify-center hover:border-[#E32726] hover:text-[#E32726] text-[#e2e1d3] transition-colors cursor-pointer"
+              aria-label="Previous"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
-              onClick={() => setWhatWeDoIndex(Math.min(whatWeDoCards.length - 1, whatWeDoIndex + 1))}
+              onClick={() =>
+                setWhatWeDoIndex(Math.min(whatWeDoCards.length - 1, whatWeDoIndex + 1))
+              }
               className="w-10 h-10 rounded-full border border-[#e2e1d3]/20 flex items-center justify-center hover:border-[#E32726] hover:text-[#E32726] text-[#e2e1d3] transition-colors cursor-pointer"
+              aria-label="Next"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -540,162 +625,53 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          SECTION 7: CAPABILITIES & SOFTWARE STACK (Interactive 412.digital hover stack)
+          SECTION 7: CURRICULUM & PRODUCTION STACK (Studio Capabilities from tumhid.html)
           ========================================================================= */}
-      <section className="py-24 px-6 sm:px-12 lg:px-16 border-t border-[#e2e1d3]/15 bg-[#141414]">
-        <div className="max-w-7xl mx-auto space-y-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <span className="text-xs font-mono font-bold text-[#E32726] tracking-widest uppercase block mb-1">
-                PRE-PRODUCTION & EDUCATION STACK
-              </span>
-              <h2 className="font-['Anton',sans-serif] text-[clamp(2rem,5vw,4.5rem)] uppercase tracking-tight text-[#e2e1d3] leading-none">
-                Capabilities & Software
-              </h2>
-            </div>
-
-            {/* Filter Pills */}
-            <div className="flex flex-wrap gap-2">
-              {['All', 'Video Editing', 'Graphic Designing', 'Audio', 'Premiere Pro'].map((filter) => (
-                <button
-                  key={filter}
-                  onClick={() => setActiveProgramFilter(filter)}
-                  className={`px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
-                    activeProgramFilter === filter
-                      ? 'bg-[#E32726] text-white shadow-md shadow-[#E32726]/30'
-                      : 'bg-white/5 border border-[#e2e1d3]/15 text-[#e2e1d3]/70 hover:text-white'
-                  }`}
-                >
-                  {filter}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Interactive Editorial Hover List with Preview Reveal */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-4">
-            <div className="lg:col-span-8">
-              <ul className="flex flex-col group/list border-t border-[#e2e1d3]/15">
-                {filteredCapabilities.map((cap, idx) => (
-                  <li
-                    key={cap.title}
-                    onMouseEnter={() => setHoveredCapability(idx)}
-                    onMouseLeave={() => setHoveredCapability(null)}
-                    className="group/item border-b border-[#e2e1d3]/15 py-6 flex flex-col sm:flex-row sm:items-center justify-between cursor-pointer transition-all duration-300"
-                  >
-                    <div className="flex items-center gap-4">
-                      <span className="font-mono text-xs text-[#E32726]">
-                        {cap.index}
-                      </span>
-                      <span className="font-['Anton',sans-serif] text-xl sm:text-2xl uppercase tracking-tight text-[#e2e1d3] transition-opacity duration-300 md:group-hover/list:opacity-25 md:group-hover/item:!opacity-100 group-hover/item:text-[#E32726]">
-                        {cap.title}
-                      </span>
-                    </div>
-
-                    <span className="text-xs font-mono text-[#e2e1d3]/50 sm:text-right mt-1 sm:mt-0 transition-opacity duration-300 md:group-hover/list:opacity-25 md:group-hover/item:!opacity-100">
-                      {cap.tools}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Side Floating Preview Frame */}
-            <div className="lg:col-span-4">
-              <div className="border border-[#e2e1d3]/15 rounded-3xl p-3 bg-[#181818]">
-                <ImagePlaceholder
-                  title={
-                    hoveredCapability !== null && filteredCapabilities[hoveredCapability]
-                      ? filteredCapabilities[hoveredCapability].title
-                      : 'Pre-Production & Adobe Suite Mastery'
-                  }
-                  subtitle={
-                    hoveredCapability !== null && filteredCapabilities[hoveredCapability]
-                      ? filteredCapabilities[hoveredCapability].tools
-                      : 'Hands-on creative tools and editorial production'
-                  }
-                  aspect="4/3"
-                  theme="dark"
-                  imageSrc={
-                    hoveredCapability !== null && filteredCapabilities[hoveredCapability]
-                      ? filteredCapabilities[hoveredCapability].imageSrc
-                      : '/assets/prog-editing.jpg'
-                  }
-                  className="rounded-2xl transition-all duration-500"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 8: THE JOURNEY · THREE YEARS. ONE VISION.
-          ========================================================================= */}
-      <section className="py-24 px-6 sm:px-12 lg:px-16 max-w-7xl mx-auto border-t border-[#e2e1d3]/15">
-        <div className="text-center space-y-4 mb-12 max-w-3xl mx-auto">
-          <span className="text-xs font-mono font-bold text-[#E32726] uppercase tracking-widest block">
-            THE JOURNEY
+      <section
+        className="flex flex-col z-20 py-24 md:py-32 relative items-center bg-[#ebebeb] justify-center w-full overflow-hidden"
+        id="capabilities"
+        style={{
+          maskImage:
+            'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
+          WebkitMaskImage:
+            'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
+        }}
+      >
+        <div className="text-center mb-10">
+          <span className="text-xs font-mono font-bold tracking-widest uppercase text-[#E32726] block mb-2">
+            CURRICULUM &amp; PRODUCTION STACK
           </span>
-          <h2 className="font-['Anton',sans-serif] text-[clamp(2.25rem,5vw,4.5rem)] text-[#e2e1d3] uppercase tracking-tight leading-none">
-            THREE YEARS. ONE VISION.
-          </h2>
-          <p className="text-xs sm:text-sm text-[#e2e1d3]/70 font-sans">
-            Every idea starts somewhere. Ours started in a classroom.
-          </p>
-          {/* Milestone Filter Tabs */}
-          <div className="flex flex-wrap justify-center gap-2 pt-2">
-            {Object.keys(journeyStories).map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveJourneyFilter(tab)}
-                className={`px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
-                  activeJourneyFilter === tab
-                    ? 'bg-[#E32726] text-white shadow-md shadow-[#E32726]/30'
-                    : 'bg-white/5 border border-[#e2e1d3]/15 text-[#e2e1d3]/70 hover:text-white'
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
-          </div>
+          <h3 className="font-['Anton',sans-serif] text-3xl md:text-5xl uppercase tracking-tight text-[#111111]">
+            Studio Capabilities
+          </h3>
         </div>
 
-        {/* Selected Journey Story Editorial Card */}
-        <div className="bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl p-8 sm:p-12 max-w-5xl mx-auto shadow-2xl">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <div className="md:col-span-5">
-              <ImagePlaceholder
-                title={activeJourneyFilter}
-                subtitle="Milestone snapshot & workshop session"
-                aspect="4/3"
-                theme="dark"
-                imageSrc={journeyStories[activeJourneyFilter].imageSrc}
-                className="rounded-2xl"
-              />
-            </div>
-            <div className="md:col-span-7 space-y-4">
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#E32726]">
-                {activeJourneyFilter}
+        <ul className="w-full flex flex-col items-center justify-center group/list">
+          {tumhidCapabilities.map((item, idx) => (
+            <li
+              key={idx}
+              className="group/item relative w-full text-center flex items-center justify-center py-2 md:py-1"
+            >
+              <span className="font-['Anton',sans-serif] text-[clamp(2.5rem,8vw,8rem)] leading-[0.85] uppercase tracking-tighter text-[#111111] md:text-[#c4c4c4] transition-all duration-500 ease-out md:group-hover/list:opacity-20 md:group-hover/item:!opacity-100 md:group-hover/item:!text-[#111111] cursor-pointer inline-block z-20 relative">
+                {item.title}
               </span>
-              <h3 className="font-['Anton',sans-serif] text-2xl sm:text-3xl text-[#e2e1d3] uppercase tracking-tight">
-                {journeyStories[activeJourneyFilter].title}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans">
-                {journeyStories[activeJourneyFilter].story}
-              </p>
-              <div className="p-4 rounded-xl bg-[#121212] border-l-4 border-[#E32726]">
-                <p className="text-xs font-sans italic text-[#e2e1d3]/90">
-                  "{journeyStories[activeJourneyFilter].quote}"
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+              <img
+                src={item.image}
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  target.onerror = null;
+                  target.src = item.fallback;
+                }}
+                alt={item.alt}
+                className="hidden md:block absolute left-4 top-1/2 -translate-y-1/2 w-[22vw] max-w-[380px] aspect-[16/10] object-cover rounded-2xl opacity-0 md:group-hover/item:opacity-100 transition-all duration-500 ease-out pointer-events-none z-10 shadow-[0_20px_50px_rgba(0,0,0,0.4)] scale-95 md:group-hover/item:scale-100 will-change-transform"
+              />
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* =========================================================================
-          SECTION 9: STUDIO INTAKE / CALL FOR CREATORS (Editorial Spread)
+          SECTION 8: STUDIO INTAKE / CALL FOR CREATORS (Editorial Spread)
           ========================================================================= */}
       <section className="py-24 px-6 sm:px-12 lg:px-16 border-t border-[#e2e1d3]/15 bg-[#141414]">
         <div className="max-w-6xl mx-auto bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl p-8 sm:p-14 shadow-2xl">
