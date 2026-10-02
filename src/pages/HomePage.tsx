@@ -75,8 +75,12 @@ export const HomePage: React.FC = () => {
       name: 'VIJAY',
       role: 'FOUNDER & CREATIVE DIRECTOR',
       headline: 'The creative force behind Visual X.',
-      bio: 'Vijay leads the overall creative vision of the company, turning ideas into concepts and concepts into visual experiences. From defining the visual direction of a project to exploring new creative possibilities, he focuses on making sure every piece of work has its own identity.',
-      focus: 'Creative Direction · Concept Development · Visual Identity · Creative Strategy',
+      bioParagraphs: [
+        'Vijay leads the overall creative vision of the company, turning ideas into concepts and concepts into visual experiences.',
+        'From defining the visual direction of a project to exploring new creative possibilities, he focuses on making sure every piece of work has its own identity.',
+      ],
+      focus:
+        'Creative Direction · Concept Development · Visual Identity · Creative Strategy',
       imageSrc: '/assets/founder-2.jpg',
     },
     {
@@ -85,7 +89,11 @@ export const HomePage: React.FC = () => {
       name: 'JACOB',
       role: 'CO-FOUNDER & OPERATIONS DIRECTOR',
       headline: 'The structure behind the creativity.',
-      bio: 'Jacob oversees the operational side of Visual X, making sure projects, people, and processes work together smoothly. He stays involved from the very start of a project, understanding every requirement before the work begins, and continues to oversee it through to completion. From coordinating teams to managing workflows and keeping projects organized, he helps turn creative plans into consistent execution.',
+      bioParagraphs: [
+        'Jacob oversees the operational side of Visual X, making sure projects, people, and processes work together smoothly.',
+        'He stays involved from the very start of a project, understanding every requirement before the work begins, and continues to oversee it through to completion. From coordinating teams to managing workflows and keeping projects organized, he helps turn creative plans into consistent execution.',
+        'He manages the crew across every project, keeping everyone aligned, and pays close attention to the smallest details to ensure nothing is overlooked.',
+      ],
       focus: 'Operations · Team Coordination · Project Management · Workflow',
       imageSrc: '/assets/founder-3.jpg',
     },
@@ -95,7 +103,10 @@ export const HomePage: React.FC = () => {
       name: 'NITHISH',
       role: 'CO-FOUNDER & PRODUCTION DIRECTOR',
       headline: 'Where ideas become reality.',
-      bio: 'Nithish leads the production side of Visual X, bringing creative concepts into the real world through planning, execution, and production management. He focuses on making sure every project is properly planned, efficiently executed, and delivered to the standard Visual X aims for.',
+      bioParagraphs: [
+        'Nithish leads the production side of Visual X, bringing creative concepts into the real world through planning, execution, and production management.',
+        'He focuses on making sure every project is properly planned, efficiently executed, and delivered to the standard Visual X aims for.',
+      ],
       focus: 'Production · Planning · Execution · Production Management',
       imageSrc: '/assets/founder-4.jpg',
     },
@@ -105,7 +116,10 @@ export const HomePage: React.FC = () => {
       name: 'ABHIRAJ',
       role: 'CO-PARTNER & BUSINESS DEVELOPMENT LEAD',
       headline: 'Building opportunities beyond the frame.',
-      bio: 'Abhiraj focuses on the business side of Visual X — building relationships, exploring collaborations, connecting with clients, and identifying opportunities for growth. His role is to help Visual X move beyond individual projects and build long-term creative partnerships.',
+      bioParagraphs: [
+        'Abhiraj focuses on the business side of Visual X — building relationships, exploring collaborations, connecting with clients, and identifying opportunities for growth.',
+        'His role is to help Visual X move beyond individual projects and build long-term creative partnerships.',
+      ],
       focus: 'Business Development · Client Relations · Partnerships · Growth',
       imageSrc: '/assets/founder-1.jpg',
     },
@@ -115,7 +129,10 @@ export const HomePage: React.FC = () => {
       name: 'AZHAR',
       role: 'CO-PARTNER & MEDIA & CONTENT HEAD',
       headline: 'The voice and visual presence of Visual X.',
-      bio: 'Azhar leads the media and content direction of Visual X, focusing on how the brand communicates, presents its work, and connects with its audience. From social media content to creative campaigns, he works on building a consistent and recognizable digital presence for Visual X.',
+      bioParagraphs: [
+        'Azhar leads the media and content direction of Visual X, focusing on how the brand communicates, presents its work, and connects with its audience.',
+        'From social media content to creative campaigns, he works on building a consistent and recognizable digital presence for Visual X.',
+      ],
       focus: 'Media · Content Strategy · Social Media · Digital Presence',
       imageSrc: '/assets/founder-5.jpg',
     },
@@ -492,75 +509,38 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          SECTION 4: MEET VISUAL X. (Scroll-Pinned Stacked Cards Deck)
+          SECTION 4: ABOUT US (The People Behind the Vision · Meet Visual X)
           ========================================================================= */}
-      <section
-        ref={founderSectionRef}
-        className="relative border-t border-[#e2e1d3]/15 min-h-[420vh]"
-      >
-        {/* Pinned Sticky Viewport Container */}
-        <div className="sticky top-16 md:top-20 h-[calc(100vh-4rem)] md:h-[calc(100vh-5rem)] py-6 sm:py-10 px-4 sm:px-8 lg:px-12 flex flex-col justify-center items-center overflow-hidden">
-          <div className="max-w-5xl mx-auto w-full flex flex-col items-center">
-            {/* Header */}
-            <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-6 space-y-2">
-              <span className="text-xs font-mono font-bold text-[#E32726] tracking-widest uppercase block">
-                ABOUT US
-              </span>
-              <h2 className="font-['Anton',sans-serif] text-[clamp(2.2rem,5vw,4.5rem)] text-[#e2e1d3] uppercase tracking-tight leading-none">
-                MEET VISUAL X.
-              </h2>
-              <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans max-w-xl mx-auto">
-                Scroll through to discover the team behind Visual X. Five individuals with different strengths, one shared ambition —{' '}
-                <strong className="text-white">to create work that stands out.</strong>
-              </p>
-            </div>
+      <section className="relative border-t border-[#e2e1d3]/15">
+        {/* Intro Block matching user's exact specification */}
+        <div className="pt-24 pb-16 px-6 sm:px-12 max-w-4xl mx-auto text-center space-y-6">
+          <span className="text-xs font-mono font-bold text-[#E32726] tracking-widest uppercase block">
+            ABOUT US
+          </span>
+          <h2 className="font-['Anton',sans-serif] text-[clamp(2.5rem,6.5vw,5.5rem)] text-[#e2e1d3] uppercase tracking-tight leading-[0.92]">
+            THE PEOPLE <br />
+            BEHIND THE VISION. <br />
+            <span className="text-[#E32726]">MEET VISUAL X.</span>
+          </h2>
+          <div className="space-y-4 text-sm sm:text-base text-[#e2e1d3]/85 leading-relaxed font-sans max-w-2xl mx-auto pt-2">
+            <p>Visual X isn't built by one person.</p>
+            <p>
+              It is built by five individuals with different strengths, different perspectives, and one shared ambition —{' '}
+              <strong className="text-white">to create work that stands out.</strong>
+            </p>
+            <p>
+              Every project we take on is a collaboration between creative thinking, strategic planning, production, business, media, and storytelling.
+            </p>
+            <p>We don't believe that great work comes from working alone.</p>
+            <p className="text-[#E32726] font-semibold">It comes from bringing the right people together.</p>
+          </div>
+        </div>
 
-            {/* Stepper Navigation Pills & Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-5 px-1 w-full">
-              <div className="flex flex-wrap items-center gap-2">
-                {founders.map((f, idx) => (
-                  <button
-                    key={f.id}
-                    onClick={() => scrollToCard(idx)}
-                    className={`px-3.5 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
-                      activeCardIndex === idx
-                        ? 'bg-[#E32726] text-white shadow-lg shadow-[#E32726]/40 scale-105 font-bold'
-                        : 'bg-[#181818] border border-[#e2e1d3]/15 text-[#e2e1d3]/60 hover:text-white hover:border-[#e2e1d3]/30'
-                    }`}
-                  >
-                    <span>{f.number} // {f.name}</span>
-                  </button>
-                ))}
-              </div>
-
-              {/* Card Navigation Arrows & Counter */}
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-[#E32726] font-bold">
-                  [ CARD 0{activeCardIndex + 1} / 05 ]
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    onClick={() => scrollToCard(Math.max(0, activeCardIndex - 1))}
-                    disabled={activeCardIndex === 0}
-                    className="w-8 h-8 rounded-full border border-[#e2e1d3]/20 flex items-center justify-center text-[#e2e1d3] hover:border-[#E32726] hover:text-[#E32726] disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                    aria-label="Previous card"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => scrollToCard(Math.min(founders.length - 1, activeCardIndex + 1))}
-                    disabled={activeCardIndex === founders.length - 1}
-                    className="w-8 h-8 rounded-full border border-[#e2e1d3]/20 flex items-center justify-center text-[#e2e1d3] hover:border-[#E32726] hover:text-[#E32726] disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                    aria-label="Next card"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Stacked Cards Stage - All 5 Cards Stacked on Top of Each Other */}
-            <div className="relative w-full h-[470px] sm:h-[430px] md:h-[400px]">
+        {/* Pinned Stacked Cards Track */}
+        <div ref={founderSectionRef} className="relative min-h-[440vh]">
+          {/* Pinned Sticky Stage - Full Viewport Deck */}
+          <div className="sticky top-20 h-[calc(100vh-5.5rem)] flex flex-col justify-center items-center px-4 sm:px-8 lg:px-12 overflow-hidden">
+            <div className="relative w-full max-w-5xl h-[620px] sm:h-[570px] md:h-[530px]">
               {founders.map((f, idx) => {
                 const style = getCardStyle(idx, scrollProgress);
                 return (
@@ -574,83 +554,57 @@ export const HomePage: React.FC = () => {
                       transition: 'transform 0.12s ease-out, opacity 0.12s ease-out',
                       willChange: 'transform, opacity',
                     }}
-                    className="absolute inset-0 bg-[#181818] border border-[#e2e1d3]/20 rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl overflow-hidden backdrop-blur-xl flex flex-col justify-between"
+                    className="absolute inset-0 bg-[#161616] border border-[#e2e1d3]/15 rounded-3xl p-6 sm:p-10 md:p-12 shadow-2xl flex flex-col justify-between overflow-hidden backdrop-blur-xl"
                   >
-                    {/* Decorative Background Glow in Card */}
+                    {/* Subtle Crimson Glow */}
                     <div className="absolute top-0 right-0 w-80 h-80 bg-[#E32726]/10 rounded-full blur-[100px] pointer-events-none -z-10" />
 
-                    {/* Card Top Progress Bar */}
-                    <div className="flex items-center justify-between border-b border-[#e2e1d3]/10 pb-3 mb-4">
-                      <div className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-[#E32726] animate-pulse" />
-                        <span className="font-mono text-xs text-[#E32726] font-bold tracking-widest">
-                          DIR // {f.number}
-                        </span>
-                      </div>
-
-                      {/* 5-Dash Visual Deck Indicator */}
-                      <div className="flex items-center gap-1.5">
-                        {founders.map((_, i) => (
-                          <span
-                            key={i}
-                            className={`h-1.5 rounded-full transition-all duration-300 ${
-                              activeCardIndex === i
-                                ? 'w-8 bg-[#E32726]'
-                                : 'w-2 bg-[#e2e1d3]/20'
-                            }`}
-                          />
-                        ))}
-                      </div>
-
-                      <span className="font-mono text-[11px] text-[#e2e1d3]/40 uppercase tracking-widest hidden sm:inline">
-                        {f.name} · VISUAL X
+                    {/* FIVE MINDS. ONE VISION. */}
+                    <div className="border-b border-[#e2e1d3]/10 pb-3 mb-2">
+                      <span className="font-['Anton',sans-serif] text-sm sm:text-base text-[#E32726] tracking-widest uppercase">
+                        FIVE MINDS. ONE VISION.
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center flex-1">
-                      {/* Portrait Frame */}
-                      <div className="hidden sm:block md:col-span-5">
-                        <div className="relative border border-[#e2e1d3]/20 rounded-2xl overflow-hidden p-2 bg-[#121212] group max-w-[260px] mx-auto md:max-w-none">
+                    {/* Card Content Grid */}
+                    <div className="flex flex-col sm:grid sm:grid-cols-12 gap-6 md:gap-10 items-center flex-1 py-2 overflow-y-auto sm:overflow-visible">
+                      {/* Portrait Frame - Clean, No Badges */}
+                      <div className="sm:col-span-4 lg:col-span-5 flex justify-center sm:justify-start shrink-0">
+                        <div className="relative border border-[#e2e1d3]/15 rounded-2xl overflow-hidden p-1.5 sm:p-2 bg-[#101010] w-28 h-28 sm:w-full sm:max-w-[280px] sm:aspect-[4/5] shadow-lg">
                           <img
                             src={f.imageSrc}
                             alt={f.name}
-                            className="w-full aspect-[4/5] max-h-[220px] md:max-h-[260px] object-cover rounded-xl transition-transform duration-700 group-hover:scale-105"
+                            className="w-full h-full object-cover rounded-xl"
                           />
-                          <div className="absolute bottom-4 left-4 right-4 bg-black/85 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-[#e2e1d3]/15 flex items-center justify-between">
-                            <span className="font-['Anton',sans-serif] text-sm text-white tracking-wide uppercase">
-                              {f.name}
-                            </span>
-                            <span className="font-mono text-[10px] text-[#E32726] font-bold tracking-widest uppercase">
-                              {f.number} // 05
-                            </span>
-                          </div>
                         </div>
                       </div>
 
-                      {/* Director Bio & Editorial Details */}
-                      <div className="md:col-span-7 space-y-4">
+                      {/* Editorial Content */}
+                      <div className="w-full sm:col-span-8 lg:col-span-7 space-y-3 sm:space-y-4 text-center sm:text-left">
                         <div>
-                          <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#E32726] block mb-1">
-                            {f.number} — {f.role}
-                          </span>
-                          <h3 className="font-['Anton',sans-serif] text-3xl sm:text-5xl text-[#e2e1d3] tracking-tight uppercase leading-none">
-                            {f.name}
+                          <h3 className="font-['Anton',sans-serif] text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#e2e1d3] tracking-tight uppercase leading-none">
+                            {f.number} — {f.name}
                           </h3>
+                          <span className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-[#E32726] block mt-1.5">
+                            {f.role}
+                          </span>
                         </div>
 
                         <blockquote className="text-base sm:text-lg font-['Caveat',cursive] text-[#e2e1d3] border-l-2 border-[#E32726] pl-4 leading-snug">
                           "{f.headline}"
                         </blockquote>
 
-                        <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans line-clamp-3 md:line-clamp-4">
-                          {f.bio}
-                        </p>
+                        <div className="space-y-2 text-xs sm:text-sm text-[#e2e1d3]/85 leading-relaxed font-sans">
+                          {f.bioParagraphs.map((para, pIdx) => (
+                            <p key={pIdx}>{para}</p>
+                          ))}
+                        </div>
 
                         <div className="pt-3 border-t border-[#e2e1d3]/10 space-y-1">
-                          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E32726] block">
-                            Key Focus Disciplines:
+                          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#E32726] block">
+                            Focus:
                           </span>
-                          <p className="text-xs font-mono text-[#e2e1d3]/70">
+                          <p className="text-xs sm:text-sm font-mono text-[#e2e1d3]/70">
                             {f.focus}
                           </p>
                         </div>
