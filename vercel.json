@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/tumhid", "destination": "/tumhid.html" },
+    { "source": "/((?!assets/|tumhid\\.html|.*\\..*).*)", "destination": "/index.html" }
+  ]
+}

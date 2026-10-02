@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual X | Pre-Production Creative Studio & Academy</title>
+<link rel="icon" type="image/png" href="/assets/vx-badge.png">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Iconify -->
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+<!-- GSAP & Lenis -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+
+<!-- Liquid Glass Script -->
+<script src="https://www.aura.build/FxFilter.js"></script>
+
+<style>
+/* Essential Lenis Scroll Resets (Required by library structure) */
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-scrolling iframe { pointer-events: none; }
+
+/* Border Gradient Styling */
+.border-gradient {
+  position: relative;
+}
+
+.border-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  padding: 1px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  background: linear-gradient(225deg,
+      rgba(255, 255, 255, 0.0) 0%,
+      rgba(255, 255, 255, 0.25) 50%,
+      rgba(255, 255, 255, 0.0) 100%);
+}
+</style>
+
+<!-- Sequence Animation on Scroll Script -->
+<script>
+  (function () {
+    const style = document.createElement("style");
+    style.textContent = `
+      .animate-on-scroll { animation-play-state: paused !important; }
+      .animate-on-scroll.animate { animation-play-state: running !important; }
+    `;
+    document.head.appendChild(style);
+
+    const once = true;
+
+    if (!window.__inViewIO) {
+      window.__inViewIO = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("animate");
+            if (once) window.__inViewIO.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2, rootMargin: "0px 0px -10% 0px" });
+    }
+
+    window.initInViewAnimations = function (selector = ".animate-on-scroll") {
+      document.querySelectorAll(selector).forEach((el) => {
+        window.__inViewIO.observe(el);
+      });
+    };
+
+    document.addEventListener("DOMContentLoaded", () => initInViewAnimations());
+  })();
+</script>
+
+<style>
+  @keyframes animationIn {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+      filter: blur(8px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0px);
+    }
+  }
+</style>
+</head>
+
+<body class="text-[#e2e1d3] antialiased overflow-x-hidden selection:bg-[#E32726] selection:text-white font-['Inter',sans-serif] z-40 bg-[#121212] scroll-smooth">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-50 px-6 py-6 mix-blend-difference flex justify-between items-center transition-transform duration-300" id="header">
+        <a href="/" class="flex items-center z-50 group" aria-label="Visual X Home">
+            <img src="./assets/vx-badge.png" onerror="this.onerror=null;this.src='https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg'" alt="Visual X" class="h-11 w-11 md:h-12 md:w-12 object-contain transition-transform group-hover:scale-110">
+        </a>
+
+        <button class="relative z-50 w-8 h-4 flex flex-col justify-between items-end group focus:outline-none cursor-pointer" aria-label="Toggle Menu" id="menu-btn">
+            <span id="hamburger-line-1" class="w-full h-[2px] bg-[#e2e1d3] origin-center transition-all duration-300 ease-in-out"></span>
+            <span id="hamburger-line-2" class="w-3/4 h-[2px] bg-[#e2e1d3] origin-center transition-all duration-300 ease-in-out group-hover:w-full"></span>
+            <span id="hamburger-line-3" class="w-full h-[2px] bg-[#e2e1d3] origin-center transition-all duration-300 ease-in-out"></span>
+        </button>
+    </header>
+
+    <!-- Fullscreen Menu Overlay -->
+    <div class="fixed flex flex-col transition-opacity duration-500 ease-in-out z-40 pr-10 pl-10 top-0 right-0 bottom-0 left-0 gap-x-6 gap-y-6 justify-center opacity-0 pointer-events-none bg-[#121212]" id="menu-overlay">
+        <nav class="flex flex-col text-[clamp(2rem,6vw,5rem)] uppercase leading-none tracking-tight font-['Anton',sans-serif] text-left gap-x-6 gap-y-6 text-[#e2e1d3]">
+            <a href="/#works" class="relative inline-block w-fit translate-y-8 opacity-0 menu-item after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-[1px] after:bottom-0 after:left-0 after:bg-current after:origin-bottom-right after:transition-transform after:duration-[400ms] after:ease-[cubic-bezier(0.86,0,0.07,1)] hover:after:scale-x-100 hover:after:origin-bottom-left hover:text-[#E32726] transition-colors">
+                <span class="text-xs font-mono text-[#E32726] mr-4 align-middle">01</span>Work
+            </a>
+            <a href="/about" class="relative inline-block w-fit translate-y-8 opacity-0 menu-item after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-[1px] after:bottom-0 after:left-0 after:bg-current after:origin-bottom-right after:transition-transform after:duration-[400ms] after:ease-[cubic-bezier(0.86,0,0.07,1)] hover:after:scale-x-100 hover:after:origin-bottom-left hover:text-[#E32726] transition-colors">
+                <span class="text-xs font-mono text-[#E32726] mr-4 align-middle">02</span>Studio & The Five Minds
+            </a>
+            <a href="/#capabilities" class="relative inline-block w-fit translate-y-8 opacity-0 menu-item after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-[1px] after:bottom-0 after:left-0 after:bg-current after:origin-bottom-right after:transition-transform after:duration-[400ms] after:ease-[cubic-bezier(0.86,0,0.07,1)] hover:after:scale-x-100 hover:after:origin-bottom-left hover:text-[#E32726] transition-colors">
+                <span class="text-xs font-mono text-[#E32726] mr-4 align-middle">03</span>Capabilities & Software
+            </a>
+            <a href="/courses" class="relative inline-block w-fit translate-y-8 opacity-0 menu-item after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-[1px] after:bottom-0 after:left-0 after:bg-current after:origin-bottom-right after:transition-transform after:duration-[400ms] after:ease-[cubic-bezier(0.86,0,0.07,1)] hover:after:scale-x-100 hover:after:origin-bottom-left hover:text-[#E32726] transition-colors">
+                <span class="text-xs font-mono text-[#E32726] mr-4 align-middle">04</span>Academy & Courses
+            </a>
+            <a href="/student" class="relative inline-block w-fit translate-y-8 opacity-0 menu-item after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-[1px] after:bottom-0 after:left-0 after:bg-current after:origin-bottom-right after:transition-transform after:duration-[400ms] after:ease-[cubic-bezier(0.86,0,0.07,1)] hover:after:scale-x-100 hover:after:origin-bottom-left hover:text-[#E32726] transition-colors">
+                <span class="text-xs font-mono text-[#E32726] mr-4 align-middle">05</span>Student Platform
+            </a>
+            <a href="/connect" class="relative inline-block w-fit translate-y-8 opacity-0 menu-item after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-[1px] after:bottom-0 after:left-0 after:bg-current after:origin-bottom-right after:transition-transform after:duration-[400ms] after:ease-[cubic-bezier(0.86,0,0.07,1)] hover:after:scale-x-100 hover:after:origin-bottom-left hover:text-[#E32726] transition-colors">
+                <span class="text-xs font-mono text-[#E32726] mr-4 align-middle">06</span>Contact & Community
+            </a>
+        </nav>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="min-h-screen flex justify-center overflow-hidden w-full pt-20 pb-16 relative items-center" id="hero">
+            <div class="text-center w-full max-w-[94vw] mx-auto relative flex flex-col items-center justify-center">
+                <!-- Parallax Glow with "VX" Display -->
+                <div class="absolute inset-0 flex justify-center items-center pointer-events-none z-0">
+                    <div class="text-[clamp(10rem,40vw,45rem)] font-['Anton',sans-serif] leading-none text-[#ff0a2f] blur-[40px] md:blur-[60px] opacity-70 select-none mix-blend-screen" id="hero-glow">
+                        VX
+                    </div>
+                </div>
+
+                <div class="relative z-10 max-w-[90vw] md:max-w-[78vw] text-center w-full">
+
+                    <h1 class="font-['Anton',sans-serif] text-[clamp(3.5rem,10.5vw,11.5rem)] uppercase text-[#e2e1d3] leading-[0.88] tracking-tight text-center">
+                        <div class="overflow-hidden text-center w-full">
+                            <span class="inline-block translate-y-full title-word">WE</span>
+                            <span class="inline-block translate-y-full title-word">TURN</span>
+                            <span class="inline-block translate-y-full title-word">IDEAS</span>
+                        </div>
+                        <div class="overflow-hidden text-center w-full">
+                            <span class="inline-block translate-y-full title-word">INTO</span>
+                            <span class="inline-block translate-y-full title-word text-[#ff1a1a]">VISUALS.</span>
+                        </div>
+                    </h1>
+
+                    <p class="mt-8 text-sm md:text-base text-[#e2e1d3]/80 max-w-2xl mx-auto leading-relaxed font-sans [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+                        Visual X is a creative media studio where ideas become powerful visual experiences. We combine creative direction, visual storytelling, design, photography, videography, and digital content.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap justify-center items-center gap-4 font-mono text-xs uppercase tracking-widest [animation:animationIn_0.8s_ease-out_0.1s_both] animate-on-scroll">
+                        <a href="/student?tab=register" class="px-8 py-3.5 rounded-full bg-[#E32726] hover:bg-[#c9201f] text-white font-bold transition-all shadow-lg shadow-[#E32726]/30 hover:scale-105">
+                            Join Now →
+                        </a>
+                        <a href="#intro" class="px-8 py-3.5 rounded-full border border-[#e2e1d3]/20 bg-white/5 hover:bg-white/10 text-[#e2e1d3] transition-all">
+                            Explore Studio
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Video Intro -->
+        <section class="relative w-full min-h-screen py-24 px-4 flex justify-center items-center bg-[#0d1210] overflow-hidden" id="intro" style="mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);">
+            <div class="absolute left-0 top-0 w-[40%] h-full bg-[#ff1a1a]/20 blur-[150px] pointer-events-none rounded-r-full transform -translate-x-1/2"></div>
+            <div class="absolute right-0 top-0 w-[40%] h-full bg-[#ff1a1a]/20 blur-[150px] pointer-events-none rounded-l-full transform translate-x-1/2"></div>
+            
+            <div class="relative z-10 flex flex-col items-center justify-center font-['Anton',sans-serif] uppercase text-[#ff1a1a] leading-[0.85] text-[clamp(3.8rem,11.5vw,11.5rem)] tracking-tight text-center select-none" style="text-shadow: 0 0 40px rgba(255,26,26,0.5), 0 0 80px rgba(255,26,26,0.2)">
+                
+                <div class="relative whitespace-nowrap">
+                    A CULTURE DRIVEN
+                    <svg class="absolute left-[15%] -bottom-[10%] w-[35%] h-auto text-white/95 drop-shadow-md z-20" viewBox="0 0 100 20" fill="none" stroke="currentColor" stroke-linecap="round">
+                        <path d="M0 10 Q 50 0 100 15" stroke-width="4"></path>
+                        <path d="M5 13 Q 50 3 95 18" stroke-width="2" opacity="0.6"></path>
+                    </svg>
+                </div>
+                
+                <div class="relative whitespace-nowrap mt-2">
+                    <svg class="absolute -left-[12%] bottom-[10%] w-[12%] h-auto text-white/95 drop-shadow-md z-20" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round">
+                        <path d="M25 25 L75 75 M75 25 L25 75" stroke-width="8"></path>
+                        <path d="M30 20 L70 80 M80 30 L20 70" stroke-width="4" opacity="0.7"></path>
+                    </svg>
+                    PRE-PRODUCTION
+                    <svg class="absolute -right-[15%] top-[0%] w-[15%] h-auto text-white/95 drop-shadow-md z-20" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M30 70 L70 30 M70 30 L40 25 M70 30 L75 60" stroke-width="6"></path>
+                        <path d="M32 72 L72 32 M72 32 L42 27 M72 32 L77 62" stroke-width="3" opacity="0.6"></path>
+                    </svg>
+                </div>
+                
+                <div class="relative whitespace-nowrap mt-2">
+                    AND
+                    <span class="text-[clamp(1.5rem,4vw,3.5rem)] z-20 whitespace-nowrap font-medium text-white tracking-tight absolute top-[-10%] left-[130%] -rotate-6 font-['Caveat',cursive]" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6)); text-shadow: none">
+                        STUDIO COLLECTIVE
+                    </span>
+                </div>
+                
+                <div class="relative whitespace-nowrap mt-2">
+                    <span class="absolute left-[5%] top-[10%] text-white text-[clamp(1.5rem,4vw,3.5rem)] font-medium italic tracking-tight -rotate-12 z-20 font-['Caveat',cursive]" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6)); text-shadow: none;">
+                        WE
+                    </span>
+                    MEDIA STUDIO
+                    <span class="absolute left-[42%] top-[30%] text-white text-[clamp(1.5rem,4vw,3.5rem)] font-medium italic tracking-tight -rotate-3 z-20 whitespace-nowrap font-['Caveat',cursive]" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6)); text-shadow: none">
+                        TURN IDEAS INTO IMPACT
+                    </span>
+                </div>
+                
+                <div class="relative whitespace-nowrap mt-2">
+                    BUILT FOR
+                    <svg class="absolute right-[12%] top-[20%] w-[6%] h-auto text-white/95 drop-shadow-md z-20" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round">
+                        <path d="M25 25 L75 75 M75 25 L25 75" stroke-width="10"></path>
+                    </svg>
+                </div>
+                
+                <div class="relative whitespace-nowrap mt-2">
+                    THE NEXT GEN
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- Portfolio Grid Section -->
+        <section class="z-20 reveal-up opacity-0 w-full pt-32 pr-[30px] pb-16 pl-[30px] relative translate-y-10" id="works">
+            <div class="w-full flex justify-between items-end mb-10">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-[#E32726] block mb-1">PRODUCTIONS & SHOWCASES</span>
+                    <h2 class="font-['Anton',sans-serif] text-[clamp(3rem,6vw,6rem)] uppercase leading-none tracking-tight text-[#e2e1d3]">
+                        Selected Works
+                    </h2>
+                </div>
+                <span class="hidden sm:inline-block font-mono text-xs text-[#e2e1d3]/50">
+                    [2024 — 2026 ARCHIVE]
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+                
+                <!-- Project 1 -->
+                <div class="relative aspect-square w-full overflow-hidden group cursor-pointer bg-[#0a0a0a] rounded-2xl border-gradient before:rounded-lg">
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg" onerror="this.onerror=null;this.src='./assets/editorial-matera.jpg'" alt="Cinematic Travel Reel" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-[#121212]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-center items-center text-center p-6" style="--fx-filter: blur(4px) liquid-glass(2, 10) saturate(1.25);">
+                        <span class="font-mono text-xs uppercase tracking-widest text-[#E32726] mb-2 translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                            01 // CINEMATOGRAPHY
+                        </span>
+                        <h3 class="font-['Anton',sans-serif] text-[clamp(2.5rem,5vw,4rem)] text-white uppercase tracking-tight leading-none mb-3 translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                            Travel Reel
+                        </h3>
+                        <p class="font-['Inter',sans-serif] text-[#e2e1d3]/80 uppercase tracking-widest text-sm translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-out delay-75 font-normal">
+                            Video Editing &amp; Color Grading
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="relative aspect-square w-full overflow-hidden group cursor-pointer bg-[#0a0a0a] rounded-2xl border-gradient before:rounded-lg">
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4734259a-bad7-422f-981e-ce01e79184f2_1600w.jpg" onerror="this.onerror=null;this.src='./assets/editorial-chance.jpg'" alt="Cyberpunk Brand Identity" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-[#121212]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-center items-center text-center p-6" style="--fx-filter: blur(4px) liquid-glass(2, 10) saturate(1.25);">
+                        <span class="font-mono text-xs uppercase tracking-widest text-[#E32726] mb-2 translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                            02 // DESIGN
+                        </span>
+                        <h3 class="font-['Anton',sans-serif] text-[clamp(2.5rem,5vw,4rem)] text-white uppercase tracking-tight leading-none mb-3 translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                            Cyberpunk
+                        </h3>
+                        <p class="font-['Inter',sans-serif] text-[#e2e1d3]/80 uppercase tracking-widest text-sm translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-out delay-75 font-normal">
+                            Visual Identity &amp; Photoshop
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="relative aspect-square w-full overflow-hidden group cursor-pointer bg-[#0a0a0a] rounded-2xl border-gradient before:rounded-lg">
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/c543a9e1-f226-4ced-80b0-feb8445a75b9_1600w.jpg" onerror="this.onerror=null;this.src='./assets/editorial-silvr.jpg'" alt="Automotive Low-Light Shoot" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-[#121212]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-center items-center text-center p-6" style="--fx-filter: blur(4px) liquid-glass(2, 10) saturate(1.25);">
+                        <span class="font-mono text-xs uppercase tracking-widest text-[#E32726] mb-2 translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                            03 // LIGHTING
+                        </span>
+                        <h3 class="font-['Anton',sans-serif] text-[clamp(2.5rem,5vw,4rem)] text-white uppercase tracking-tight leading-none mb-3 translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                            Low-Light Shoot
+                        </h3>
+                        <p class="font-['Inter',sans-serif] text-[#e2e1d3]/80 uppercase tracking-widest text-sm translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-out delay-75 font-normal">
+                            Camera Handling &amp; Audio Foley
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="relative aspect-square w-full overflow-hidden group cursor-pointer bg-[#0a0a0a] rounded-2xl border-gradient before:rounded-lg">
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5bab247f-35d9-400d-a82b-fd87cfe913d2_1600w.webp" onerror="this.onerror=null;this.src='./assets/editorial-intramuros.webp'" alt="Motion Title Sequence" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-[#121212]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-center items-center text-center p-6" style="--fx-filter: blur(4px) liquid-glass(2, 10) saturate(1.25);">
+                        <span class="font-mono text-xs uppercase tracking-widest text-[#E32726] mb-2 translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                            04 // VFX
+                        </span>
+                        <h3 class="font-['Anton',sans-serif] text-[clamp(2.5rem,5vw,4rem)] text-white uppercase tracking-tight leading-none mb-3 translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                            Title Sequence
+                        </h3>
+                        <p class="font-['Inter',sans-serif] text-[#e2e1d3]/80 uppercase tracking-widest text-sm translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-out delay-75 font-normal">
+                            After Effects &amp; Kinetic Motion
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Features Stack (Pre-Production & Adobe Learning Stack) -->
+        <section class="flex flex-col z-20 py-24 md:py-32 relative items-center bg-[#ebebeb] min-h-screen justify-center w-full overflow-hidden" id="capabilities" style="mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);">
+            <div class="text-center mb-8">
+                <span class="text-xs font-mono font-bold tracking-widest uppercase text-[#E32726] block mb-2">CURRICULUM &amp; PRODUCTION STACK</span>
+                <h3 class="font-['Anton',sans-serif] text-3xl md:text-5xl uppercase tracking-tight text-[#111111]">Studio Capabilities</h3>
+            </div>
+
+            <ul class="w-full flex flex-col items-center justify-center group/list">
+                
+                <!-- Item 1: Pre-Production -->
+                <li class="group/item relative w-full text-center flex items-center justify-center py-2 md:py-1">
+                    <span class="font-['Anton',sans-serif] text-[clamp(2.5rem,8vw,8rem)] leading-[0.85] uppercase tracking-tighter text-[#111111] md:text-[#c4c4c4] transition-all duration-500 ease-out md:group-hover/list:opacity-20 md:group-hover/item:!opacity-100 md:group-hover/item:!text-[#111111] cursor-pointer inline-block z-20 relative will-change-auto">
+                        PRE-PRODUCTION
+                    </span>
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/30104e3c-5eea-4b93-93e9-5313698a7156_1600w.webp" onerror="this.onerror=null;this.src='./assets/editorial-artdirection.webp'" alt="Pre-Production" class="hidden md:block absolute left-4 top-1/2 -translate-y-1/2 w-[22vw] max-w-[380px] aspect-[16/10] object-cover rounded-2xl opacity-0 md:group-hover/item:opacity-100 transition-all duration-500 ease-out pointer-events-none z-10 shadow-[0_20px_50px_rgba(0,0,0,0.4)] scale-95 md:group-hover/item:scale-100 will-change-transform">
+                </li>
+
+                <!-- Item 2: Video Editing (Premiere Pro) -->
+                <li class="group/item relative w-full text-center flex items-center justify-center py-2 md:py-1">
+                    <span class="font-['Anton',sans-serif] text-[clamp(2.5rem,8vw,8rem)] leading-[0.85] uppercase tracking-tighter text-[#111111] md:text-[#c4c4c4] transition-all duration-500 ease-out md:group-hover/list:opacity-20 md:group-hover/item:!opacity-100 md:group-hover/item:!text-[#111111] cursor-pointer inline-block z-20 relative will-change-auto">
+                        VIDEO EDITING
+                    </span>
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/917d6f93-fb36-439a-8c48-884b67b35381_1600w.jpg" onerror="this.onerror=null;this.src='./assets/editorial-matera.jpg'" alt="Video Editing" class="hidden md:block absolute left-4 top-1/2 -translate-y-1/2 w-[22vw] max-w-[380px] aspect-[16/10] object-cover rounded-2xl opacity-0 md:group-hover/item:opacity-100 transition-all duration-500 ease-out pointer-events-none z-10 shadow-[0_20px_50px_rgba(0,0,0,0.4)] scale-95 md:group-hover/item:scale-100 will-change-transform">
+                </li>
+
+                <!-- Item 3: After Effects -->
+                <li class="group/item relative w-full text-center flex items-center justify-center py-2 md:py-1">
+                    <span class="font-['Anton',sans-serif] text-[clamp(2.5rem,8vw,8rem)] leading-[0.85] uppercase tracking-tighter text-[#111111] md:text-[#c4c4c4] transition-all duration-500 ease-out md:group-hover/list:opacity-20 md:group-hover/item:!opacity-100 md:group-hover/item:!text-[#111111] cursor-pointer inline-block z-20 relative will-change-auto">
+                        AFTER EFFECTS
+                    </span>
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/4734259a-bad7-422f-981e-ce01e79184f2_1600w.jpg" onerror="this.onerror=null;this.src='./assets/editorial-chance.jpg'" alt="After Effects" class="hidden md:block absolute left-4 top-1/2 -translate-y-1/2 w-[22vw] max-w-[380px] aspect-[16/10] object-cover rounded-2xl opacity-0 md:group-hover/item:opacity-100 transition-all duration-500 ease-out pointer-events-none z-10 shadow-[0_20px_50px_rgba(0,0,0,0.4)] scale-95 md:group-hover/item:scale-100 will-change-transform">
+                </li>
+
+                <!-- Item 4: Photoshop -->
+                <li class="group/item relative w-full text-center flex items-center justify-center py-2 md:py-1">
+                    <span class="font-['Anton',sans-serif] text-[clamp(2.5rem,8vw,8rem)] leading-[0.85] uppercase tracking-tighter text-[#111111] md:text-[#c4c4c4] transition-all duration-500 ease-out md:group-hover/list:opacity-20 md:group-hover/item:!opacity-100 md:group-hover/item:!text-[#111111] cursor-pointer inline-block z-20 relative will-change-auto">
+                        PHOTOSHOP
+                    </span>
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/c543a9e1-f226-4ced-80b0-feb8445a75b9_1600w.jpg" onerror="this.onerror=null;this.src='./assets/editorial-silvr.jpg'" alt="Photoshop" class="hidden md:block absolute left-4 top-1/2 -translate-y-1/2 w-[22vw] max-w-[380px] aspect-[16/10] object-cover rounded-2xl opacity-0 md:group-hover/item:opacity-100 transition-all duration-500 ease-out pointer-events-none z-10 shadow-[0_20px_50px_rgba(0,0,0,0.4)] scale-95 md:group-hover/item:scale-100 will-change-transform">
+                </li>
+
+                <!-- Item 5: Sound Design -->
+                <li class="group/item relative w-full text-center flex items-center justify-center py-2 md:py-1">
+                    <span class="font-['Anton',sans-serif] text-[clamp(2.5rem,8vw,8rem)] leading-[0.85] uppercase tracking-tighter text-[#111111] md:text-[#c4c4c4] transition-all duration-500 ease-out md:group-hover/list:opacity-20 md:group-hover/item:!opacity-100 md:group-hover/item:!text-[#111111] cursor-pointer inline-block z-20 relative will-change-auto">
+                        SOUND DESIGN
+                    </span>
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop" onerror="this.onerror=null;this.src='./assets/editorial-retrogrid.jpg'" alt="Sound Design" class="hidden md:block absolute left-4 top-1/2 -translate-y-1/2 w-[22vw] max-w-[380px] aspect-[16/10] object-cover rounded-2xl opacity-0 md:group-hover/item:opacity-100 transition-all duration-500 ease-out pointer-events-none z-10 shadow-[0_20px_50px_rgba(0,0,0,0.4)] scale-95 md:group-hover/item:scale-100 will-change-transform">
+                </li>
+
+                <!-- Item 6: Color Grading -->
+                <li class="group/item relative w-full text-center flex items-center justify-center py-2 md:py-1">
+                    <span class="font-['Anton',sans-serif] text-[clamp(2.5rem,8vw,8rem)] leading-[0.85] uppercase tracking-tighter text-[#111111] md:text-[#c4c4c4] transition-all duration-500 ease-out md:group-hover/list:opacity-20 md:group-hover/item:!opacity-100 md:group-hover/item:!text-[#111111] cursor-pointer inline-block z-20 relative will-change-auto">
+                        COLOR GRADING
+                    </span>
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/5bab247f-35d9-400d-a82b-fd87cfe913d2_1600w.webp" onerror="this.onerror=null;this.src='./assets/editorial-intramuros.webp'" alt="Color Grading" class="hidden md:block absolute left-4 top-1/2 -translate-y-1/2 w-[22vw] max-w-[380px] aspect-[16/10] object-cover rounded-2xl opacity-0 md:group-hover/item:opacity-100 transition-all duration-500 ease-out pointer-events-none z-10 shadow-[0_20px_50px_rgba(0,0,0,0.4)] scale-95 md:group-hover/item:scale-100 will-change-transform">
+                </li>
+
+                <!-- Item 7: AI Workflows -->
+                <li class="group/item relative w-full text-center flex items-center justify-center py-2 md:py-1">
+                    <span class="font-['Anton',sans-serif] text-[clamp(2.5rem,8vw,8rem)] leading-[0.85] uppercase tracking-tighter text-[#111111] md:text-[#c4c4c4] transition-all duration-500 ease-out md:group-hover/list:opacity-20 md:group-hover/item:!opacity-100 md:group-hover/item:!text-[#111111] cursor-pointer inline-block z-20 relative will-change-auto">
+                        AI WORKFLOWS
+                    </span>
+                    <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/30104e3c-5eea-4b93-93e9-5313698a7156_1600w.webp" onerror="this.onerror=null;this.src='./assets/editorial-artdirection.webp'" alt="AI Workflows" class="hidden md:block absolute left-4 top-1/2 -translate-y-1/2 w-[22vw] max-w-[380px] aspect-[16/10] object-cover rounded-2xl opacity-0 md:group-hover/item:opacity-100 transition-all duration-500 ease-out pointer-events-none z-10 shadow-[0_20px_50px_rgba(0,0,0,0.4)] scale-95 md:group-hover/item:scale-100 will-change-transform">
+                </li>
+                
+            </ul>
+        </section>
+
+        <!-- Added Section: The Five Minds (Founders & Directors) -->
+        <section class="py-24 px-6 md:px-12 bg-[#121212] border-t border-[#e2e1d3]/15">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-14">
+                    <div>
+                        <span class="text-xs font-mono font-bold uppercase tracking-widest text-[#E32726] block mb-2">FIVE MINDS. ONE VISION.</span>
+                        <h2 class="font-['Anton',sans-serif] text-[clamp(2.5rem,6vw,5.5rem)] uppercase leading-none tracking-tight text-[#e2e1d3]">
+                            The People Behind Visual X
+                        </h2>
+                    </div>
+                    <span class="font-mono text-xs text-[#e2e1d3]/50 mt-4 md:mt-0">
+                        DIRECTORIAL ARCHITECTURE
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                    <!-- 01 Vijay -->
+                    <div class="bg-[#181818] border-gradient before:rounded-lg p-5 rounded-2xl flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="aspect-[4/5] rounded-xl overflow-hidden mb-4 bg-black">
+                                <img src="./assets/founder-2.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80'" alt="Vijay" class="w-full h-full object-cover">
+                            </div>
+                            <span class="text-xs font-mono font-bold text-[#E32726] tracking-widest block">01 // FOUNDER</span>
+                            <h4 class="font-['Anton',sans-serif] text-xl text-[#e2e1d3] tracking-wide uppercase mt-1">VIJAY</h4>
+                            <p class="text-xs font-medium text-[#e2e1d3]/70">Creative Director</p>
+                            <p class="text-xs italic text-[#e2e1d3]/50 mt-2">"The creative force behind Visual X."</p>
+                        </div>
+                        <div class="pt-3 border-t border-[#e2e1d3]/10">
+                            <span class="text-[9px] font-mono text-[#E32726] uppercase font-bold block">Focus</span>
+                            <p class="text-[10px] font-mono text-[#e2e1d3]/60">Creative Direction · Concept · Identity</p>
+                        </div>
+                    </div>
+
+                    <!-- 02 Jacob -->
+                    <div class="bg-[#181818] border-gradient before:rounded-lg p-5 rounded-2xl flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="aspect-[4/5] rounded-xl overflow-hidden mb-4 bg-black">
+                                <img src="./assets/founder-3.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80'" alt="Jacob" class="w-full h-full object-cover">
+                            </div>
+                            <span class="text-xs font-mono font-bold text-[#E32726] tracking-widest block">02 // CO-FOUNDER</span>
+                            <h4 class="font-['Anton',sans-serif] text-xl text-[#e2e1d3] tracking-wide uppercase mt-1">JACOB</h4>
+                            <p class="text-xs font-medium text-[#e2e1d3]/70">Operations Director</p>
+                            <p class="text-xs italic text-[#e2e1d3]/50 mt-2">"The structure behind the creativity."</p>
+                        </div>
+                        <div class="pt-3 border-t border-[#e2e1d3]/10">
+                            <span class="text-[9px] font-mono text-[#E32726] uppercase font-bold block">Focus</span>
+                            <p class="text-[10px] font-mono text-[#e2e1d3]/60">Operations · Coordination · Workflow</p>
+                        </div>
+                    </div>
+
+                    <!-- 03 Nithish -->
+                    <div class="bg-[#181818] border-gradient before:rounded-lg p-5 rounded-2xl flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="aspect-[4/5] rounded-xl overflow-hidden mb-4 bg-black">
+                                <img src="./assets/founder-4.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80'" alt="Nithish" class="w-full h-full object-cover">
+                            </div>
+                            <span class="text-xs font-mono font-bold text-[#E32726] tracking-widest block">03 // CO-FOUNDER</span>
+                            <h4 class="font-['Anton',sans-serif] text-xl text-[#e2e1d3] tracking-wide uppercase mt-1">NITHISH</h4>
+                            <p class="text-xs font-medium text-[#e2e1d3]/70">Production Director</p>
+                            <p class="text-xs italic text-[#e2e1d3]/50 mt-2">"Where ideas become reality."</p>
+                        </div>
+                        <div class="pt-3 border-t border-[#e2e1d3]/10">
+                            <span class="text-[9px] font-mono text-[#E32726] uppercase font-bold block">Focus</span>
+                            <p class="text-[10px] font-mono text-[#e2e1d3]/60">Production · Planning · Execution</p>
+                        </div>
+                    </div>
+
+                    <!-- 04 Abhiraj -->
+                    <div class="bg-[#181818] border-gradient before:rounded-lg p-5 rounded-2xl flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="aspect-[4/5] rounded-xl overflow-hidden mb-4 bg-black">
+                                <img src="./assets/founder-1.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80'" alt="Abhiraj" class="w-full h-full object-cover">
+                            </div>
+                            <span class="text-xs font-mono font-bold text-[#E32726] tracking-widest block">04 // CO-PARTNER</span>
+                            <h4 class="font-['Anton',sans-serif] text-xl text-[#e2e1d3] tracking-wide uppercase mt-1">ABHIRAJ</h4>
+                            <p class="text-xs font-medium text-[#e2e1d3]/70">Business Development</p>
+                            <p class="text-xs italic text-[#e2e1d3]/50 mt-2">"Building opportunities beyond the frame."</p>
+                        </div>
+                        <div class="pt-3 border-t border-[#e2e1d3]/10">
+                            <span class="text-[9px] font-mono text-[#E32726] uppercase font-bold block">Focus</span>
+                            <p class="text-[10px] font-mono text-[#e2e1d3]/60">Client Relations · Partnerships · Growth</p>
+                        </div>
+                    </div>
+
+                    <!-- 05 Azhar -->
+                    <div class="bg-[#181818] border-gradient before:rounded-lg p-5 rounded-2xl flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="aspect-[4/5] rounded-xl overflow-hidden mb-4 bg-black">
+                                <img src="./assets/founder-5.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80'" alt="Azhar" class="w-full h-full object-cover">
+                            </div>
+                            <span class="text-xs font-mono font-bold text-[#E32726] tracking-widest block">05 // CO-PARTNER</span>
+                            <h4 class="font-['Anton',sans-serif] text-xl text-[#e2e1d3] tracking-wide uppercase mt-1">AZHAR</h4>
+                            <p class="text-xs font-medium text-[#e2e1d3]/70">Media &amp; Content Head</p>
+                            <p class="text-xs italic text-[#e2e1d3]/50 mt-2">"The voice and visual presence."</p>
+                        </div>
+                        <div class="pt-3 border-t border-[#e2e1d3]/10">
+                            <span class="text-[9px] font-mono text-[#E32726] uppercase font-bold block">Focus</span>
+                            <p class="text-[10px] font-mono text-[#e2e1d3]/60">Media · Content Strategy · Digital</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonial / Statement -->
+        <section class="py-40 px-6 flex flex-col items-center justify-center bg-[#121212] text-center border-t border-[#e2e1d3]/15">
+            <span class="font-mono text-xs font-bold text-[#E32726] uppercase tracking-widest mb-4">THE VISUAL X MANIFESTO</span>
+            <h2 class="font-['Anton',sans-serif] text-[clamp(2rem,5vw,5.5rem)] text-center max-w-6xl text-[#e2e1d3]/90 reveal-text leading-tight tracking-tight uppercase">
+                "WE BELIEVE GREAT WORK ISN'T CREATED BY SIMPLY FOLLOWING TRENDS. IT'S CREATED BY LEARNING, EXPERIMENTING, COLLABORATING, AND CONSTANTLY PUSHING WHAT'S POSSIBLE — FROM FIRST FRAME TO FINAL CUT."
+            </h2>
+            <p class="font-['Caveat',cursive] text-2xl text-[#E32726] mt-6">
+                Learn. Create. Grow. — That's more than our tagline. It's how we work.
+            </p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="pt-20 px-4 md:px-10 pb-6 bg-[#0a0a0a] rounded-t-[2.5rem] mt-10 border-t border-[#e2e1d3]/15">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-32">
+            <div>
+                <h4 class="font-medium text-xs tracking-widest text-[#e2e1d3]/50 mb-6 uppercase font-mono">
+                    New Business
+                </h4>
+                <a href="mailto:contact@visualx.studio" class="text-xl md:text-[clamp(1.5rem,2vw,2rem)] relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-[1px] after:bottom-0 after:left-0 after:bg-[#E32726] after:origin-bottom-right after:transition-transform after:duration-[400ms] after:ease-[cubic-bezier(0.86,0,0.07,1)] hover:after:scale-x-100 hover:after:origin-bottom-left text-[#e2e1d3] font-['Anton',sans-serif] tracking-tight">
+                    contact@visualx.studio
+                </a>
+                <p class="text-xs text-[#e2e1d3]/60 mt-3 font-sans">
+                    Pre-production studio &amp; creative learning collective.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-medium text-xs tracking-widest text-[#e2e1d3]/50 mb-6 uppercase font-mono">
+                    Socials
+                </h4>
+                <ul class="flex flex-col gap-3 text-lg font-['Anton',sans-serif] uppercase tracking-wide">
+                    <li>
+                        <a href="https://instagram.com" target="_blank" class="relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-[1px] after:bottom-0 after:left-0 after:bg-[#E32726] after:origin-bottom-right after:transition-transform after:duration-[400ms] after:ease-[cubic-bezier(0.86,0,0.07,1)] hover:after:scale-x-100 hover:after:origin-bottom-left text-[#e2e1d3]/80 hover:text-[#E32726] transition-colors">
+                            Instagram
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://youtube.com" target="_blank" class="relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-[1px] after:bottom-0 after:left-0 after:bg-[#E32726] after:origin-bottom-right after:transition-transform after:duration-[400ms] after:ease-[cubic-bezier(0.86,0,0.07,1)] hover:after:scale-x-100 hover:after:origin-bottom-left text-[#e2e1d3]/80 hover:text-[#E32726] transition-colors">
+                            YouTube
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://chat.whatsapp.com/" target="_blank" class="relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-[1px] after:bottom-0 after:left-0 after:bg-[#E32726] after:origin-bottom-right after:transition-transform after:duration-[400ms] after:ease-[cubic-bezier(0.86,0,0.07,1)] hover:after:scale-x-100 hover:after:origin-bottom-left text-[#e2e1d3]/80 hover:text-[#E32726] transition-colors">
+                            WhatsApp Community
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://linkedin.com" target="_blank" class="relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-[1px] after:bottom-0 after:left-0 after:bg-[#E32726] after:origin-bottom-right after:transition-transform after:duration-[400ms] after:ease-[cubic-bezier(0.86,0,0.07,1)] hover:after:scale-x-100 hover:after:origin-bottom-left text-[#e2e1d3]/80 hover:text-[#E32726] transition-colors">
+                            LinkedIn
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-medium text-xs tracking-widest text-[#e2e1d3]/50 mb-6 uppercase font-mono">
+                    Office &amp; Studio
+                </h4>
+                <address class="not-italic text-[#e2e1d3]/80 text-base leading-relaxed font-sans">
+                    Visual X Creative Hub
+                    <br>
+                    Pre-Production &amp; Multimedia Lab
+                    <br>
+                    Hyderabad, India
+                </address>
+                <div class="mt-4">
+                    <span class="text-xs font-mono font-bold text-[#E32726] uppercase tracking-widest">
+                        LEARN. CREATE. GROW.
+                    </span>
+                </div>
+            </div>
+            <div class="flex items-start lg:justify-end">
+                <button class="w-16 h-16 rounded-full border border-[#e2e1d3]/20 flex items-center justify-center hover:bg-[#E32726] hover:text-white transition-all text-2xl cursor-pointer" id="back-to-top" aria-label="Back to top">
+                    <iconify-icon icon="solar:arrow-up-linear"></iconify-icon>
+                </button>
+            </div>
+        </div>
+
+        <div class="border-t border-[#e2e1d3]/10 pt-10 flex flex-col md:flex-row justify-between items-end gap-6 overflow-hidden">
+            <p class="text-xs text-[#e2e1d3]/50 uppercase tracking-widest order-2 md:order-1 mb-2 md:mb-4 font-mono">
+                © 2026 Visual X Studio. All rights reserved.
+            </p>
+            <h2 class="font-['Anton',sans-serif] text-[clamp(4rem,18vw,25rem)] text-[#e2e1d3] uppercase order-1 md:order-2 -mb-[2vw] md:-mb-[1vw] leading-none tracking-tight">
+                VISUAL X
+            </h2>
+        </div>
+    </footer>
+
+    <script>
+        // Setup preferences
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Initialize Lenis for Smooth Scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // GSAP Initialization
+        gsap.registerPlugin(ScrollTrigger);
+
+        if (!reduceMotion) {
+            // Header Hide/Show on Scroll
+            let lastScrollY = window.scrollY;
+            const header = document.getElementById('header');
+
+            lenis.on('scroll', (e) => {
+                if (e.scrollY > 100 && e.scrollY > lastScrollY) {
+                    header.style.transform = 'translateY(-100%)';
+                } else {
+                    header.style.transform = 'translateY(0)';
+                }
+                lastScrollY = e.scrollY;
+            });
+
+            // Hero Animation Load
+            const heroTimeline = gsap.timeline();
+            heroTimeline.to('.title-word', {
+                y: 0,
+                duration: 1,
+                stagger: 0.1,
+                ease: "power4.out",
+                delay: 0.2
+            });
+
+            // Hero Parallax (Blurred Text)
+            gsap.to('#hero-glow', {
+                yPercent: 40,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+
+            // Reveal Up Elements
+            gsap.utils.toArray('.reveal-up').forEach(el => {
+                gsap.to(el, {
+                    y: 0,
+                    opacity: 1,
+                    duration: 1.2,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 80%",
+                    }
+                });
+            });
+
+            // Text Reveal (Testimonial)
+            gsap.from('.reveal-text', {
+                opacity: 0,
+                y: 40,
+                duration: 1.5,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: '.reveal-text',
+                    start: "top 80%",
+                }
+            });
+        }
+
+        // Hamburger Menu Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const menuOverlay = document.getElementById('menu-overlay');
+        const menuItems = document.querySelectorAll('.menu-item');
+        const line1 = document.getElementById('hamburger-line-1');
+        const line2 = document.getElementById('hamburger-line-2');
+        const line3 = document.getElementById('hamburger-line-3');
+        let isMenuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+
+            // Animate Hamburger
+            line1.classList.toggle('translate-y-[6px]');
+            line1.classList.toggle('rotate-45');
+            line2.classList.toggle('opacity-0');
+            line3.classList.toggle('-translate-y-[6px]');
+            line3.classList.toggle('-rotate-[45deg]');
+
+            if (isMenuOpen) {
+                // Open Menu Overlay
+                menuOverlay.classList.remove('opacity-0', 'pointer-events-none');
+                menuOverlay.classList.add('opacity-100', 'pointer-events-auto');
+                lenis.stop(); // Stop scrolling
+
+                gsap.to(menuItems, {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.6,
+                    stagger: 0.1,
+                    ease: "power3.out",
+                    delay: 0.2
+                });
+            } else {
+                // Close Menu Overlay
+                menuOverlay.classList.remove('opacity-100', 'pointer-events-auto');
+                menuOverlay.classList.add('opacity-0', 'pointer-events-none');
+                lenis.start(); // Resume scrolling
+
+                gsap.to(menuItems, {
+                    y: 32,
+                    opacity: 0,
+                    duration: 0.3,
+                    ease: "power2.in"
+                });
+            }
+        });
+
+        // Close menu on link click
+        menuItems.forEach(item => {
+            item.addEventListener('click', () => {
+                if (isMenuOpen) {
+                    menuBtn.click();
+                }
+            });
+        });
+
+        // Back to top
+        document.getElementById('back-to-top').addEventListener('click', () => {
+            lenis.scrollTo(0, { duration: 1.5, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+        });
+    </script>
+</body>
+</html>
