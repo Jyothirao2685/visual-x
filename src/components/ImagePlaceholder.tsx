@@ -7,6 +7,7 @@ interface ImagePlaceholderProps {
   className?: string;
   imageSrc?: string;
   theme?: 'light' | 'dark';
+  fit?: 'cover' | 'contain';
 }
 
 export const ImagePlaceholder: React.FC<ImagePlaceholderProps> = ({
@@ -16,6 +17,7 @@ export const ImagePlaceholder: React.FC<ImagePlaceholderProps> = ({
   className = '',
   imageSrc,
   theme = 'light',
+  fit = 'cover',
 }) => {
   const aspectClasses = {
     '16/9': 'aspect-[16/9]',
@@ -38,7 +40,7 @@ export const ImagePlaceholder: React.FC<ImagePlaceholderProps> = ({
       <img
         src={resolvedSrc}
         alt={title}
-        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        className={`w-full h-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} transition-transform duration-500 group-hover:scale-105`}
         loading="lazy"
       />
       {/* Subtle overlay on hover if title exists */}

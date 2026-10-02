@@ -253,14 +253,15 @@ export const AboutPage: React.FC = () => {
         {/* Selected Founder Feature Panel */}
         <div className="bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl p-8 sm:p-12 shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 flex items-center justify-center">
               <ImagePlaceholder
                 title={teamMembers[selectedFounder].placeholderTitle}
                 subtitle="Official portrait photograph"
                 aspect="4/5"
                 theme="dark"
+                fit="contain"
                 imageSrc={teamMembers[selectedFounder].imageSrc}
-                className="rounded-2xl"
+                className="rounded-2xl w-full max-w-[360px] bg-black"
               />
             </div>
 
