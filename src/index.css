@@ -2,14 +2,13 @@
 
 @layer base {
   :root {
-    --font-anton: 'Anton', -apple-system, sans-serif;
-    --font-caveat: 'Caveat', cursive;
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --font-display: 'Black Ops One', cursive, sans-serif;
+    --font-sans: 'Merriweather Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   html {
     scroll-behavior: smooth;
+    font-family: var(--font-sans);
   }
 
   body {
@@ -18,25 +17,34 @@
     color: #e2e1d3;
   }
 
-  h1, h2, h3, h4 {
-    font-family: var(--font-anton);
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
   }
 }
 
-.font-anton {
-  font-family: var(--font-anton);
+.font-display,
+.font-anton,
+[class*="font-['Anton'"],
+[class*='font-["Anton"'] {
+  font-family: 'Black Ops One', cursive, sans-serif !important;
 }
 
-.font-caveat {
-  font-family: var(--font-caveat);
+.font-caveat,
+[class*="font-['Caveat'"],
+[class*='font-["Caveat"'] {
+  font-family: 'Merriweather Sans', sans-serif !important;
+  font-style: italic !important;
 }
 
-.font-inter {
-  font-family: var(--font-sans);
-}
-
-.font-mono-editorial {
-  font-family: var(--font-mono);
+.font-sans,
+.font-inter,
+.font-mono,
+.font-mono-editorial,
+[class*="font-['Inter'"],
+[class*='font-["Inter"'],
+[class*="font-['JetBrains"] {
+  font-family: 'Merriweather Sans', sans-serif !important;
 }
 
 /* Lenis Scroll Resets */

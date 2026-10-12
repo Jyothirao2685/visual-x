@@ -228,7 +228,7 @@ export const Navbar: React.FC = () => {
       >
         <div className="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Big Anton Menu Items */}
-          <nav className="lg:col-span-8 flex flex-col text-[clamp(2rem,5vw,4.5rem)] uppercase leading-none tracking-tight font-['Anton',sans-serif] text-left gap-y-4 text-[#e2e1d3]">
+          <nav className="lg:col-span-8 flex flex-col text-[clamp(2rem,5vw,4.5rem)] uppercase leading-none tracking-tight font-['Black_Ops_One',cursive] text-left gap-y-4 text-[#e2e1d3]">
             {navItems.map((item, idx) => (
               <div key={item.label} className="overflow-hidden">
                 <Link
@@ -262,7 +262,7 @@ export const Navbar: React.FC = () => {
               </span>
               <a
                 href="mailto:contact@visualx.studio"
-                className="font-['Anton',sans-serif] text-xl text-[#e2e1d3] hover:text-[#E32726] transition-colors"
+                className="font-['Black_Ops_One',cursive] text-xl text-[#e2e1d3] hover:text-[#E32726] transition-colors"
               >
                 contact@visualx.studio
               </a>

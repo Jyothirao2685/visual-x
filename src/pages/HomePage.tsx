@@ -362,9 +362,9 @@ export const HomePage: React.FC = () => {
         />
 
         <div className="max-w-6xl mx-auto w-full text-center space-y-8 z-10">
-          {/* Huge Anton Headline matching 412.digital */}
+          {/* Huge Black Ops One Headline */}
           <div className="overflow-hidden pt-4">
-            <h1 className="font-['Anton',sans-serif] text-[clamp(2.75rem,8.5vw,7.8rem)] uppercase leading-[0.88] tracking-tight text-[#e2e1d3]">
+            <h1 className="font-['Black_Ops_One',cursive] text-[clamp(2.75rem,8.5vw,7.8rem)] uppercase leading-[0.88] tracking-tight text-[#e2e1d3]">
               WE TURN IDEAS <br />
               <span className="text-[#E32726]">INTO VISUALS.</span>
             </h1>
@@ -385,7 +385,7 @@ export const HomePage: React.FC = () => {
 
           {/* Tagline & Architectural Action Buttons */}
           <div className="pt-4 flex flex-col items-center gap-4">
-            <span className="font-['Anton',sans-serif] text-sm tracking-widest text-[#E32726] uppercase">
+            <span className="font-['Black_Ops_One',cursive] text-sm tracking-widest text-[#E32726] uppercase">
               LEARN. CREATE. GROW.
             </span>
             <div className="flex flex-wrap justify-center gap-4 font-mono text-xs uppercase tracking-wider">
@@ -434,7 +434,7 @@ export const HomePage: React.FC = () => {
             { target: 5, suffix: '', label: 'Core Studio Leads' },
           ].map((item, idx) => (
             <div key={idx} className="p-6 text-center group">
-              <span className="block font-['Anton',sans-serif] text-4xl sm:text-5xl text-[#e2e1d3] group-hover:text-[#E32726] transition-colors tracking-tight">
+              <span className="block font-['Black_Ops_One',cursive] text-4xl sm:text-5xl text-[#e2e1d3] group-hover:text-[#E32726] transition-colors tracking-tight">
                 <AnimatedCounter target={item.target} suffix={item.suffix} />
               </span>
               <span className="block text-[11px] font-mono uppercase tracking-widest text-[#e2e1d3]/50 mt-1">
@@ -446,46 +446,26 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          SECTION 3: INTRO / MANIFESTO (Editorial Brutalist Callout)
+          SECTION 3: INTRO (Video Showcase)
           ========================================================================= */}
-      <section id="intro" className="py-24 px-6 sm:px-12 lg:px-16 max-w-6xl mx-auto space-y-12">
-        <div className="space-y-4 text-center sm:text-left">
-          <span className="text-xs font-mono font-bold text-[#E32726] tracking-widest uppercase block">
-            INTRO
-          </span>
-          <h2 className="font-['Anton',sans-serif] text-[clamp(2rem,5vw,4.5rem)] text-[#e2e1d3] uppercase tracking-tight leading-[0.95]">
-            WE ARE VISUAL X. <br />
-            <span className="text-[#E32726]">A CREATIVE TEAM BUILT TO TURN IDEAS INTO IMPACT.</span>
-          </h2>
-          <span className="font-['Caveat',cursive] text-[clamp(1.5rem,3.5vw,2.5rem)] text-[#e2e1d3]/90 normal-case block">
-            where curiosity meets pre-production mastery
-          </span>
-          <p className="text-base sm:text-xl text-[#e2e1d3]/90 max-w-4xl leading-relaxed font-sans">
-            Visual X is a creative media studio driven by curiosity, creativity, and the desire to create something different.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl p-8 sm:p-12 shadow-2xl">
-          <div className="space-y-4 font-sans text-sm text-[#e2e1d3]/80 leading-relaxed">
-            <p>
-              We bring together video, photography, graphic design, editing, and storytelling to transform ideas into visuals that connect with people.
-            </p>
-            <p>
-              We believe great work isn't created by simply following trends. It's created by learning, experimenting, collaborating, and constantly pushing what's possible.
-            </p>
-          </div>
-          <div className="space-y-4 font-sans text-sm text-[#e2e1d3]/80 leading-relaxed border-t md:border-t-0 md:border-l border-[#e2e1d3]/15 pt-6 md:pt-0 md:pl-8 flex flex-col justify-between">
-            <p>
-              From a single frame to an entire campaign, we put our ideas, skills, and passion into every project we take on.
-            </p>
-            <div className="p-5 rounded-2xl bg-[#121212] border border-[#e2e1d3]/10">
-              <span className="block font-['Anton',sans-serif] text-base text-[#E32726] tracking-widest uppercase">
-                LEARN. CREATE. GROW.
-              </span>
-              <p className="text-xs text-[#e2e1d3]/60 mt-1 italic font-sans">
-                "That's more than our tagline. It's how we work."
-              </p>
-            </div>
+      <section
+        id="intro"
+        className="relative py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 border-t border-[#e2e1d3]/15 bg-[#0d0d0d]"
+      >
+        <div className="max-w-6xl mx-auto">
+          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#e2e1d3]/20 bg-black shadow-2xl aspect-video w-full">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              controls
+              poster="/assets/intro-video-poster.jpg"
+              className="w-full h-full object-cover"
+            >
+              <source src="/assets/VID_20261012_112526.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
           </div>
         </div>
       </section>
@@ -505,7 +485,7 @@ export const HomePage: React.FC = () => {
               <span className="text-xs font-mono font-bold text-[#E32726] tracking-widest uppercase block">
                 ABOUT US
               </span>
-              <h2 className="font-['Anton',sans-serif] text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight text-[#e2e1d3] leading-none">
+              <h2 className="font-['Black_Ops_One',cursive] text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight text-[#e2e1d3] leading-none">
                 MEET VISUAL X.
               </h2>
               <p className="text-xs sm:text-sm text-[#e2e1d3]/75 leading-normal font-sans max-w-lg mx-auto">
@@ -625,12 +605,12 @@ export const HomePage: React.FC = () => {
                           <span className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-[#E32726] block mb-1">
                             {f.number} — {f.role}
                           </span>
-                          <h3 className="font-['Anton',sans-serif] text-3xl sm:text-4xl md:text-5xl text-[#e2e1d3] tracking-tight uppercase leading-none">
+                          <h3 className="font-['Black_Ops_One',cursive] text-3xl sm:text-4xl md:text-5xl text-[#e2e1d3] tracking-tight uppercase leading-none">
                             {f.name}
                           </h3>
                         </div>
 
-                        <blockquote className="text-base sm:text-lg md:text-xl font-['Caveat',cursive] text-[#e2e1d3] border-l-2 border-[#E32726] pl-3 sm:pl-4 leading-snug">
+                        <blockquote className="text-base sm:text-lg md:text-xl font-['Merriweather_Sans',sans-serif] italic text-[#e2e1d3] border-l-2 border-[#E32726] pl-3 sm:pl-4 leading-snug">
                           "{f.headline}"
                         </blockquote>
 
@@ -666,7 +646,7 @@ export const HomePage: React.FC = () => {
             <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#E32726] block">
               STUDIO NETWORK
             </span>
-            <h2 className="font-['Anton',sans-serif] text-xl sm:text-2xl md:text-3xl uppercase tracking-tight text-[#e2e1d3]">
+            <h2 className="font-['Black_Ops_One',cursive] text-xl sm:text-2xl md:text-3xl uppercase tracking-tight text-[#e2e1d3]">
               Creative Collaborators
             </h2>
           </div>
@@ -689,7 +669,7 @@ export const HomePage: React.FC = () => {
                 key={idx}
                 className="flex items-center gap-10 sm:gap-14 group cursor-pointer"
               >
-                <span className="font-['Anton',sans-serif] text-xl sm:text-2xl md:text-3xl text-[#e2e1d3]/60 group-hover:text-[#E32726] transition-colors tracking-wider uppercase">
+                <span className="font-['Black_Ops_One',cursive] text-xl sm:text-2xl md:text-3xl text-[#e2e1d3]/60 group-hover:text-[#E32726] transition-colors tracking-wider uppercase">
                   {brand}
                 </span>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#E32726]/60 group-hover:bg-[#E32726] transition-colors" />
@@ -708,7 +688,7 @@ export const HomePage: React.FC = () => {
             <span className="text-xs font-mono font-bold text-[#E32726] tracking-widest uppercase block mb-1">
               PILLARS
             </span>
-            <h2 className="font-['Anton',sans-serif] text-3xl sm:text-5xl uppercase tracking-tight text-[#e2e1d3]">
+            <h2 className="font-['Black_Ops_One',cursive] text-3xl sm:text-5xl uppercase tracking-tight text-[#e2e1d3]">
               What We Do at Visual X
             </h2>
           </div>
@@ -755,7 +735,7 @@ export const HomePage: React.FC = () => {
                       {card.index} // {card.category}
                     </span>
                   </div>
-                  <h3 className="font-['Anton',sans-serif] text-2xl text-[#e2e1d3] tracking-wide uppercase group-hover:text-[#E32726] transition-colors">
+                  <h3 className="font-['Black_Ops_One',cursive] text-2xl text-[#e2e1d3] tracking-wide uppercase group-hover:text-[#E32726] transition-colors">
                     {card.title}
                   </h3>
                   <p className="text-xs text-[#e2e1d3]/70 leading-relaxed font-sans">
@@ -795,7 +775,7 @@ export const HomePage: React.FC = () => {
           <span className="text-xs font-mono font-bold tracking-widest uppercase text-[#E32726] block mb-2">
             CURRICULUM &amp; PRODUCTION STACK
           </span>
-          <h3 className="font-['Anton',sans-serif] text-3xl md:text-5xl uppercase tracking-tight text-[#111111]">
+          <h3 className="font-['Black_Ops_One',cursive] text-3xl md:text-5xl uppercase tracking-tight text-[#111111]">
             Studio Capabilities
           </h3>
         </div>
@@ -806,7 +786,7 @@ export const HomePage: React.FC = () => {
               key={idx}
               className="group/item relative w-full text-center flex items-center justify-center py-2 md:py-1"
             >
-              <span className="font-['Anton',sans-serif] text-[clamp(2.5rem,8vw,8rem)] leading-[0.85] uppercase tracking-tighter text-[#111111] md:text-[#c4c4c4] transition-all duration-500 ease-out md:group-hover/list:opacity-20 md:group-hover/item:!opacity-100 md:group-hover/item:!text-[#111111] cursor-pointer inline-block z-20 relative">
+              <span className="font-['Black_Ops_One',cursive] text-[clamp(2.5rem,8vw,8rem)] leading-[0.85] uppercase tracking-tighter text-[#111111] md:text-[#c4c4c4] transition-all duration-500 ease-out md:group-hover/list:opacity-20 md:group-hover/item:!opacity-100 md:group-hover/item:!text-[#111111] cursor-pointer inline-block z-20 relative">
                 {item.title}
               </span>
               <img
@@ -834,7 +814,7 @@ export const HomePage: React.FC = () => {
               <span className="text-xs font-mono font-bold text-[#E32726] tracking-widest uppercase block">
                 STUDIO INTAKE // 2026
               </span>
-              <h2 className="font-['Anton',sans-serif] text-[clamp(2.25rem,4.5vw,3.8rem)] text-[#e2e1d3] uppercase tracking-tight leading-tight">
+              <h2 className="font-['Black_Ops_One',cursive] text-[clamp(2.25rem,4.5vw,3.8rem)] text-[#e2e1d3] uppercase tracking-tight leading-tight">
                 Build Your Creative Career with Visual X
               </h2>
               <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans">

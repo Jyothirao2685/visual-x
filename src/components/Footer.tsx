@@ -20,7 +20,7 @@ export const Footer: React.FC = () => {
           </span>
           <a
             href="mailto:contact@visualx.studio"
-            className="text-2xl font-['Anton',sans-serif] tracking-tight text-[#e2e1d3] hover:text-[#E32726] transition-colors"
+            className="text-2xl font-['Black_Ops_One',cursive] tracking-tight text-[#e2e1d3] hover:text-[#E32726] transition-colors"
           >
             contact@visualx.studio
           </a>
@@ -28,7 +28,7 @@ export const Footer: React.FC = () => {
             Visual X is a pre-production studio & creative community turning ideas into visual experiences.
           </p>
           <div className="pt-2">
-            <span className="font-['Anton',sans-serif] text-sm tracking-widest text-[#E32726] uppercase">
+            <span className="font-['Black_Ops_One',cursive] text-sm tracking-widest text-[#E32726] uppercase">
               LEARN. CREATE. GROW.
             </span>
           </div>
@@ -195,7 +195,7 @@ export const Footer: React.FC = () => {
 
       {/* Massive Oversized Running Typography (412.digital signature) */}
       <div className="w-full overflow-hidden mt-16 select-none pointer-events-none">
-        <h1 className="font-['Anton',sans-serif] text-[18vw] leading-[0.72] tracking-tight uppercase text-center text-[#e2e1d3]/10 translate-y-[12%]">
+        <h1 className="font-['Black_Ops_One',cursive] text-[18vw] leading-[0.72] tracking-tight uppercase text-center text-[#e2e1d3]/10 translate-y-[12%]">
           VISUAL X
         </h1>
       </div>

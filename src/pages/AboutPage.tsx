@@ -102,7 +102,7 @@ export const AboutPage: React.FC = () => {
         <span className="text-xs font-mono font-bold text-[#E32726] tracking-widest uppercase block">
           INTRO · WE ARE VISUAL X
         </span>
-        <h1 className="font-['Anton',sans-serif] text-[clamp(2.5rem,6vw,5.5rem)] text-[#e2e1d3] tracking-tight uppercase leading-none">
+        <h1 className="font-['Black_Ops_One',cursive] text-[clamp(2.5rem,6vw,5.5rem)] text-[#e2e1d3] tracking-tight uppercase leading-none">
           WE ARE VISUAL X. <br />
           <span className="text-[#E32726]">A CREATIVE TEAM BUILT TO TURN IDEAS INTO IMPACT.</span>
         </h1>
@@ -124,7 +124,7 @@ export const AboutPage: React.FC = () => {
               From a single frame to an entire campaign, we put our ideas, skills, and passion into every project we take on.
             </p>
             <div className="p-4 rounded-xl bg-[#121212] border border-[#e2e1d3]/10">
-              <span className="font-['Anton',sans-serif] text-sm text-[#E32726] tracking-widest uppercase block">
+              <span className="font-['Black_Ops_One',cursive] text-sm text-[#E32726] tracking-widest uppercase block">
                 LEARN. CREATE. GROW.
               </span>
               <p className="text-xs text-[#e2e1d3]/60 mt-1 italic font-sans">
@@ -142,7 +142,7 @@ export const AboutPage: React.FC = () => {
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#E32726] block">
               Why Visual X?
             </span>
-            <h2 className="font-['Anton',sans-serif] text-3xl sm:text-4xl text-[#e2e1d3] uppercase tracking-tight">
+            <h2 className="font-['Black_Ops_One',cursive] text-3xl sm:text-4xl text-[#e2e1d3] uppercase tracking-tight">
               Because Talent Needs Opportunity.
             </h2>
             <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans">
@@ -192,7 +192,7 @@ export const AboutPage: React.FC = () => {
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#E32726] block">
             Our Mission
           </span>
-          <h3 className="font-['Anton',sans-serif] text-2xl text-[#e2e1d3] uppercase tracking-tight">
+          <h3 className="font-['Black_Ops_One',cursive] text-2xl text-[#e2e1d3] uppercase tracking-tight">
             To Empower the Next Generation of Creators.
           </h3>
           <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans">
@@ -207,7 +207,7 @@ export const AboutPage: React.FC = () => {
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#E32726] block">
             Our Vision
           </span>
-          <h3 className="font-['Anton',sans-serif] text-2xl text-[#e2e1d3] uppercase tracking-tight">
+          <h3 className="font-['Black_Ops_One',cursive] text-2xl text-[#e2e1d3] uppercase tracking-tight">
             Building a Global Creative Community.
           </h3>
           <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans">
@@ -222,7 +222,7 @@ export const AboutPage: React.FC = () => {
           <span className="text-[#E32726] font-mono font-bold text-xs uppercase tracking-widest block">
             ABOUT US · THE PEOPLE BEHIND THE VISION
           </span>
-          <h2 className="font-['Anton',sans-serif] text-3xl sm:text-5xl text-[#e2e1d3] uppercase tracking-tight">
+          <h2 className="font-['Black_Ops_One',cursive] text-3xl sm:text-5xl text-[#e2e1d3] uppercase tracking-tight">
             MEET VISUAL X.
           </h2>
           <p className="text-sm sm:text-base text-[#e2e1d3]/80 leading-relaxed font-sans">
@@ -266,10 +266,10 @@ export const AboutPage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-7 space-y-5 font-sans">
-              <span className="text-xl font-['Anton',sans-serif] tracking-wide text-[#E32726] block">
+              <span className="text-xl font-['Black_Ops_One',cursive] tracking-wide text-[#E32726] block">
                 {teamMembers[selectedFounder].number} — {teamMembers[selectedFounder].name}
               </span>
-              <h3 className="font-['Anton',sans-serif] text-2xl sm:text-4xl text-[#e2e1d3] uppercase tracking-tight">
+              <h3 className="font-['Black_Ops_One',cursive] text-2xl sm:text-4xl text-[#e2e1d3] uppercase tracking-tight">
                 {teamMembers[selectedFounder].role}
               </h3>
               <p className="text-xs sm:text-sm text-[#e2e1d3]/90 italic font-medium">
@@ -297,7 +297,7 @@ export const AboutPage: React.FC = () => {
           <span className="text-xs font-mono font-bold text-[#E32726] uppercase tracking-widest block">
             COLLABORATIVE ARCHITECTURE
           </span>
-          <h3 className="font-['Anton',sans-serif] text-2xl sm:text-4xl text-[#e2e1d3] uppercase tracking-tight">
+          <h3 className="font-['Black_Ops_One',cursive] text-2xl sm:text-4xl text-[#e2e1d3] uppercase tracking-tight">
             MORE THAN A TEAM. <br />
             <span className="text-[#E32726]">WE'RE A CREATIVE SYSTEM.</span>
           </h3>
@@ -308,31 +308,31 @@ export const AboutPage: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <div className="bg-[#121212] border border-[#e2e1d3]/10 rounded-2xl p-6 text-center space-y-2">
-            <span className="font-['Anton',sans-serif] text-sm text-[#E32726] tracking-widest uppercase block">
+            <span className="font-['Black_Ops_One',cursive] text-sm text-[#E32726] tracking-widest uppercase block">
               CREATIVE.
             </span>
             <p className="text-xs text-[#e2e1d3]/70 font-sans">Ideas that define the vision.</p>
           </div>
           <div className="bg-[#121212] border border-[#e2e1d3]/10 rounded-2xl p-6 text-center space-y-2">
-            <span className="font-['Anton',sans-serif] text-sm text-[#E32726] tracking-widest uppercase block">
+            <span className="font-['Black_Ops_One',cursive] text-sm text-[#E32726] tracking-widest uppercase block">
               OPERATIONS.
             </span>
             <p className="text-xs text-[#e2e1d3]/70 font-sans">Systems that keep everything moving.</p>
           </div>
           <div className="bg-[#121212] border border-[#e2e1d3]/10 rounded-2xl p-6 text-center space-y-2">
-            <span className="font-['Anton',sans-serif] text-sm text-[#E32726] tracking-widest uppercase block">
+            <span className="font-['Black_Ops_One',cursive] text-sm text-[#E32726] tracking-widest uppercase block">
               PRODUCTION.
             </span>
             <p className="text-xs text-[#e2e1d3]/70 font-sans">Execution that turns ideas into reality.</p>
           </div>
           <div className="bg-[#121212] border border-[#e2e1d3]/10 rounded-2xl p-6 text-center space-y-2">
-            <span className="font-['Anton',sans-serif] text-sm text-[#E32726] tracking-widest uppercase block">
+            <span className="font-['Black_Ops_One',cursive] text-sm text-[#E32726] tracking-widest uppercase block">
               BUSINESS.
             </span>
             <p className="text-xs text-[#e2e1d3]/70 font-sans">Connections that create opportunities.</p>
           </div>
           <div className="bg-[#121212] border border-[#e2e1d3]/10 rounded-2xl p-6 text-center space-y-2">
-            <span className="font-['Anton',sans-serif] text-sm text-[#E32726] tracking-widest uppercase block">
+            <span className="font-['Black_Ops_One',cursive] text-sm text-[#E32726] tracking-widest uppercase block">
               MEDIA.
             </span>
             <p className="text-xs text-[#e2e1d3]/70 font-sans">Content that tells our story.</p>
@@ -350,7 +350,7 @@ export const AboutPage: React.FC = () => {
           <span className="text-xs font-mono font-bold text-[#E32726] uppercase tracking-widest block">
             HOW WE WORK
           </span>
-          <h3 className="font-['Anton',sans-serif] text-2xl sm:text-4xl text-[#e2e1d3] uppercase tracking-tight">
+          <h3 className="font-['Black_Ops_One',cursive] text-2xl sm:text-4xl text-[#e2e1d3] uppercase tracking-tight">
             ONE IDEA. FIVE PERSPECTIVES.
           </h3>
           <p className="text-xs sm:text-sm text-[#e2e1d3]/70 font-sans">
@@ -362,7 +362,7 @@ export const AboutPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 py-4 max-w-4xl mx-auto">
           {['IDEA', 'STRATEGY', 'CREATIVE', 'PRODUCTION', 'CONTENT', 'IMPACT'].map((stage, idx, arr) => (
             <React.Fragment key={stage}>
-              <div className="px-4 py-2.5 rounded-xl bg-[#121212] border border-[#e2e1d3]/15 text-[#e2e1d3] font-['Anton',sans-serif] text-xs sm:text-sm tracking-wider uppercase">
+              <div className="px-4 py-2.5 rounded-xl bg-[#121212] border border-[#e2e1d3]/15 text-[#e2e1d3] font-['Black_Ops_One',cursive] text-xs sm:text-sm tracking-wider uppercase">
                 {stage}
               </div>
               {idx < arr.length - 1 && (
@@ -380,7 +380,7 @@ export const AboutPage: React.FC = () => {
 
         {/* BUILT TOGETHER */}
         <div className="pt-6 border-t border-[#e2e1d3]/10 max-w-2xl mx-auto text-center space-y-3 font-sans">
-          <h4 className="font-['Anton',sans-serif] text-xl text-[#e2e1d3] tracking-wide uppercase">
+          <h4 className="font-['Black_Ops_One',cursive] text-xl text-[#e2e1d3] tracking-wide uppercase">
             BUILT TOGETHER.
           </h4>
           <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed">
@@ -390,7 +390,7 @@ export const AboutPage: React.FC = () => {
             We believe every project teaches us something new, every challenge pushes us further, and every creation gives us another reason to keep going.
           </p>
           <div className="pt-2">
-            <span className="font-['Anton',sans-serif] text-base text-[#E32726] tracking-widest block">
+            <span className="font-['Black_Ops_One',cursive] text-base text-[#E32726] tracking-widest block">
               LEARN. CREATE. GROW.
             </span>
             <span className="font-mono text-[#e2e1d3]/70 text-xs tracking-wider uppercase mt-1 block">
@@ -406,7 +406,7 @@ export const AboutPage: React.FC = () => {
           <span className="text-[#E32726] font-mono font-bold text-xs uppercase tracking-widest block">
             THE JOURNEY
           </span>
-          <h2 className="font-['Anton',sans-serif] text-3xl sm:text-4xl text-[#e2e1d3] uppercase tracking-tight">
+          <h2 className="font-['Black_Ops_One',cursive] text-3xl sm:text-4xl text-[#e2e1d3] uppercase tracking-tight">
             THREE YEARS. ONE VISION.
           </h2>
           <p className="text-xs sm:text-sm text-[#e2e1d3]/70 font-sans">
@@ -424,7 +424,7 @@ export const AboutPage: React.FC = () => {
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#121212] text-[#E32726] border border-[#e2e1d3]/20">
                   {m.year}
                 </span>
-                <h4 className="font-['Anton',sans-serif] text-lg text-[#e2e1d3] uppercase tracking-wide">{m.title}</h4>
+                <h4 className="font-['Black_Ops_One',cursive] text-lg text-[#e2e1d3] uppercase tracking-wide">{m.title}</h4>
               </div>
               <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans">{m.story}</p>
             </div>
@@ -432,7 +432,7 @@ export const AboutPage: React.FC = () => {
         </div>
 
         <div className="text-center pt-2">
-          <span className="font-['Anton',sans-serif] text-xl text-[#E32726] tracking-widest block uppercase">
+          <span className="font-['Black_Ops_One',cursive] text-xl text-[#E32726] tracking-widest block uppercase">
             LEARN. CREATE. GROW.
           </span>
           <span className="font-mono text-[#e2e1d3]/60 text-xs tracking-wider uppercase mt-1 block">
