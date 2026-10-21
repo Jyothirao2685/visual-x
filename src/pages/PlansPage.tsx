@@ -22,16 +22,16 @@ export const PlansPage: React.FC = () => {
   ];
 
   return (
-    <div className="bg-[#121212] text-[#e2e1d3] min-h-screen py-24 px-6 sm:px-12 lg:px-16 max-w-7xl mx-auto space-y-20">
+    <div className="bg-[#FBFCF8] text-[#121212] min-h-screen py-24 px-6 sm:px-12 lg:px-16 max-w-7xl mx-auto space-y-20">
       {/* Hero */}
       <section className="text-center max-w-4xl mx-auto space-y-6 pt-10">
         <span className="text-xs font-mono font-bold text-[#E32726] tracking-widest uppercase block">
           MEMBERSHIP & ENROLLMENT
         </span>
-        <h1 className="font-['Anton',sans-serif] text-[clamp(2.5rem,6vw,5.5rem)] text-[#e2e1d3] uppercase tracking-tight leading-none">
+        <h1 className="font-['Limelight',cursive] text-[clamp(2.5rem,6vw,5.5rem)] text-[#121212] uppercase tracking-tight leading-none">
           Choose Your Learning Journey.
         </h1>
-        <p className="text-[#e2e1d3]/80 text-sm sm:text-base leading-relaxed font-sans max-w-2xl mx-auto">
+        <p className="text-[#121212]/80 text-sm sm:text-base leading-relaxed font-sans max-w-2xl mx-auto">
           Flexible plans designed for students who want to learn at their own pace. Gain practical tools, real portfolio feedback, and community support.
         </p>
       </section>
@@ -41,35 +41,35 @@ export const PlansPage: React.FC = () => {
         {/* 1. SINGLE PLAN */}
         <div
           id="single-plan"
-          className="scroll-mt-28 bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl p-8 sm:p-12 flex flex-col justify-between space-y-8 shadow-2xl"
+          className="scroll-mt-28 bg-white border border-black/10 rounded-3xl p-8 sm:p-12 flex flex-col justify-between space-y-8 shadow-lg"
         >
           <div className="space-y-6 font-sans">
             <div className="flex items-center justify-between">
-              <span className="w-8 h-8 rounded-full bg-[#121212] border border-[#e2e1d3]/20 flex items-center justify-center text-xs font-mono font-bold text-[#E32726]">
+              <span className="w-8 h-8 rounded-full bg-[#F4F5F0] border border-black/10 flex items-center justify-center text-xs font-mono font-bold text-[#E32726]">
                 01
               </span>
-              <span className="text-xs font-mono uppercase tracking-wider text-[#e2e1d3]/50">
+              <span className="text-xs font-mono uppercase tracking-wider text-[#121212]/60">
                 Focused Track
               </span>
             </div>
 
             <div>
-              <h2 className="font-['Anton',sans-serif] text-3xl sm:text-4xl text-[#e2e1d3] uppercase tracking-tight">
+              <h2 className="font-['Limelight',cursive] text-3xl sm:text-4xl text-[#121212] uppercase tracking-tight">
                 1-Month Single Plan
               </h2>
-              <p className="text-xs sm:text-sm text-[#e2e1d3]/70 mt-2 font-sans">
+              <p className="text-xs sm:text-sm text-[#121212]/70 mt-2 font-sans">
                 Perfect for students who want to focus on one skill.
               </p>
             </div>
 
-            <div className="pt-2 border-t border-[#e2e1d3]/15">
-              <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#e2e1d3] mb-4">
+            <div className="pt-2 border-t border-black/10">
+              <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#121212] mb-4">
                 What's Included:
               </h4>
               <ul className="space-y-3 font-sans">
                 {singlePlanFeatures.map((feat, i) => (
-                  <li key={i} className="flex items-center gap-3 text-xs sm:text-sm text-[#e2e1d3]/80">
-                    <span className="w-4 h-4 rounded-full bg-[#E32726]/20 text-[#E32726] flex items-center justify-center flex-shrink-0">
+                  <li key={i} className="flex items-center gap-3 text-xs sm:text-sm text-[#121212]/80">
+                    <span className="w-4 h-4 rounded-full bg-[#E32726]/10 text-[#E32726] flex items-center justify-center flex-shrink-0">
                       <Check className="w-2.5 h-2.5" />
                     </span>
                     <span>{feat}</span>
@@ -81,7 +81,7 @@ export const PlansPage: React.FC = () => {
 
           <button
             onClick={() => setSelectedPlan('1-Month Single Plan')}
-            className="w-full py-4 rounded-full bg-white/5 hover:bg-white/10 text-[#e2e1d3] hover:text-white border border-[#e2e1d3]/20 text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer"
+            className="w-full py-4 rounded-full bg-black/5 hover:bg-black/10 text-[#121212] border border-black/10 text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer"
           >
             Choose This Plan
           </button>
@@ -90,7 +90,7 @@ export const PlansPage: React.FC = () => {
         {/* 2. BUNDLE PLAN */}
         <div
           id="bundle-plan"
-          className="scroll-mt-28 bg-[#181818] border-2 border-[#E32726] rounded-3xl p-8 sm:p-12 flex flex-col justify-between space-y-8 shadow-2xl relative"
+          className="scroll-mt-28 bg-white border-2 border-[#E32726] rounded-3xl p-8 sm:p-12 flex flex-col justify-between space-y-8 shadow-xl relative"
         >
           {/* Accent Badge */}
           <div className="absolute -top-3.5 right-8 px-4 py-1 rounded-full bg-[#E32726] text-white text-[10px] font-mono font-bold uppercase tracking-wider shadow-md shadow-[#E32726]/30">
@@ -108,21 +108,21 @@ export const PlansPage: React.FC = () => {
             </div>
 
             <div>
-              <h2 className="font-['Anton',sans-serif] text-3xl sm:text-4xl text-[#e2e1d3] uppercase tracking-tight">
+              <h2 className="font-['Limelight',cursive] text-3xl sm:text-4xl text-[#121212] uppercase tracking-tight">
                 2-Month Bundle Plan
               </h2>
-              <p className="text-xs sm:text-sm text-[#e2e1d3]/70 mt-2 font-sans">
+              <p className="text-xs sm:text-sm text-[#121212]/70 mt-2 font-sans">
                 Learn more. Explore more. Create more. Perfect for students who want to develop multiple creative skills.
               </p>
             </div>
 
-            <div className="pt-2 border-t border-[#e2e1d3]/15">
-              <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#e2e1d3] mb-4">
+            <div className="pt-2 border-t border-black/10">
+              <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#121212] mb-4">
                 What's Included:
               </h4>
               <ul className="space-y-3 font-sans">
                 {bundlePlanFeatures.map((feat, i) => (
-                  <li key={i} className="flex items-center gap-3 text-xs sm:text-sm text-[#e2e1d3]/90 font-medium">
+                  <li key={i} className="flex items-center gap-3 text-xs sm:text-sm text-[#121212]/90 font-medium">
                     <span className="w-4 h-4 rounded-full bg-[#E32726] text-white flex items-center justify-center flex-shrink-0">
                       <Check className="w-2.5 h-2.5" />
                     </span>
@@ -144,15 +144,15 @@ export const PlansPage: React.FC = () => {
 
       {/* Plan Selection Modal Dialog */}
       {selectedPlan && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl p-8 max-w-md w-full text-center space-y-5 shadow-2xl">
-            <div className="w-12 h-12 rounded-full bg-[#E32726]/15 text-[#E32726] mx-auto flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-white border border-black/10 rounded-3xl p-8 max-w-md w-full text-center space-y-5 shadow-2xl">
+            <div className="w-12 h-12 rounded-full bg-[#E32726]/10 text-[#E32726] mx-auto flex items-center justify-center">
               <ShieldCheck className="w-6 h-6" />
             </div>
-            <h3 className="font-['Anton',sans-serif] text-2xl text-[#e2e1d3] uppercase tracking-wide">
+            <h3 className="font-['Limelight',cursive] text-2xl text-[#121212] uppercase tracking-wide">
               Enroll in {selectedPlan}
             </h3>
-            <p className="text-xs text-[#e2e1d3]/70 font-sans leading-relaxed">
+            <p className="text-xs text-[#121212]/70 font-sans leading-relaxed">
               You are ready to take your creative career to the next level. Click continue to finalize your student profile and access course assignments.
             </p>
             <div className="pt-2 space-y-2 font-sans">
@@ -164,7 +164,7 @@ export const PlansPage: React.FC = () => {
               </a>
               <button
                 onClick={() => setSelectedPlan(null)}
-                className="w-full py-2.5 text-xs text-[#e2e1d3]/50 hover:text-white cursor-pointer transition-colors"
+                className="w-full py-2.5 text-xs text-[#121212]/50 hover:text-black cursor-pointer transition-colors"
               >
                 Close
               </button>

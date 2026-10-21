@@ -96,38 +96,38 @@ export const AboutPage: React.FC = () => {
   ];
 
   return (
-    <div className="bg-[#121212] text-[#e2e1d3] min-h-screen py-24 px-6 sm:px-12 lg:px-16 max-w-7xl mx-auto space-y-24">
+    <div className="bg-[#FBFCF8] text-[#121212] min-h-screen py-24 px-6 sm:px-12 lg:px-16 max-w-7xl mx-auto space-y-24">
       {/* 1. INTRO / WE ARE VISUAL X */}
       <section id="what-is-vx" className="scroll-mt-28 text-center max-w-4xl mx-auto space-y-6 pt-10">
         <span className="text-xs font-mono font-bold text-[#E32726] tracking-widest uppercase block">
           INTRO · WE ARE VISUAL X
         </span>
-        <h1 className="font-['Black_Ops_One',cursive] text-[clamp(2.5rem,6vw,5.5rem)] text-[#e2e1d3] tracking-tight uppercase leading-none">
+        <h1 className="font-['Limelight',cursive] text-[clamp(2.5rem,6vw,5.5rem)] text-[#121212] tracking-tight uppercase leading-none">
           WE ARE VISUAL X. <br />
           <span className="text-[#E32726]">A CREATIVE TEAM BUILT TO TURN IDEAS INTO IMPACT.</span>
         </h1>
-        <p className="text-base sm:text-lg text-[#e2e1d3]/80 max-w-3xl mx-auto leading-relaxed font-sans">
+        <p className="text-base sm:text-lg text-[#121212]/80 max-w-3xl mx-auto leading-relaxed font-sans">
           Visual X is a creative media studio driven by curiosity, creativity, and the desire to create something different.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left pt-6 max-w-3xl mx-auto font-sans">
-          <div className="bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl p-7 space-y-3 shadow-2xl">
-            <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed">
+          <div className="bg-white border border-black/10 rounded-3xl p-7 space-y-3 shadow-md">
+            <p className="text-xs sm:text-sm text-[#121212]/80 leading-relaxed">
               We bring together video, photography, graphic design, editing, and storytelling to transform ideas into visuals that connect with people.
             </p>
-            <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#121212]/80 leading-relaxed">
               We believe great work isn't created by simply following trends. It's created by learning, experimenting, collaborating, and constantly pushing what's possible.
             </p>
           </div>
-          <div className="bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl p-7 flex flex-col justify-between space-y-4 shadow-2xl">
-            <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed">
+          <div className="bg-white border border-black/10 rounded-3xl p-7 flex flex-col justify-between space-y-4 shadow-md">
+            <p className="text-xs sm:text-sm text-[#121212]/80 leading-relaxed">
               From a single frame to an entire campaign, we put our ideas, skills, and passion into every project we take on.
             </p>
-            <div className="p-4 rounded-xl bg-[#121212] border border-[#e2e1d3]/10">
-              <span className="font-['Black_Ops_One',cursive] text-sm text-[#E32726] tracking-widest uppercase block">
+            <div className="p-4 rounded-xl bg-[#F4F5F0] border border-black/10">
+              <span className="font-['Limelight',cursive] text-sm text-[#E32726] tracking-widest uppercase block">
                 LEARN. CREATE. GROW.
               </span>
-              <p className="text-xs text-[#e2e1d3]/60 mt-1 italic font-sans">
+              <p className="text-xs text-[#121212]/60 mt-1 italic font-sans">
                 That's more than our tagline. It's how we work.
               </p>
             </div>
@@ -136,27 +136,27 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* 2. WHY VISUAL X? */}
-      <section id="why-vx" className="scroll-mt-28 bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl p-8 sm:p-14 shadow-2xl">
+      <section id="why-vx" className="scroll-mt-28 bg-white border border-black/10 rounded-3xl p-8 sm:p-14 shadow-lg">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#E32726] block">
               Why Visual X?
             </span>
-            <h2 className="font-['Black_Ops_One',cursive] text-3xl sm:text-4xl text-[#e2e1d3] uppercase tracking-tight">
+            <h2 className="font-['Limelight',cursive] text-3xl sm:text-4xl text-[#121212] uppercase tracking-tight">
               Because Talent Needs Opportunity.
             </h2>
-            <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans">
+            <p className="text-xs sm:text-sm text-[#121212]/80 leading-relaxed font-sans">
               There are millions of creative students with great ideas and potential. But learning alone isn't enough.
             </p>
 
             <div className="space-y-2 pt-1">
-              <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#e2e1d3]">
+              <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#121212]">
                 Students Need:
               </h4>
               <div className="grid grid-cols-2 gap-2.5 pt-1">
                 {studentNeeds.map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-2 text-xs text-[#e2e1d3]/80 font-sans">
-                    <span className="w-4 h-4 rounded-full bg-[#E32726]/20 text-[#E32726] flex items-center justify-center flex-shrink-0">
+                  <div key={idx} className="flex items-center gap-2 text-xs text-[#121212]/80 font-sans">
+                    <span className="w-4 h-4 rounded-full bg-[#E32726]/10 text-[#E32726] flex items-center justify-center flex-shrink-0">
                       <Check className="w-2.5 h-2.5" />
                     </span>
                     <span>{item}</span>
@@ -165,8 +165,8 @@ export const AboutPage: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#e2e1d3]/70 pt-4 border-t border-[#e2e1d3]/15 font-sans">
-              Visual X brings these things together. We don't want students to simply complete a course. <strong className="text-white">We want them to create something.</strong>
+            <p className="text-xs sm:text-sm text-[#121212]/70 pt-4 border-t border-black/10 font-sans">
+              Visual X brings these things together. We don't want students to simply complete a course. <strong className="text-[#121212]">We want them to create something.</strong>
             </p>
           </div>
 
@@ -175,7 +175,7 @@ export const AboutPage: React.FC = () => {
               title="Creative Mentorship & Opportunity Lab"
               subtitle="Hands-on student review & real-world client briefing"
               aspect="16/9"
-              theme="dark"
+              theme="light"
               imageSrc="/assets/about-lab.jpg"
               className="rounded-2xl"
             />
@@ -185,32 +185,32 @@ export const AboutPage: React.FC = () => {
 
       {/* 3. MISSION & VISION */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div id="mission" className="scroll-mt-28 bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl p-8 sm:p-10 space-y-4 shadow-2xl">
-          <div className="w-10 h-10 rounded-xl bg-[#121212] border border-[#e2e1d3]/20 text-[#E32726] flex items-center justify-center">
+        <div id="mission" className="scroll-mt-28 bg-white border border-black/10 rounded-3xl p-8 sm:p-10 space-y-4 shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-[#F4F5F0] border border-black/10 text-[#E32726] flex items-center justify-center">
             <Target className="w-5 h-5" />
           </div>
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#E32726] block">
             Our Mission
           </span>
-          <h3 className="font-['Black_Ops_One',cursive] text-2xl text-[#e2e1d3] uppercase tracking-tight">
+          <h3 className="font-['Limelight',cursive] text-2xl text-[#121212] uppercase tracking-tight">
             To Empower the Next Generation of Creators.
           </h3>
-          <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans">
-            Our mission is to help students discover their creativity, develop practical skills, and find opportunities to grow. We want to create a generation that doesn't just consume content — <strong className="text-white">but creates it.</strong>
+          <p className="text-xs sm:text-sm text-[#121212]/80 leading-relaxed font-sans">
+            Our mission is to help students discover their creativity, develop practical skills, and find opportunities to grow. We want to create a generation that doesn't just consume content — <strong className="text-[#121212]">but creates it.</strong>
           </p>
         </div>
 
-        <div id="vision" className="scroll-mt-28 bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl p-8 sm:p-10 space-y-4 shadow-2xl">
-          <div className="w-10 h-10 rounded-xl bg-[#121212] border border-[#e2e1d3]/20 text-white flex items-center justify-center">
+        <div id="vision" className="scroll-mt-28 bg-white border border-black/10 rounded-3xl p-8 sm:p-10 space-y-4 shadow-md">
+          <div className="w-10 h-10 rounded-xl bg-[#F4F5F0] border border-black/10 text-[#121212] flex items-center justify-center">
             <Compass className="w-5 h-5" />
           </div>
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#E32726] block">
             Our Vision
           </span>
-          <h3 className="font-['Black_Ops_One',cursive] text-2xl text-[#e2e1d3] uppercase tracking-tight">
+          <h3 className="font-['Limelight',cursive] text-2xl text-[#121212] uppercase tracking-tight">
             Building a Global Creative Community.
           </h3>
-          <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans">
+          <p className="text-xs sm:text-sm text-[#121212]/80 leading-relaxed font-sans">
             Our vision is to build a powerful ecosystem where students, creators, mentors, and brands can learn, collaborate, and grow together. Visual X aims to become a platform where creativity creates opportunities.
           </p>
         </div>
@@ -222,13 +222,13 @@ export const AboutPage: React.FC = () => {
           <span className="text-[#E32726] font-mono font-bold text-xs uppercase tracking-widest block">
             ABOUT US · THE PEOPLE BEHIND THE VISION
           </span>
-          <h2 className="font-['Black_Ops_One',cursive] text-3xl sm:text-5xl text-[#e2e1d3] uppercase tracking-tight">
+          <h2 className="font-['Limelight',cursive] text-3xl sm:text-5xl text-[#121212] uppercase tracking-tight">
             MEET VISUAL X.
           </h2>
-          <p className="text-sm sm:text-base text-[#e2e1d3]/80 leading-relaxed font-sans">
-            Visual X isn't built by one person. It is built by five individuals with different strengths, different perspectives, and one shared ambition — <strong className="text-white">to create work that stands out.</strong>
+          <p className="text-sm sm:text-base text-[#121212]/80 leading-relaxed font-sans">
+            Visual X isn't built by one person. It is built by five individuals with different strengths, different perspectives, and one shared ambition — <strong className="text-[#121212]">to create work that stands out.</strong>
           </p>
-          <p className="text-xs sm:text-sm text-[#e2e1d3]/60 leading-relaxed font-sans">
+          <p className="text-xs sm:text-sm text-[#121212]/60 leading-relaxed font-sans">
             Every project we take on is a collaboration between creative thinking, strategic planning, production, business, media, and storytelling. We don't believe that great work comes from working alone. It comes from bringing the right people together.
           </p>
         </div>
@@ -242,7 +242,7 @@ export const AboutPage: React.FC = () => {
               className={`px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all cursor-pointer ${
                 selectedFounder === idx
                   ? 'bg-[#E32726] text-white shadow-lg shadow-[#E32726]/30'
-                  : 'bg-[#181818] border border-[#e2e1d3]/15 text-[#e2e1d3]/70 hover:text-white hover:border-[#e2e1d3]/40'
+                  : 'bg-white border border-black/10 text-[#121212]/70 hover:text-black hover:border-black/30'
               }`}
             >
               <span>{member.number} // {member.name}</span>
@@ -251,38 +251,38 @@ export const AboutPage: React.FC = () => {
         </div>
 
         {/* Selected Founder Feature Panel */}
-        <div className="bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl p-8 sm:p-12 shadow-2xl">
+        <div className="bg-white border border-black/10 rounded-3xl p-8 sm:p-12 shadow-lg">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5 flex items-center justify-center">
               <ImagePlaceholder
                 title={teamMembers[selectedFounder].placeholderTitle}
                 subtitle="Official portrait photograph"
                 aspect="4/5"
-                theme="dark"
+                theme="light"
                 fit="contain"
                 imageSrc={teamMembers[selectedFounder].imageSrc}
-                className="rounded-2xl w-full max-w-[360px] bg-black"
+                className="rounded-2xl w-full max-w-[360px] bg-[#F4F5F0]"
               />
             </div>
 
             <div className="lg:col-span-7 space-y-5 font-sans">
-              <span className="text-xl font-['Black_Ops_One',cursive] tracking-wide text-[#E32726] block">
+              <span className="text-xl font-['Limelight',cursive] tracking-wide text-[#E32726] block">
                 {teamMembers[selectedFounder].number} — {teamMembers[selectedFounder].name}
               </span>
-              <h3 className="font-['Black_Ops_One',cursive] text-2xl sm:text-4xl text-[#e2e1d3] uppercase tracking-tight">
+              <h3 className="font-['Limelight',cursive] text-2xl sm:text-4xl text-[#121212] uppercase tracking-tight">
                 {teamMembers[selectedFounder].role}
               </h3>
-              <p className="text-xs sm:text-sm text-[#e2e1d3]/90 italic font-medium">
+              <p className="text-xs sm:text-sm text-[#121212]/90 italic font-medium">
                 "{teamMembers[selectedFounder].headline}"
               </p>
-              <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#121212]/80 leading-relaxed">
                 {teamMembers[selectedFounder].bio}
               </p>
-              <div className="p-4 rounded-xl bg-[#121212] border-l-4 border-[#E32726] space-y-1">
+              <div className="p-4 rounded-xl bg-[#F4F5F0] border-l-4 border-[#E32726] space-y-1">
                 <span className="font-mono font-bold text-[10px] uppercase tracking-widest text-[#E32726] block">
                   Focus:
                 </span>
-                <span className="text-xs font-semibold text-[#e2e1d3] leading-relaxed">
+                <span className="text-xs font-semibold text-[#121212] leading-relaxed">
                   {teamMembers[selectedFounder].focus}
                 </span>
               </div>
@@ -292,68 +292,68 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* 5. MORE THAN A TEAM. WE'RE A CREATIVE SYSTEM. */}
-      <section className="bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl p-8 sm:p-12 space-y-8 shadow-2xl">
+      <section className="bg-white border border-black/10 rounded-3xl p-8 sm:p-12 space-y-8 shadow-lg">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <span className="text-xs font-mono font-bold text-[#E32726] uppercase tracking-widest block">
             COLLABORATIVE ARCHITECTURE
           </span>
-          <h3 className="font-['Black_Ops_One',cursive] text-2xl sm:text-4xl text-[#e2e1d3] uppercase tracking-tight">
+          <h3 className="font-['Limelight',cursive] text-2xl sm:text-4xl text-[#121212] uppercase tracking-tight">
             MORE THAN A TEAM. <br />
             <span className="text-[#E32726]">WE'RE A CREATIVE SYSTEM.</span>
           </h3>
-          <p className="text-xs sm:text-sm text-[#e2e1d3]/70 font-sans">
+          <p className="text-xs sm:text-sm text-[#121212]/70 font-sans">
             Every member brings something different to the table.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <div className="bg-[#121212] border border-[#e2e1d3]/10 rounded-2xl p-6 text-center space-y-2">
-            <span className="font-['Black_Ops_One',cursive] text-sm text-[#E32726] tracking-widest uppercase block">
+          <div className="bg-[#F4F5F0] border border-black/10 rounded-2xl p-6 text-center space-y-2">
+            <span className="font-['Limelight',cursive] text-sm text-[#E32726] tracking-widest uppercase block">
               CREATIVE.
             </span>
-            <p className="text-xs text-[#e2e1d3]/70 font-sans">Ideas that define the vision.</p>
+            <p className="text-xs text-[#121212]/70 font-sans">Ideas that define the vision.</p>
           </div>
-          <div className="bg-[#121212] border border-[#e2e1d3]/10 rounded-2xl p-6 text-center space-y-2">
-            <span className="font-['Black_Ops_One',cursive] text-sm text-[#E32726] tracking-widest uppercase block">
+          <div className="bg-[#F4F5F0] border border-black/10 rounded-2xl p-6 text-center space-y-2">
+            <span className="font-['Limelight',cursive] text-sm text-[#E32726] tracking-widest uppercase block">
               OPERATIONS.
             </span>
-            <p className="text-xs text-[#e2e1d3]/70 font-sans">Systems that keep everything moving.</p>
+            <p className="text-xs text-[#121212]/70 font-sans">Systems that keep everything moving.</p>
           </div>
-          <div className="bg-[#121212] border border-[#e2e1d3]/10 rounded-2xl p-6 text-center space-y-2">
-            <span className="font-['Black_Ops_One',cursive] text-sm text-[#E32726] tracking-widest uppercase block">
+          <div className="bg-[#F4F5F0] border border-black/10 rounded-2xl p-6 text-center space-y-2">
+            <span className="font-['Limelight',cursive] text-sm text-[#E32726] tracking-widest uppercase block">
               PRODUCTION.
             </span>
-            <p className="text-xs text-[#e2e1d3]/70 font-sans">Execution that turns ideas into reality.</p>
+            <p className="text-xs text-[#121212]/70 font-sans">Execution that turns ideas into reality.</p>
           </div>
-          <div className="bg-[#121212] border border-[#e2e1d3]/10 rounded-2xl p-6 text-center space-y-2">
-            <span className="font-['Black_Ops_One',cursive] text-sm text-[#E32726] tracking-widest uppercase block">
+          <div className="bg-[#F4F5F0] border border-black/10 rounded-2xl p-6 text-center space-y-2">
+            <span className="font-['Limelight',cursive] text-sm text-[#E32726] tracking-widest uppercase block">
               BUSINESS.
             </span>
-            <p className="text-xs text-[#e2e1d3]/70 font-sans">Connections that create opportunities.</p>
+            <p className="text-xs text-[#121212]/70 font-sans">Connections that create opportunities.</p>
           </div>
-          <div className="bg-[#121212] border border-[#e2e1d3]/10 rounded-2xl p-6 text-center space-y-2">
-            <span className="font-['Black_Ops_One',cursive] text-sm text-[#E32726] tracking-widest uppercase block">
+          <div className="bg-[#F4F5F0] border border-black/10 rounded-2xl p-6 text-center space-y-2">
+            <span className="font-['Limelight',cursive] text-sm text-[#E32726] tracking-widest uppercase block">
               MEDIA.
             </span>
-            <p className="text-xs text-[#e2e1d3]/70 font-sans">Content that tells our story.</p>
+            <p className="text-xs text-[#121212]/70 font-sans">Content that tells our story.</p>
           </div>
         </div>
 
-        <p className="text-center text-xs font-mono font-semibold text-[#e2e1d3]/50 uppercase tracking-wider">
+        <p className="text-center text-xs font-mono font-semibold text-[#121212]/50 uppercase tracking-wider">
           Together, these roles create the foundation of Visual X.
         </p>
       </section>
 
       {/* 6. HOW WE WORK / BUILT TOGETHER */}
-      <section className="bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl p-8 sm:p-12 space-y-8 shadow-2xl">
+      <section className="bg-white border border-black/10 rounded-3xl p-8 sm:p-12 space-y-8 shadow-lg">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <span className="text-xs font-mono font-bold text-[#E32726] uppercase tracking-widest block">
             HOW WE WORK
           </span>
-          <h3 className="font-['Black_Ops_One',cursive] text-2xl sm:text-4xl text-[#e2e1d3] uppercase tracking-tight">
+          <h3 className="font-['Limelight',cursive] text-2xl sm:text-4xl text-[#121212] uppercase tracking-tight">
             ONE IDEA. FIVE PERSPECTIVES.
           </h3>
-          <p className="text-xs sm:text-sm text-[#e2e1d3]/70 font-sans">
+          <p className="text-xs sm:text-sm text-[#121212]/70 font-sans">
             A project at Visual X doesn't simply move from one person to another. It moves through collaboration.
           </p>
         </div>
@@ -362,7 +362,7 @@ export const AboutPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 py-4 max-w-4xl mx-auto">
           {['IDEA', 'STRATEGY', 'CREATIVE', 'PRODUCTION', 'CONTENT', 'IMPACT'].map((stage, idx, arr) => (
             <React.Fragment key={stage}>
-              <div className="px-4 py-2.5 rounded-xl bg-[#121212] border border-[#e2e1d3]/15 text-[#e2e1d3] font-['Black_Ops_One',cursive] text-xs sm:text-sm tracking-wider uppercase">
+              <div className="px-4 py-2.5 rounded-xl bg-[#F4F5F0] border border-black/10 text-[#121212] font-['Limelight',cursive] text-xs sm:text-sm tracking-wider uppercase">
                 {stage}
               </div>
               {idx < arr.length - 1 && (
@@ -372,28 +372,28 @@ export const AboutPage: React.FC = () => {
           ))}
         </div>
 
-        <div className="max-w-2xl mx-auto text-center space-y-1 text-xs text-[#e2e1d3]/60 font-sans">
+        <div className="max-w-2xl mx-auto text-center space-y-1 text-xs text-[#121212]/60 font-sans">
           <p>Every stage is connected.</p>
           <p>Every perspective matters.</p>
           <p>Every project is a reflection of the team behind it.</p>
         </div>
 
         {/* BUILT TOGETHER */}
-        <div className="pt-6 border-t border-[#e2e1d3]/10 max-w-2xl mx-auto text-center space-y-3 font-sans">
-          <h4 className="font-['Black_Ops_One',cursive] text-xl text-[#e2e1d3] tracking-wide uppercase">
+        <div className="pt-6 border-t border-black/10 max-w-2xl mx-auto text-center space-y-3 font-sans">
+          <h4 className="font-['Limelight',cursive] text-xl text-[#121212] tracking-wide uppercase">
             BUILT TOGETHER.
           </h4>
-          <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#121212]/80 leading-relaxed">
             We are still learning. We are still experimenting. We are still building. And that's exactly what makes Visual X what it is.
           </p>
-          <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#121212]/80 leading-relaxed">
             We believe every project teaches us something new, every challenge pushes us further, and every creation gives us another reason to keep going.
           </p>
           <div className="pt-2">
-            <span className="font-['Black_Ops_One',cursive] text-base text-[#E32726] tracking-widest block">
+            <span className="font-['Limelight',cursive] text-base text-[#E32726] tracking-widest block">
               LEARN. CREATE. GROW.
             </span>
-            <span className="font-mono text-[#e2e1d3]/70 text-xs tracking-wider uppercase mt-1 block">
+            <span className="font-mono text-[#121212]/70 text-xs tracking-wider uppercase mt-1 block">
               THAT'S VISUAL X.
             </span>
           </div>
@@ -406,10 +406,10 @@ export const AboutPage: React.FC = () => {
           <span className="text-[#E32726] font-mono font-bold text-xs uppercase tracking-widest block">
             THE JOURNEY
           </span>
-          <h2 className="font-['Black_Ops_One',cursive] text-3xl sm:text-4xl text-[#e2e1d3] uppercase tracking-tight">
+          <h2 className="font-['Limelight',cursive] text-3xl sm:text-4xl text-[#121212] uppercase tracking-tight">
             THREE YEARS. ONE VISION.
           </h2>
-          <p className="text-xs sm:text-sm text-[#e2e1d3]/70 font-sans">
+          <p className="text-xs sm:text-sm text-[#121212]/70 font-sans">
             Every idea starts somewhere. Ours started in a classroom.
           </p>
         </div>
@@ -418,24 +418,24 @@ export const AboutPage: React.FC = () => {
           {journeyMilestones.map((m, i) => (
             <div
               key={i}
-              className="bg-[#181818] border border-[#e2e1d3]/15 rounded-2xl p-6 space-y-2 hover:border-[#E32726] transition-all"
+              className="bg-white border border-black/10 rounded-2xl p-6 space-y-2 hover:border-[#E32726] transition-all shadow-sm"
             >
               <div className="flex items-center gap-3">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#121212] text-[#E32726] border border-[#e2e1d3]/20">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#F4F5F0] text-[#E32726] border border-black/10">
                   {m.year}
                 </span>
-                <h4 className="font-['Black_Ops_One',cursive] text-lg text-[#e2e1d3] uppercase tracking-wide">{m.title}</h4>
+                <h4 className="font-['Limelight',cursive] text-lg text-[#121212] uppercase tracking-wide">{m.title}</h4>
               </div>
-              <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans">{m.story}</p>
+              <p className="text-xs sm:text-sm text-[#121212]/80 leading-relaxed font-sans">{m.story}</p>
             </div>
           ))}
         </div>
 
         <div className="text-center pt-2">
-          <span className="font-['Black_Ops_One',cursive] text-xl text-[#E32726] tracking-widest block uppercase">
+          <span className="font-['Limelight',cursive] text-xl text-[#E32726] tracking-widest block uppercase">
             LEARN. CREATE. GROW.
           </span>
-          <span className="font-mono text-[#e2e1d3]/60 text-xs tracking-wider uppercase mt-1 block">
+          <span className="font-mono text-[#121212]/60 text-xs tracking-wider uppercase mt-1 block">
             THAT'S THE VISUAL X JOURNEY.
           </span>
         </div>

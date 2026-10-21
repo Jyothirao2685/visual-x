@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronLeft, ChevronRight, RotateCw } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { ImagePlaceholder } from '../components/ImagePlaceholder';
 
 // Animated Counter Component with smooth cubic easing on viewport entry
@@ -64,188 +64,6 @@ export const HomePage: React.FC = () => {
   // Carousel index for What We Do
   const [whatWeDoIndex, setWhatWeDoIndex] = useState(0);
 
-  // Stacked Cards scroll progress for MEET VISUAL X section
-  const founderSectionRef = useRef<HTMLDivElement>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
-
-  const founders = [
-    {
-      id: 0,
-      number: '01',
-      name: 'ABHIRAJ',
-      role: 'FOUNDER & CREATIVE DIRECTOR',
-      headline: 'The creative force behind Visual X.',
-      bio: 'Abhiraj leads the overall creative vision of the company, turning ideas into concepts and concepts into visual experiences. From defining the visual direction of a project to exploring new creative possibilities, he focuses on making sure every piece of work has its own identity.',
-      focus: 'Creative Direction · Concept Development · Visual Identity · Creative Strategy',
-      imageSrc: '/assets/founder-2.jpg',
-    },
-    {
-      id: 1,
-      number: '02',
-      name: 'JACOB',
-      role: 'CO-FOUNDER & OPERATIONS DIRECTOR',
-      headline: 'The structure behind the creativity.',
-      bio: 'Jacob oversees the operational side of Visual X, making sure projects, people, and processes work together smoothly. He stays involved from the very start of a project, understanding every requirement before the work begins, and continues to oversee it through to completion. From coordinating teams to managing workflows and keeping projects organized, he helps turn creative plans into consistent execution.',
-      focus: 'Operations · Team Coordination · Project Management · Workflow',
-      imageSrc: '/assets/founder-3.jpg',
-    },
-    {
-      id: 2,
-      number: '03',
-      name: 'NITHISH',
-      role: 'CO-FOUNDER & PRODUCTION DIRECTOR',
-      headline: 'Where ideas become reality.',
-      bio: 'Nithish leads the production side of Visual X, bringing creative concepts into the real world through planning, execution, and production management. He focuses on making sure every project is properly planned, efficiently executed, and delivered to the standard Visual X aims for.',
-      focus: 'Production · Planning · Execution · Production Management',
-      imageSrc: '/assets/founder-4.jpg',
-    },
-    {
-      id: 3,
-      number: '04',
-      name: 'AZHAR',
-      role: 'CO-PARTNER & BUSINESS DEVELOPMENT LEAD',
-      headline: 'Building opportunities beyond the frame.',
-      bio: 'Azhar focuses on the business side of Visual X — building relationships, exploring collaborations, connecting with clients, and identifying opportunities for growth. His role is to help Visual X move beyond individual projects and build long-term creative partnerships.',
-      focus: 'Business Development · Client Relations · Partnerships · Growth',
-      imageSrc: '/assets/founder-1.jpg',
-    },
-    {
-      id: 4,
-      number: '05',
-      name: 'VIJAY',
-      role: 'CO-PARTNER & MEDIA & CONTENT HEAD',
-      headline: 'The voice and visual presence of Visual X.',
-      bio: 'Vijay leads the media and content direction of Visual X, focusing on how the brand communicates, presents its work, and connects with its audience. From social media content to creative campaigns, he works on building a consistent and recognizable digital presence for Visual X.',
-      focus: 'Media · Content Strategy · Social Media · Digital Presence',
-      imageSrc: '/assets/founder-5.jpg',
-    },
-  ];
-
-  // Scroll listener tracking exact progress through the pinned MEET VISUAL X section
-  useEffect(() => {
-    let ticking = false;
-    const handleScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        ticking = false;
-        if (!founderSectionRef.current) return;
-        const rect = founderSectionRef.current.getBoundingClientRect();
-        const totalScrollable = rect.height - window.innerHeight;
-        if (totalScrollable <= 0) return;
-        const p = Math.min(1, Math.max(0, -rect.top / totalScrollable));
-        setScrollProgress(p);
-      });
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Determine active card for pills / step counter
-  const activeCardIndex =
-    scrollProgress < 0.20
-      ? 0
-      : scrollProgress < 0.38
-      ? 1
-      : scrollProgress < 0.56
-      ? 2
-      : scrollProgress < 0.74
-      ? 3
-      : 4;
-
-  // Scroll to a specific founder card in the stack
-  const scrollToCard = (targetIndex: number) => {
-    if (!founderSectionRef.current) return;
-    const rect = founderSectionRef.current.getBoundingClientRect();
-    const currentScrollY = window.scrollY;
-    const sectionTop = currentScrollY + rect.top;
-    const totalScrollable = rect.height - window.innerHeight;
-
-    const targetProgress =
-      targetIndex === 0
-        ? 0.02
-        : targetIndex === 1
-        ? 0.20
-        : targetIndex === 2
-        ? 0.38
-        : targetIndex === 3
-        ? 0.56
-        : 0.78;
-
-    window.scrollTo({
-      top: sectionTop + targetProgress * totalScrollable,
-      behavior: 'smooth',
-    });
-  };
-
-  // Stacked card physics: computes card transform, opacity, scale, and z-index based on scroll progress
-  const getCardStyle = (i: number, p: number) => {
-    const cardTransitions = [
-      { dismissStart: 0.04, dismissEnd: 0.18 },
-      { dismissStart: 0.22, dismissEnd: 0.36 },
-      { dismissStart: 0.40, dismissEnd: 0.54 },
-      { dismissStart: 0.58, dismissEnd: 0.72 },
-      { dismissStart: 0.86, dismissEnd: 0.96 }, // Final card moves to bottom before section ends
-    ];
-
-    // If this card is already dismissed (moved to bottom)
-    if (p > cardTransitions[i].dismissEnd) {
-      return {
-        transform: 'translateY(140%) scale(0.94)',
-        opacity: 0,
-        pointerEvents: 'none' as const,
-        zIndex: 5,
-      };
-    }
-
-    // If this card is currently moving down to bottom
-    if (p >= cardTransitions[i].dismissStart) {
-      const rawT =
-        (p - cardTransitions[i].dismissStart) /
-        (cardTransitions[i].dismissEnd - cardTransitions[i].dismissStart);
-      const t = Math.min(1, Math.max(0, rawT));
-      const ease = t * t * (3 - 2 * t);
-      const rot = (i % 2 === 0 ? 2 : -2) * ease;
-      return {
-        transform: `translateY(${ease * 135}%) rotate(${rot}deg) scale(${
-          1 - ease * 0.04
-        })`,
-        opacity: Math.max(0, 1 - ease * 0.96),
-        pointerEvents: ease > 0.5 ? ('none' as const) : ('auto' as const),
-        zIndex: 50 - i * 5,
-      };
-    }
-
-    // Card is waiting in stack or active on top
-    let effectiveDepth = 0;
-    for (let k = 0; k < i; k++) {
-      if (p < cardTransitions[k].dismissStart) {
-        effectiveDepth += 1;
-      } else if (p <= cardTransitions[k].dismissEnd) {
-        const rawT =
-          (p - cardTransitions[k].dismissStart) /
-          (cardTransitions[k].dismissEnd - cardTransitions[k].dismissStart);
-        const t = Math.min(1, Math.max(0, rawT));
-        const ease = t * t * (3 - 2 * t);
-        effectiveDepth += 1 - ease;
-      }
-    }
-
-    const depth = Math.max(0, effectiveDepth);
-    const scale = 1 - depth * 0.035;
-    const translateY = depth * 14;
-    const opacity = Math.max(0.2, 1 - depth * 0.16);
-
-    return {
-      transform: `translateY(${translateY}px) scale(${scale})`,
-      opacity,
-      pointerEvents: depth < 0.5 ? ('auto' as const) : ('none' as const),
-      zIndex: Math.round(50 - i * 5),
-    };
-  };
-
   const whatWeDoCards = [
     {
       index: '01',
@@ -257,6 +75,8 @@ export const HomePage: React.FC = () => {
       aspect: '16/9' as const,
       placeholder: 'Student Workspace & Editing Session',
       imageSrc: '/assets/what-students.jpg',
+      videoSrc: '/assets/VID_20261012_112526.mp4',
+      fallbackVideoSrc: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
     },
     {
       index: '02',
@@ -268,6 +88,8 @@ export const HomePage: React.FC = () => {
       aspect: '16/9' as const,
       placeholder: 'Brand Campaign Shoot & Production',
       imageSrc: '/assets/what-brands.jpg',
+      videoSrc: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+      fallbackVideoSrc: '/assets/VID_20261012_112526.mp4',
     },
     {
       index: '03',
@@ -279,6 +101,8 @@ export const HomePage: React.FC = () => {
       aspect: '16/9' as const,
       placeholder: 'Masterclass Suite & Studio Lighting',
       imageSrc: '/assets/what-creators.jpg',
+      videoSrc: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+      fallbackVideoSrc: '/assets/VID_20261012_112526.mp4',
     },
   ];
 
@@ -350,21 +174,21 @@ export const HomePage: React.FC = () => {
   ];
 
   return (
-    <div className="bg-[#121212] text-[#e2e1d3] selection:bg-[#E32726] selection:text-white">
+    <div className="bg-[#FBFCF8] text-[#121212] selection:bg-[#E32726] selection:text-white">
       {/* =========================================================================
           SECTION 1: HERO SECTION (Cinematic Editorial Header)
           ========================================================================= */}
       <section className="relative min-h-[92vh] flex flex-col justify-between pt-36 pb-20 px-6 sm:px-12 lg:px-16 overflow-hidden">
-        {/* Ambient Crimson Glow from 412.digital */}
+        {/* Ambient Crimson Glow */}
         <div
           id="hero-glow"
-          className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[750px] h-[500px] sm:h-[750px] bg-[#E32726] rounded-full blur-[160px] opacity-20 pointer-events-none -z-10"
+          className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[750px] h-[500px] sm:h-[750px] bg-[#E32726] rounded-full blur-[170px] opacity-15 pointer-events-none -z-10"
         />
 
         <div className="max-w-6xl mx-auto w-full text-center space-y-8 z-10">
-          {/* Huge Black Ops One Headline */}
+          {/* Main Limelight Headline */}
           <div className="overflow-hidden pt-4">
-            <h1 className="font-['Black_Ops_One',cursive] text-[clamp(2.75rem,8.5vw,7.8rem)] uppercase leading-[0.88] tracking-tight text-[#e2e1d3]">
+            <h1 className="font-['Limelight',cursive] text-[clamp(2.75rem,8.5vw,7.8rem)] uppercase leading-[0.92] tracking-tight text-[#121212]">
               WE TURN IDEAS <br />
               <span className="text-[#E32726]">INTO VISUALS.</span>
             </h1>
@@ -372,20 +196,20 @@ export const HomePage: React.FC = () => {
 
           {/* Lead Copy in Editorial Inter */}
           <div className="space-y-3 max-w-3xl mx-auto text-left sm:text-center">
-            <p className="text-base sm:text-lg text-[#e2e1d3] font-medium leading-relaxed">
+            <p className="text-base sm:text-lg text-[#121212] font-medium leading-relaxed">
               Visual X is a creative media studio where ideas become powerful visual experiences.
             </p>
-            <p className="text-xs sm:text-sm text-[#e2e1d3]/70 leading-relaxed font-sans">
+            <p className="text-xs sm:text-sm text-[#121212]/75 leading-relaxed font-sans">
               We combine creative direction, visual storytelling, design, photography, videography, and digital content to create work that captures attention and leaves an impression.
             </p>
-            <p className="text-xs sm:text-sm text-[#e2e1d3]/60 leading-relaxed font-sans">
+            <p className="text-xs sm:text-sm text-[#121212]/60 leading-relaxed font-sans">
               From a simple concept to a complete visual identity, we bring ideas to life with creativity, purpose, and attention to detail.
             </p>
           </div>
 
           {/* Tagline & Architectural Action Buttons */}
           <div className="pt-4 flex flex-col items-center gap-4">
-            <span className="font-['Black_Ops_One',cursive] text-sm tracking-widest text-[#E32726] uppercase">
+            <span className="font-['Limelight',cursive] text-sm tracking-widest text-[#E32726] uppercase">
               LEARN. CREATE. GROW.
             </span>
             <div className="flex flex-wrap justify-center gap-4 font-mono text-xs uppercase tracking-wider">
@@ -398,7 +222,7 @@ export const HomePage: React.FC = () => {
               </Link>
               <a
                 href="#intro"
-                className="inline-flex items-center gap-2 px-8 py-3.5 bg-white/5 hover:bg-white/10 text-[#e2e1d3] font-bold rounded-full transition-all border border-[#e2e1d3]/20"
+                className="inline-flex items-center gap-2 px-8 py-3.5 bg-black/5 hover:bg-black/10 text-[#121212] font-bold rounded-full transition-all border border-black/10"
               >
                 <span>About Visual X</span>
               </a>
@@ -408,12 +232,12 @@ export const HomePage: React.FC = () => {
 
         {/* Hero Media Frame with Film Corner Geometry */}
         <div className="mt-14 max-w-6xl mx-auto w-full relative z-10">
-          <div className="border border-[#e2e1d3]/15 rounded-3xl p-2 sm:p-3 bg-[#181818]/60 backdrop-blur-sm">
+          <div className="border border-black/10 rounded-3xl p-2 sm:p-3 bg-white shadow-xl">
             <ImagePlaceholder
               title="Creators Community & Studio Sessions"
               subtitle="Hero crowd photo frame / hands-on multimedia workshop"
               aspect="21/9"
-              theme="dark"
+              theme="light"
               imageSrc="/assets/hero-media.jpg"
               className="rounded-2xl"
             />
@@ -424,8 +248,8 @@ export const HomePage: React.FC = () => {
       {/* =========================================================================
           SECTION 2: THE NETWORK (Continuous Counting Animation Metrics Strip)
           ========================================================================= */}
-      <section className="border-y border-[#e2e1d3]/15 bg-[#141414] py-8 px-6 sm:px-12">
-        <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#e2e1d3]/10">
+      <section className="border-y border-black/10 bg-[#F4F5F0] py-8 px-6 sm:px-12">
+        <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-black/10">
           {[
             { target: 500, suffix: '+', label: 'Students Trained' },
             { target: 80, suffix: '+', label: 'Creative Workshops' },
@@ -434,10 +258,10 @@ export const HomePage: React.FC = () => {
             { target: 5, suffix: '', label: 'Core Studio Leads' },
           ].map((item, idx) => (
             <div key={idx} className="p-6 text-center group">
-              <span className="block font-['Black_Ops_One',cursive] text-4xl sm:text-5xl text-[#e2e1d3] group-hover:text-[#E32726] transition-colors tracking-tight">
+              <span className="block font-['Limelight',cursive] text-4xl sm:text-5xl text-[#121212] group-hover:text-[#E32726] transition-colors tracking-tight">
                 <AnimatedCounter target={item.target} suffix={item.suffix} />
               </span>
-              <span className="block text-[11px] font-mono uppercase tracking-widest text-[#e2e1d3]/50 mt-1">
+              <span className="block text-[11px] font-mono uppercase tracking-widest text-[#121212]/60 mt-1">
                 {item.label}
               </span>
             </div>
@@ -450,10 +274,10 @@ export const HomePage: React.FC = () => {
           ========================================================================= */}
       <section
         id="intro"
-        className="relative py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 border-t border-[#e2e1d3]/15 bg-[#0d0d0d]"
+        className="relative py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 border-t border-black/10 bg-[#FBFCF8]"
       >
         <div className="max-w-6xl mx-auto">
-          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#e2e1d3]/20 bg-black shadow-2xl aspect-video w-full">
+          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-black/10 bg-black shadow-2xl aspect-video w-full">
             <video
               autoPlay
               loop
@@ -471,182 +295,16 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          SECTION 4: MEET VISUAL X. (Scroll-Pinned Stacked Cards Deck)
+          SECTION 4: CREATIVE COLLABORATORS (Compact, Sleek 1-Line Marquee Strip)
           ========================================================================= */}
-      <section
-        ref={founderSectionRef}
-        className="relative border-t border-[#e2e1d3]/15 min-h-[420vh]"
-      >
-        {/* Pinned Sticky Viewport Container */}
-        <div className="sticky top-16 md:top-20 flex flex-col justify-start items-center pt-2 sm:pt-4 pb-6 px-4 sm:px-6 max-w-6xl mx-auto w-full">
-          <div className="w-full flex flex-col items-center">
-            {/* Header */}
-            <div className="text-center max-w-2xl mx-auto mb-3 sm:mb-4 space-y-1">
-              <span className="text-xs font-mono font-bold text-[#E32726] tracking-widest uppercase block">
-                ABOUT US
-              </span>
-              <h2 className="font-['Black_Ops_One',cursive] text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight text-[#e2e1d3] leading-none">
-                MEET VISUAL X.
-              </h2>
-              <p className="text-xs sm:text-sm text-[#e2e1d3]/75 leading-normal font-sans max-w-lg mx-auto">
-                Scroll through to discover the team behind Visual X. Five individuals with different strengths, one shared ambition —{' '}
-                <strong className="text-white">to create work that stands out.</strong>
-              </p>
-            </div>
-
-            {/* Stepper Navigation Pills & Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4 px-1 w-full">
-              <div className="flex flex-wrap items-center gap-2">
-                {founders.map((f, idx) => (
-                  <button
-                    key={f.id}
-                    onClick={() => scrollToCard(idx)}
-                    className={`px-3.5 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all duration-300 cursor-pointer ${
-                      activeCardIndex === idx
-                        ? 'bg-[#E32726] text-white shadow-lg shadow-[#E32726]/40 scale-105 font-bold'
-                        : 'bg-[#181818] border border-[#e2e1d3]/15 text-[#e2e1d3]/60 hover:text-white hover:border-[#e2e1d3]/30'
-                    }`}
-                  >
-                    <span>{f.number} // {f.name}</span>
-                  </button>
-                ))}
-              </div>
-
-              {/* Card Navigation Arrows & Counter */}
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-[#E32726] font-bold">
-                  [ CARD 0{activeCardIndex + 1} / 05 ]
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    onClick={() => scrollToCard(Math.max(0, activeCardIndex - 1))}
-                    disabled={activeCardIndex === 0}
-                    className="w-8 h-8 rounded-full border border-[#e2e1d3]/20 flex items-center justify-center text-[#e2e1d3] hover:border-[#E32726] hover:text-[#E32726] disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                    aria-label="Previous card"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => scrollToCard(Math.min(founders.length - 1, activeCardIndex + 1))}
-                    disabled={activeCardIndex === founders.length - 1}
-                    className="w-8 h-8 rounded-full border border-[#e2e1d3]/20 flex items-center justify-center text-[#e2e1d3] hover:border-[#E32726] hover:text-[#E32726] disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                    aria-label="Next card"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Stacked Cards Stage - Generous, Prominent Stage Height */}
-            <div className="relative w-full h-[520px] sm:h-[500px] md:h-[480px]">
-              {founders.map((f, idx) => {
-                const style = getCardStyle(idx, scrollProgress);
-                const isImageLeft = idx % 2 === 0;
-                return (
-                  <div
-                    key={f.id}
-                    style={{
-                      transform: style.transform,
-                      opacity: style.opacity,
-                      zIndex: style.zIndex,
-                      pointerEvents: style.pointerEvents,
-                      transition: 'transform 0.12s ease-out, opacity 0.12s ease-out',
-                      willChange: 'transform, opacity',
-                    }}
-                    className="absolute inset-0 bg-[#161616] border border-[#e2e1d3]/20 rounded-3xl p-5 sm:p-7 md:p-8 shadow-2xl overflow-hidden backdrop-blur-xl flex flex-col justify-between"
-                  >
-                    {/* Decorative Background Glow in Card */}
-                    <div className="absolute top-0 right-0 w-80 h-80 bg-[#E32726]/10 rounded-full blur-[100px] pointer-events-none -z-10" />
-
-                    {/* Card Top Bar - Progress dashes & Name only */}
-                    <div className="flex items-center justify-between border-b border-[#e2e1d3]/10 pb-2.5 mb-3 sm:mb-4">
-                      <div className="flex items-center gap-2">
-                        {founders.map((_, i) => (
-                          <span
-                            key={i}
-                            className={`h-1.5 rounded-full transition-all duration-300 ${
-                              activeCardIndex === i
-                                ? 'w-10 bg-[#E32726]'
-                                : 'w-2.5 bg-[#e2e1d3]/20'
-                            }`}
-                          />
-                        ))}
-                      </div>
-
-                      <span className="font-mono text-xs text-[#e2e1d3]/50 uppercase tracking-widest">
-                        {f.name} · VISUAL X
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 lg:gap-10 items-center flex-1 min-h-0">
-                      {/* Portrait Frame - 100% Full Uncropped Original Portrait with Alternating Alignment */}
-                      <div
-                        className={`md:col-span-5 flex items-center justify-center h-full ${
-                          isImageLeft ? 'md:order-1' : 'md:order-2'
-                        }`}
-                      >
-                        <div className="relative border border-[#e2e1d3]/20 rounded-2xl p-2 bg-[#0a0a0a] group w-full max-w-[300px] sm:max-w-[340px] md:max-w-[360px] h-[300px] sm:h-[350px] md:h-[390px] flex items-center justify-center shadow-2xl">
-                          <img
-                            src={f.imageSrc}
-                            alt={f.name}
-                            className="w-full h-full object-contain drop-shadow-2xl transition-transform duration-700 group-hover:scale-105"
-                          />
-                        </div>
-                      </div>
-
-                      {/* Director Bio & Editorial Details with Alternating Alignment */}
-                      <div
-                        className={`md:col-span-7 flex flex-col justify-center space-y-3 sm:space-y-3.5 ${
-                          isImageLeft ? 'md:order-2' : 'md:order-1'
-                        }`}
-                      >
-                        <div>
-                          <span className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-[#E32726] block mb-1">
-                            {f.number} — {f.role}
-                          </span>
-                          <h3 className="font-['Black_Ops_One',cursive] text-3xl sm:text-4xl md:text-5xl text-[#e2e1d3] tracking-tight uppercase leading-none">
-                            {f.name}
-                          </h3>
-                        </div>
-
-                        <blockquote className="text-base sm:text-lg md:text-xl font-['Merriweather_Sans',sans-serif] italic text-[#e2e1d3] border-l-2 border-[#E32726] pl-3 sm:pl-4 leading-snug">
-                          "{f.headline}"
-                        </blockquote>
-
-                        <p className="text-xs sm:text-sm md:text-[15px] text-[#e2e1d3]/85 leading-relaxed font-sans line-clamp-4">
-                          {f.bio}
-                        </p>
-
-                        <div className="pt-2.5 sm:pt-3 border-t border-[#e2e1d3]/10 space-y-1">
-                          <span className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#E32726] block">
-                            Key Focus Disciplines:
-                          </span>
-                          <p className="text-xs sm:text-sm font-mono text-[#e2e1d3]/70">
-                            {f.focus}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 5: CREATIVE COLLABORATORS (Compact, Sleek 1-Line Marquee Strip)
-          ========================================================================= */}
-      <section className="py-10 sm:py-12 border-y border-[#e2e1d3]/15 bg-[#141414] overflow-hidden relative z-10">
+      <section className="py-10 sm:py-12 border-y border-black/10 bg-[#F4F5F0] overflow-hidden relative z-10">
         <div className="max-w-7xl mx-auto px-6 sm:px-12 mb-5 sm:mb-6">
           {/* Compact Heading on Top */}
           <div className="text-center space-y-1">
             <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#E32726] block">
               STUDIO NETWORK
             </span>
-            <h2 className="font-['Black_Ops_One',cursive] text-xl sm:text-2xl md:text-3xl uppercase tracking-tight text-[#e2e1d3]">
+            <h2 className="font-['Limelight',cursive] text-xl sm:text-2xl md:text-3xl uppercase tracking-tight text-[#121212]">
               Creative Collaborators
             </h2>
           </div>
@@ -669,7 +327,7 @@ export const HomePage: React.FC = () => {
                 key={idx}
                 className="flex items-center gap-10 sm:gap-14 group cursor-pointer"
               >
-                <span className="font-['Black_Ops_One',cursive] text-xl sm:text-2xl md:text-3xl text-[#e2e1d3]/60 group-hover:text-[#E32726] transition-colors tracking-wider uppercase">
+                <span className="font-['Limelight',cursive] text-xl sm:text-2xl md:text-3xl text-[#121212]/60 group-hover:text-[#E32726] transition-colors tracking-wider uppercase">
                   {brand}
                 </span>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#E32726]/60 group-hover:bg-[#E32726] transition-colors" />
@@ -680,7 +338,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          SECTION 6: WHAT WE DO (Brutalist Editorial Pillars)
+          SECTION 5: WHAT WE DO (Brutalist Editorial Pillars with Video Media)
           ========================================================================= */}
       <section className="py-24 px-6 sm:px-12 lg:px-16 max-w-7xl mx-auto">
         <div className="flex items-center justify-between mb-12">
@@ -688,14 +346,14 @@ export const HomePage: React.FC = () => {
             <span className="text-xs font-mono font-bold text-[#E32726] tracking-widest uppercase block mb-1">
               PILLARS
             </span>
-            <h2 className="font-['Black_Ops_One',cursive] text-3xl sm:text-5xl uppercase tracking-tight text-[#e2e1d3]">
+            <h2 className="font-['Limelight',cursive] text-3xl sm:text-5xl uppercase tracking-tight text-[#121212]">
               What We Do at Visual X
             </h2>
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setWhatWeDoIndex(Math.max(0, whatWeDoIndex - 1))}
-              className="w-10 h-10 rounded-full border border-[#e2e1d3]/20 flex items-center justify-center hover:border-[#E32726] hover:text-[#E32726] text-[#e2e1d3] transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full border border-black/15 flex items-center justify-center hover:border-[#E32726] hover:text-[#E32726] text-[#121212] transition-colors cursor-pointer"
               aria-label="Previous"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -704,7 +362,7 @@ export const HomePage: React.FC = () => {
               onClick={() =>
                 setWhatWeDoIndex(Math.min(whatWeDoCards.length - 1, whatWeDoIndex + 1))
               }
-              className="w-10 h-10 rounded-full border border-[#e2e1d3]/20 flex items-center justify-center hover:border-[#E32726] hover:text-[#E32726] text-[#e2e1d3] transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full border border-black/15 flex items-center justify-center hover:border-[#E32726] hover:text-[#E32726] text-[#121212] transition-colors cursor-pointer"
               aria-label="Next"
             >
               <ChevronRight className="w-4 h-4" />
@@ -716,17 +374,27 @@ export const HomePage: React.FC = () => {
           {whatWeDoCards.map((card, idx) => (
             <div
               key={idx}
-              className="bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl overflow-hidden hover:border-[#E32726] transition-all duration-300 flex flex-col justify-between group"
+              className="bg-white border border-black/10 rounded-3xl overflow-hidden hover:border-[#E32726] transition-all duration-300 flex flex-col justify-between group shadow-sm hover:shadow-xl"
             >
               <div>
                 <div className="p-3">
-                  <ImagePlaceholder
-                    title={card.placeholder}
-                    aspect={card.aspect}
-                    theme="dark"
-                    imageSrc={card.imageSrc}
-                    className="rounded-2xl"
-                  />
+                  <div className="relative rounded-2xl overflow-hidden aspect-video bg-black shadow-inner border border-black/10">
+                    <video
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      controls
+                      poster={card.imageSrc}
+                      className="w-full h-full object-cover"
+                    >
+                      <source src={card.videoSrc} type="video/mp4" />
+                      {card.fallbackVideoSrc && (
+                        <source src={card.fallbackVideoSrc} type="video/mp4" />
+                      )}
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
                 </div>
 
                 <div className="p-6 pt-2 space-y-3">
@@ -735,10 +403,10 @@ export const HomePage: React.FC = () => {
                       {card.index} // {card.category}
                     </span>
                   </div>
-                  <h3 className="font-['Black_Ops_One',cursive] text-2xl text-[#e2e1d3] tracking-wide uppercase group-hover:text-[#E32726] transition-colors">
+                  <h3 className="font-['Limelight',cursive] text-2xl text-[#121212] tracking-wide uppercase group-hover:text-[#E32726] transition-colors">
                     {card.title}
                   </h3>
-                  <p className="text-xs text-[#e2e1d3]/70 leading-relaxed font-sans">
+                  <p className="text-xs text-[#121212]/70 leading-relaxed font-sans">
                     {card.description}
                   </p>
                 </div>
@@ -747,7 +415,7 @@ export const HomePage: React.FC = () => {
               <div className="p-6 pt-0">
                 <Link
                   to={card.link}
-                  className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#e2e1d3] hover:text-[#E32726] uppercase tracking-wider transition-colors"
+                  className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#121212] hover:text-[#E32726] uppercase tracking-wider transition-colors"
                 >
                   <span>Read More</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -759,10 +427,10 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          SECTION 7: CURRICULUM & PRODUCTION STACK (Studio Capabilities from tumhid.html)
+          SECTION 6: CURRICULUM & PRODUCTION STACK (Studio Capabilities)
           ========================================================================= */}
       <section
-        className="flex flex-col z-20 py-24 md:py-32 relative items-center bg-[#ebebeb] justify-center w-full overflow-hidden"
+        className="flex flex-col z-20 py-24 md:py-32 relative items-center bg-[#F4F5F0] border-y border-black/10 justify-center w-full overflow-hidden"
         id="capabilities"
         style={{
           maskImage:
@@ -775,7 +443,7 @@ export const HomePage: React.FC = () => {
           <span className="text-xs font-mono font-bold tracking-widest uppercase text-[#E32726] block mb-2">
             CURRICULUM &amp; PRODUCTION STACK
           </span>
-          <h3 className="font-['Black_Ops_One',cursive] text-3xl md:text-5xl uppercase tracking-tight text-[#111111]">
+          <h3 className="font-['Limelight',cursive] text-3xl md:text-5xl uppercase tracking-tight text-[#121212]">
             Studio Capabilities
           </h3>
         </div>
@@ -786,7 +454,7 @@ export const HomePage: React.FC = () => {
               key={idx}
               className="group/item relative w-full text-center flex items-center justify-center py-2 md:py-1"
             >
-              <span className="font-['Black_Ops_One',cursive] text-[clamp(2.5rem,8vw,8rem)] leading-[0.85] uppercase tracking-tighter text-[#111111] md:text-[#c4c4c4] transition-all duration-500 ease-out md:group-hover/list:opacity-20 md:group-hover/item:!opacity-100 md:group-hover/item:!text-[#111111] cursor-pointer inline-block z-20 relative">
+              <span className="font-['Limelight',cursive] text-[clamp(2.5rem,8vw,8rem)] leading-[0.92] uppercase tracking-tighter text-[#121212] md:text-[#a5a5a0] transition-all duration-500 ease-out md:group-hover/list:opacity-20 md:group-hover/item:!opacity-100 md:group-hover/item:!text-[#121212] cursor-pointer inline-block z-20 relative">
                 {item.title}
               </span>
               <img
@@ -797,7 +465,7 @@ export const HomePage: React.FC = () => {
                   target.src = item.fallback;
                 }}
                 alt={item.alt}
-                className="hidden md:block absolute left-4 top-1/2 -translate-y-1/2 w-[22vw] max-w-[380px] aspect-[16/10] object-cover rounded-2xl opacity-0 md:group-hover/item:opacity-100 transition-all duration-500 ease-out pointer-events-none z-10 shadow-[0_20px_50px_rgba(0,0,0,0.4)] scale-95 md:group-hover/item:scale-100 will-change-transform"
+                className="hidden md:block absolute left-4 top-1/2 -translate-y-1/2 w-[22vw] max-w-[380px] aspect-[16/10] object-cover rounded-2xl opacity-0 md:group-hover/item:opacity-100 transition-all duration-500 ease-out pointer-events-none z-10 shadow-[0_20px_50px_rgba(0,0,0,0.15)] scale-95 md:group-hover/item:scale-100 will-change-transform"
               />
             </li>
           ))}
@@ -805,19 +473,19 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          SECTION 8: STUDIO INTAKE / CALL FOR CREATORS (Editorial Spread)
+          SECTION 7: STUDIO INTAKE / CALL FOR CREATORS (Editorial Spread)
           ========================================================================= */}
-      <section className="py-24 px-6 sm:px-12 lg:px-16 border-t border-[#e2e1d3]/15 bg-[#141414]">
-        <div className="max-w-6xl mx-auto bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl p-8 sm:p-14 shadow-2xl">
+      <section className="py-24 px-6 sm:px-12 lg:px-16 border-t border-black/10 bg-[#FBFCF8]">
+        <div className="max-w-6xl mx-auto bg-white border border-black/10 rounded-3xl p-8 sm:p-14 shadow-xl">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
             <div className="space-y-6">
               <span className="text-xs font-mono font-bold text-[#E32726] tracking-widest uppercase block">
                 STUDIO INTAKE // 2026
               </span>
-              <h2 className="font-['Black_Ops_One',cursive] text-[clamp(2.25rem,4.5vw,3.8rem)] text-[#e2e1d3] uppercase tracking-tight leading-tight">
+              <h2 className="font-['Limelight',cursive] text-[clamp(2.25rem,4.5vw,3.8rem)] text-[#121212] uppercase tracking-tight leading-tight">
                 Build Your Creative Career with Visual X
               </h2>
-              <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans">
+              <p className="text-xs sm:text-sm text-[#121212]/80 leading-relaxed font-sans">
                 Whether you're a student looking to learn practical skills, a creator looking to showcase projects, or a brand looking for fresh creative talent.
               </p>
               <div className="pt-2">
@@ -836,7 +504,7 @@ export const HomePage: React.FC = () => {
                 title="Visual X Studio & Auditorium"
                 subtitle="Hands-on workshop crowd & student team session"
                 aspect="16/9"
-                theme="dark"
+                theme="light"
                 imageSrc="/assets/callout-workshop.jpg"
                 className="rounded-2xl"
               />

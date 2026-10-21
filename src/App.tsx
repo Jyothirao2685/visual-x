@@ -65,7 +65,7 @@ export const App: React.FC = () => {
   return (
     <BrowserRouter>
       <ScrollManager />
-      <div className="min-h-screen flex flex-col bg-[#121212] text-[#e2e1d3] selection:bg-[#e2e1d3] selection:text-[#121212] font-sans">
+      <div className="min-h-screen flex flex-col bg-[#FBFCF8] text-[#121212] selection:bg-[#E32726] selection:text-white font-sans">
         <Navbar />
         <main className="flex-1">
           <Routes>

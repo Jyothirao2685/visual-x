@@ -10,7 +10,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="pt-24 pb-8 px-6 sm:px-12 lg:px-16 border-t border-[#e2e1d3]/15 flex flex-col justify-between relative bg-[#121212] text-[#e2e1d3] overflow-hidden">
+    <footer className="pt-24 pb-8 px-6 sm:px-12 lg:px-16 border-t border-black/10 flex flex-col justify-between relative bg-[#F4F5F0] text-[#121212] overflow-hidden">
       {/* 4 Editorial Columns */}
       <div className="max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 z-10">
         {/* Column 1: New Business & Direct Connect */}
@@ -19,16 +19,16 @@ export const Footer: React.FC = () => {
             New Business & Studio
           </span>
           <a
-            href="mailto:contact@visualx.studio"
-            className="text-2xl font-['Black_Ops_One',cursive] tracking-tight text-[#e2e1d3] hover:text-[#E32726] transition-colors"
+            href="mailto:visualxofficial.in@gmail.com"
+            className="text-2xl font-['Limelight',cursive] tracking-tight text-[#121212] hover:text-[#E32726] transition-colors break-all"
           >
-            contact@visualx.studio
+            visualxofficial.in@gmail.com
           </a>
-          <p className="text-xs text-[#e2e1d3]/60 leading-relaxed font-sans mt-2">
+          <p className="text-xs text-[#121212]/60 leading-relaxed font-sans mt-2">
             Visual X is a pre-production studio & creative community turning ideas into visual experiences.
           </p>
           <div className="pt-2">
-            <span className="font-['Black_Ops_One',cursive] text-sm tracking-widest text-[#E32726] uppercase">
+            <span className="font-['Limelight',cursive] text-sm tracking-widest text-[#E32726] uppercase">
               LEARN. CREATE. GROW.
             </span>
           </div>
@@ -41,27 +41,27 @@ export const Footer: React.FC = () => {
           </span>
           <ul className="space-y-2 text-xs font-sans">
             <li>
-              <Link to="/student?tab=register" className="text-[#e2e1d3]/80 hover:text-white transition-colors">
+              <Link to="/student?tab=register" className="text-[#121212]/80 hover:text-[#121212] transition-colors">
                 Student Community & Register
               </Link>
             </li>
             <li>
-              <Link to="/brands" className="text-[#e2e1d3]/80 hover:text-white transition-colors">
+              <Link to="/brands" className="text-[#121212]/80 hover:text-[#121212] transition-colors">
                 Brand Collaborations & Production
               </Link>
             </li>
             <li>
-              <Link to="/courses#video-editing" className="text-[#e2e1d3]/80 hover:text-white transition-colors">
+              <Link to="/courses#video-editing" className="text-[#121212]/80 hover:text-[#121212] transition-colors">
                 Video Editing & Premiere Pro
               </Link>
             </li>
             <li>
-              <Link to="/courses#graphic-design" className="text-[#e2e1d3]/80 hover:text-white transition-colors">
+              <Link to="/courses#graphic-design" className="text-[#121212]/80 hover:text-[#121212] transition-colors">
                 Visual Identity & Photoshop
               </Link>
             </li>
             <li>
-              <Link to="/courses#ai-tools" className="text-[#e2e1d3]/80 hover:text-white transition-colors">
+              <Link to="/courses#ai-tools" className="text-[#121212]/80 hover:text-[#121212] transition-colors">
                 AI Tools & Creative Workflows
               </Link>
             </li>
@@ -76,32 +76,32 @@ export const Footer: React.FC = () => {
         {/* Column 3: The Collective & Vision */}
         <div className="flex flex-col gap-3">
           <span className="text-[10px] font-mono uppercase tracking-widest text-[#E32726]">
-            Studio Directors
+            Studio Collective
           </span>
-          <ul className="space-y-2 text-xs font-sans text-[#e2e1d3]/80">
+          <ul className="space-y-2 text-xs font-sans text-[#121212]/80">
             <li>
-              <Link to="/about#team" className="hover:text-white transition-colors">
-                01 — Vijay <span className="text-[#e2e1d3]/50">/ Creative Director</span>
+              <Link to="/about#what-is-vx" className="hover:text-[#121212] transition-colors">
+                What is Visual X?
               </Link>
             </li>
             <li>
-              <Link to="/about#team" className="hover:text-white transition-colors">
-                02 — Jacob <span className="text-[#e2e1d3]/50">/ Operations Director</span>
+              <Link to="/about#why-vx" className="hover:text-[#121212] transition-colors">
+                Why Visual X?
               </Link>
             </li>
             <li>
-              <Link to="/about#team" className="hover:text-white transition-colors">
-                03 — Nithish <span className="text-[#e2e1d3]/50">/ Production Director</span>
+              <Link to="/about#mission" className="hover:text-[#121212] transition-colors">
+                Our Mission & Vision
               </Link>
             </li>
             <li>
-              <Link to="/about#team" className="hover:text-white transition-colors">
-                04 — Abhiraj <span className="text-[#e2e1d3]/50">/ Business Development</span>
+              <Link to="/connect#community" className="hover:text-[#121212] transition-colors">
+                Creative Community
               </Link>
             </li>
             <li>
-              <Link to="/about#team" className="hover:text-white transition-colors">
-                05 — Azhar <span className="text-[#e2e1d3]/50">/ Media & Content Head</span>
+              <Link to="/connect#contact" className="hover:text-[#121212] transition-colors">
+                Direct Contact
               </Link>
             </li>
           </ul>
@@ -116,10 +116,10 @@ export const Footer: React.FC = () => {
             <div className="flex items-center gap-2.5">
               {/* Instagram */}
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/visualxofficial?obrf=MW1wOXliMWJzY3FxMw=="
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#e2e1d3]/70 hover:text-white hover:bg-[#E32726] hover:border-[#E32726] transition-all"
+                className="w-9 h-9 rounded-full bg-black/5 border border-black/10 flex items-center justify-center text-[#121212]/70 hover:text-white hover:bg-[#E32726] hover:border-[#E32726] transition-all"
                 aria-label="Instagram"
               >
                 <svg className="w-4 h-4 fill-currentColor" viewBox="0 0 24 24">
@@ -129,10 +129,10 @@ export const Footer: React.FC = () => {
 
               {/* WhatsApp */}
               <a
-                href="https://whatsapp.com"
+                href="https://chat.whatsapp.com/FxhHAuiMomv7pZkeqlGOgK?s=cl&p=a&mlu=4&ilr=4"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#e2e1d3]/70 hover:text-white hover:bg-[#E32726] hover:border-[#E32726] transition-all"
+                className="w-9 h-9 rounded-full bg-black/5 border border-black/10 flex items-center justify-center text-[#121212]/70 hover:text-white hover:bg-[#E32726] hover:border-[#E32726] transition-all"
                 aria-label="WhatsApp"
               >
                 <svg className="w-4 h-4 fill-currentColor" viewBox="0 0 24 24">
@@ -145,7 +145,7 @@ export const Footer: React.FC = () => {
                 href="https://youtube.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#e2e1d3]/70 hover:text-white hover:bg-[#E32726] hover:border-[#E32726] transition-all"
+                className="w-9 h-9 rounded-full bg-black/5 border border-black/10 flex items-center justify-center text-[#121212]/70 hover:text-white hover:bg-[#E32726] hover:border-[#E32726] transition-all"
                 aria-label="YouTube"
               >
                 <svg className="w-4 h-4 fill-currentColor" viewBox="0 0 24 24">
@@ -158,7 +158,7 @@ export const Footer: React.FC = () => {
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#e2e1d3]/70 hover:text-white hover:bg-[#E32726] hover:border-[#E32726] transition-all"
+                className="w-9 h-9 rounded-full bg-black/5 border border-black/10 flex items-center justify-center text-[#121212]/70 hover:text-white hover:bg-[#E32726] hover:border-[#E32726] transition-all"
                 aria-label="LinkedIn"
               >
                 <svg className="w-4 h-4 fill-currentColor" viewBox="0 0 24 24">
@@ -171,7 +171,7 @@ export const Footer: React.FC = () => {
                 href="https://x.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#e2e1d3]/70 hover:text-white hover:bg-[#E32726] hover:border-[#E32726] transition-all"
+                className="w-9 h-9 rounded-full bg-black/5 border border-black/10 flex items-center justify-center text-[#121212]/70 hover:text-white hover:bg-[#E32726] hover:border-[#E32726] transition-all"
                 aria-label="X"
               >
                 <svg className="w-4 h-4 fill-currentColor" viewBox="0 0 24 24">
@@ -184,7 +184,7 @@ export const Footer: React.FC = () => {
           <div className="pt-4">
             <button
               onClick={scrollToTop}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#e2e1d3]/20 hover:border-[#E32726] hover:text-[#E32726] text-xs font-mono uppercase tracking-wider transition-all duration-300 group cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-black/15 hover:border-[#E32726] hover:text-[#E32726] text-xs font-mono uppercase tracking-wider transition-all duration-300 group cursor-pointer text-[#121212]"
             >
               <span>Back to Top</span>
               <ArrowUp className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />
@@ -193,15 +193,15 @@ export const Footer: React.FC = () => {
         </div>
       </div>
 
-      {/* Massive Oversized Running Typography (412.digital signature) */}
+      {/* Massive Oversized Running Typography */}
       <div className="w-full overflow-hidden mt-16 select-none pointer-events-none">
-        <h1 className="font-['Black_Ops_One',cursive] text-[18vw] leading-[0.72] tracking-tight uppercase text-center text-[#e2e1d3]/10 translate-y-[12%]">
+        <h1 className="font-['Limelight',cursive] text-[18vw] leading-[0.72] tracking-tight uppercase text-center text-[#121212]/[0.05] translate-y-[12%]">
           VISUAL X
         </h1>
       </div>
 
       {/* Bottom Bar */}
-      <div className="max-w-7xl w-full mx-auto pt-6 border-t border-[#e2e1d3]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans text-[#e2e1d3]/50 z-10">
+      <div className="max-w-7xl w-full mx-auto pt-6 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans text-[#121212]/50 z-10">
         <p>© 2026 Visual X Studio. All rights reserved.</p>
         <p className="font-mono text-[11px] tracking-widest text-[#E32726]">
           PRE-PRODUCTION // STORYTELLING // COMMUNITY

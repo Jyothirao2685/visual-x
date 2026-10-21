@@ -130,16 +130,16 @@ export const CoursesPage: React.FC = () => {
     : courses.filter((c) => c.category === activeFilter);
 
   return (
-    <div className="bg-[#121212] text-[#e2e1d3] min-h-screen py-24 px-6 sm:px-12 lg:px-16 max-w-7xl mx-auto space-y-20">
+    <div className="bg-[#FBFCF8] text-[#121212] min-h-screen py-24 px-6 sm:px-12 lg:px-16 max-w-7xl mx-auto space-y-20">
       {/* Hero */}
       <section className="text-center max-w-4xl mx-auto space-y-6 pt-10">
         <span className="text-xs font-mono font-bold text-[#E32726] tracking-widest uppercase block">
           CURRICULUM & MASTERCLASSES
         </span>
-        <h1 className="font-['Anton',sans-serif] text-[clamp(2.5rem,6vw,5rem)] uppercase tracking-tight text-[#e2e1d3] leading-none">
+        <h1 className="font-['Limelight',cursive] text-[clamp(2.5rem,6vw,5rem)] uppercase tracking-tight text-[#121212] leading-none">
           Master Practical Creative Skills.
         </h1>
-        <p className="text-[#e2e1d3]/80 text-sm sm:text-base leading-relaxed font-sans max-w-2xl mx-auto">
+        <p className="text-[#121212]/80 text-sm sm:text-base leading-relaxed font-sans max-w-2xl mx-auto">
           Structured learning pathways built by real editors, directors, and creators. Focused on pre-production, hands-on execution, and technical mastery across Adobe tools.
         </p>
 
@@ -160,7 +160,7 @@ export const CoursesPage: React.FC = () => {
               className={`px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
                 activeFilter === tab.id
                   ? 'bg-[#E32726] text-white shadow-md shadow-[#E32726]/30'
-                  : 'bg-white/5 text-[#e2e1d3]/70 hover:text-white border border-[#e2e1d3]/15'
+                  : 'bg-black/5 text-[#121212]/70 hover:text-black border border-black/10'
               }`}
             >
               {tab.label}
@@ -177,12 +177,12 @@ export const CoursesPage: React.FC = () => {
             <article
               key={course.id}
               id={course.id}
-              className="scroll-mt-28 bg-[#181818] border border-[#e2e1d3]/15 rounded-3xl p-8 sm:p-12 transition-all hover:border-[#E32726] shadow-2xl"
+              className="scroll-mt-28 bg-white border border-black/10 rounded-3xl p-8 sm:p-12 transition-all hover:border-[#E32726] shadow-lg"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div className="lg:col-span-7 space-y-6">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#121212] border border-[#e2e1d3]/20 text-[#E32726] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-[#F4F5F0] border border-black/10 text-[#E32726] flex items-center justify-center">
                       <Icon className="w-5 h-5" />
                     </div>
                     <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#E32726]">
@@ -190,22 +190,22 @@ export const CoursesPage: React.FC = () => {
                     </span>
                   </div>
 
-                  <h2 className="font-['Anton',sans-serif] text-2xl sm:text-4xl text-[#e2e1d3] uppercase tracking-tight">
+                  <h2 className="font-['Limelight',cursive] text-2xl sm:text-4xl text-[#121212] uppercase tracking-tight">
                     {course.title}
                   </h2>
 
-                  <p className="text-xs sm:text-sm text-[#e2e1d3]/80 leading-relaxed font-sans">
+                  <p className="text-xs sm:text-sm text-[#121212]/80 leading-relaxed font-sans">
                     {course.description}
                   </p>
 
                   <div className="space-y-3 pt-2">
-                    <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#e2e1d3]">
+                    <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#121212]">
                       What You'll Learn:
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {course.modules.map((m, idx) => (
-                        <div key={idx} className="flex items-center gap-2.5 text-xs text-[#e2e1d3]/80 font-sans">
-                          <span className="w-4 h-4 rounded-full bg-[#E32726]/20 text-[#E32726] flex items-center justify-center flex-shrink-0">
+                        <div key={idx} className="flex items-center gap-2.5 text-xs text-[#121212]/80 font-sans">
+                          <span className="w-4 h-4 rounded-full bg-[#E32726]/10 text-[#E32726] flex items-center justify-center flex-shrink-0">
                             <Check className="w-2.5 h-2.5" />
                           </span>
                           <span>{m}</span>
@@ -230,7 +230,7 @@ export const CoursesPage: React.FC = () => {
                     title={course.placeholderTitle}
                     subtitle={`${course.badge} practical workshop session`}
                     aspect={course.aspect}
-                    theme="dark"
+                    theme="light"
                     imageSrc={course.imageSrc}
                     className="rounded-2xl"
                   />
