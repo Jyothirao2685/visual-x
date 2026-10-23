@@ -61,8 +61,16 @@ const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
 };
 
 export const HomePage: React.FC = () => {
-  // Carousel index for What We Do
-  const [whatWeDoIndex, setWhatWeDoIndex] = useState(0);
+  const cardsContainerRef = useRef<HTMLDivElement>(null);
+  const scrollCards = (direction: 'prev' | 'next') => {
+    if (cardsContainerRef.current) {
+      const cardWidth = cardsContainerRef.current.firstElementChild?.clientWidth || 320;
+      cardsContainerRef.current.scrollBy({
+        left: direction === 'next' ? cardWidth + 24 : -(cardWidth + 24),
+        behavior: 'smooth',
+      });
+    }
+  };
 
   const whatWeDoCards = [
     {
@@ -75,8 +83,7 @@ export const HomePage: React.FC = () => {
       aspect: '16/9' as const,
       placeholder: 'Student Workspace & Editing Session',
       imageSrc: '/assets/what-students.jpg',
-      videoSrc: '/assets/VID_20261012_112526.mp4',
-      fallbackVideoSrc: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+      fallbackSrc: '/assets/brand-talent.jpg',
     },
     {
       index: '02',
@@ -88,8 +95,7 @@ export const HomePage: React.FC = () => {
       aspect: '16/9' as const,
       placeholder: 'Brand Campaign Shoot & Production',
       imageSrc: '/assets/what-brands.jpg',
-      videoSrc: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-      fallbackVideoSrc: '/assets/VID_20261012_112526.mp4',
+      fallbackSrc: '/assets/brand-content.jpg',
     },
     {
       index: '03',
@@ -101,8 +107,7 @@ export const HomePage: React.FC = () => {
       aspect: '16/9' as const,
       placeholder: 'Masterclass Suite & Studio Lighting',
       imageSrc: '/assets/what-creators.jpg',
-      videoSrc: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
-      fallbackVideoSrc: '/assets/VID_20261012_112526.mp4',
+      fallbackSrc: '/assets/course-premiere.jpg',
     },
   ];
 
@@ -352,25 +357,23 @@ export const HomePage: React.FC = () => {
           </div>
           <div className="flex items-center gap-2">
             <button
-              onClick={() => setWhatWeDoIndex(Math.max(0, whatWeDoIndex - 1))}
+              onClick={() => scrollCards('prev')}
               className="w-10 h-10 rounded-full border border-black/15 flex items-center justify-center hover:border-[#E32726] hover:text-[#E32726] text-[#121212] transition-colors cursor-pointer"
-              aria-label="Previous"
+              aria-label="Previous card"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
-              onClick={() =>
-                setWhatWeDoIndex(Math.min(whatWeDoCards.length - 1, whatWeDoIndex + 1))
-              }
+              onClick={() => scrollCards('next')}
               className="w-10 h-10 rounded-full border border-black/15 flex items-center justify-center hover:border-[#E32726] hover:text-[#E32726] text-[#121212] transition-colors cursor-pointer"
-              aria-label="Next"
+              aria-label="Next card"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div ref={cardsContainerRef} className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {whatWeDoCards.map((card, idx) => (
             <div
               key={idx}
@@ -378,22 +381,26 @@ export const HomePage: React.FC = () => {
             >
               <div>
                 <div className="p-3">
-                  <div className="relative rounded-2xl overflow-hidden aspect-video bg-black shadow-inner border border-black/10">
-                    <video
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      controls
-                      poster={card.imageSrc}
-                      className="w-full h-full object-cover"
-                    >
-                      <source src={card.videoSrc} type="video/mp4" />
-                      {card.fallbackVideoSrc && (
-                        <source src={card.fallbackVideoSrc} type="video/mp4" />
-                      )}
-                      Your browser does not support the video tag.
-                    </video>
+                  <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-[#F4F5F0] border border-black/10 group-hover:border-[#E32726]/30 transition-colors shadow-inner">
+                    <img
+                      src={card.imageSrc}
+                      alt={card.placeholder || card.title}
+                      loading="eager"
+                      decoding="async"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        target.onerror = null;
+                        if (card.fallbackSrc) {
+                          target.src = card.fallbackSrc;
+                        }
+                      }}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-end p-4">
+                      <span className="text-white text-xs font-mono font-medium drop-shadow-md">
+                        {card.placeholder}
+                      </span>
+                    </div>
                   </div>
                 </div>
 
