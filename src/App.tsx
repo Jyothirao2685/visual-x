@@ -9,7 +9,6 @@ import { CoursesPage } from './pages/CoursesPage';
 import { PlansPage } from './pages/PlansPage';
 import { ConnectPage } from './pages/ConnectPage';
 import { AboutPage } from './pages/AboutPage';
-import { PaymentWatermarkLockout } from './components/PaymentWatermarkLockout';
 
 // Scroll to top or anchor on route changes
 const ScrollManager: React.FC = () => {
@@ -65,18 +64,10 @@ export const App: React.FC = () => {
 
   return (
     <BrowserRouter>
-      {/* Strict Payment Watermark & Total Usability Lockout */}
-      <PaymentWatermarkLockout />
-
       <ScrollManager />
-      {/* Underlying content disabled, blurred, and made completely unusable */}
-      <div
-        className="min-h-screen h-screen overflow-hidden pointer-events-none select-none blur-md grayscale opacity-25 flex flex-col bg-[#FBFCF8] text-[#121212] selection:bg-[#E32726] selection:text-white font-sans"
-        aria-hidden="true"
-        tabIndex={-1}
-      >
+      <div className="min-h-screen flex flex-col bg-[#FBFCF8] text-[#121212] selection:bg-[#E32726] selection:text-white font-sans">
         <Navbar />
-        <main className="flex-1 pointer-events-none select-none">
+        <main className="flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/student" element={<StudentPage />} />

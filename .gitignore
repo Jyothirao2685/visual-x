@@ -23,7 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 
-# Environment
+# Environment & hosting
 .env
-.env.local
-.env.production
+.env.*
+!.env.example
+.vercel
